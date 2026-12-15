@@ -56,6 +56,10 @@ verdicts about intent.
 | T10 Malicious payload indicators | miners, reverse shells |
 
 T1–T3 are the **agent-specific** categories the paper focuses on; T4–T10 are general software-security behaviors.
+The design taxonomy has an eleventh category, T11 *unsafe code patterns* (deserialization, SQL injection, path
+traversal, SSRF), which the analyzer deliberately leaves to general-purpose SAST tools and Cisco. Of the taxonomy's
+50 subcategories, 37 are implemented, 10 partially and 3 (the T11 code flaws) not at all; see
+[`v33_dev/coverage/taxonomy_status_v33.csv`](results/skillguard_runs/v33_dev/coverage/taxonomy_status_v33.csv).
 
 > **About the name.** The analyzer was called *SkillGuard* during development. The Python package is now
 > `src/skillfathom/`, but the eight frozen V3.3.0 source files, their output (`"tool": {"name": "SkillGuard"}`, and the

@@ -1,6 +1,6 @@
 # Data
 
-The GitSkills database is **not committed**. Download the official sample (`agent_skills_sample.zip`, about 277 MB unzipped) as described in the main [README](../README.md#2-get-the-database), and place it at:
+The GitSkills database is **not committed**. Download the official sample (`agent_skills_sample.zip`, about 277 MB unzipped) as described in the [research workflow guide](../docs/research_workflow.md#2-get-the-database), and place it at:
 
 ```
 data/sample/agent_skills_sample.db

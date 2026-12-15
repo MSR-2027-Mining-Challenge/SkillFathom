@@ -1,0 +1,59 @@
+{
+  "schema": "skillguard/result",
+  "schema_version": "5.1",
+  "tool": {
+    "name": "SkillGuard",
+    "version": "3.3.0",
+    "sha256": "e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925",
+    "python_parser": "3.13",
+    "js_parser": "tree-sitter 0.25"
+  },
+  "root": "examples/skills/csv-summary",
+  "findings": [],
+  "chains": [],
+  "behaviors": [],
+  "links": [],
+  "declared_tools": {
+    "frontmatter_status": "parsed",
+    "frontmatter_error": null,
+    "declared": [],
+    "broad_shell": false,
+    "observed_needs": [],
+    "uncovered_commands": [],
+    "notes": [],
+    "declared_present": false
+  },
+  "coverage": {
+    "files": [
+      {
+        "file": "SKILL.md",
+        "status": "markdown_instructions_only",
+        "analyzers": [
+          "markdown_heuristic"
+        ]
+      }
+    ],
+    "summary": {
+      "files": 1,
+      "analyzed": 1,
+      "not_analyzed": 0,
+      "by_status": {
+        "markdown_instructions_only": 1
+      },
+      "not_analyzed_by_suffix": {}
+    }
+  },
+  "summary": {
+    "findings": 0,
+    "primary_findings": 0,
+    "supporting_findings": 0,
+    "behaviors": 0,
+    "chains": 0,
+    "by_layer": {},
+    "by_category": {},
+    "by_capability": {},
+    "by_review_priority": {},
+    "behaviors_by_priority": {},
+    "highest_priority": "none"
+  }
+}

@@ -1,0 +1,5 @@
+SkillGuard 3.3.0  examples/skills/csv-summary
+0 findings (0 supporting), 0 behaviors, 0 chains; highest review priority: none
+
+coverage: 1/1 files analyzed; not analyzed: none
+Findings are capabilities and risk indicators, not confirmed vulnerabilities.

@@ -1,6 +1,6 @@
 # Start here
 
-This is a map of the repository: what the project is, what has been done, and where each result lives. For setup instructions and the notebook workflow, see [README.md](README.md).
+This is a chronological map of the repository: every experiment, in order, and where each result lives. For what SkillFathom is, a quickstart and how to reproduce the paper, see [README.md](README.md); for the notebook workflow, see [docs/research_workflow.md](docs/research_workflow.md).
 
 > **Branches (2026-12-15):** `main` now holds all of this work (it includes the former `fulldataset-v33`, `skillguard-v3.3`,
 > `skillguard-v3.2` and `Adam's-Branch`). Each of those old branches is kept as a tag `archive/<branch name>`, and
@@ -123,11 +123,12 @@ All V3.3 evaluation labels are AI-assisted and come from development data; the l
 
 | What | Where |
 |---|---|
-| **SkillFathom V3.2** (current development version, package sha256 `c15e43c3…`) | [`src/skillfathom/`](src/skillfathom/) |
+| **SkillFathom V3.3.0** (frozen paper version, sha256 `e40dc4dd…`) | [`src/skillfathom/`](src/skillfathom/) |
+| SkillFathom V3.2 (frozen copy, package sha256 `c15e43c3…`) | [`src/skillguard_v32/`](src/skillguard_v32/) |
 | SkillFathom V3.1 (frozen baseline, sha256 `eebc59e7…`) | [`src/skillguard_capabilities.py`](src/skillguard_capabilities.py) |
 | SkillFathom tests (55 controlled cases) | [`tests/test_skillguard_capabilities.py`](tests/test_skillguard_capabilities.py) |
 | Frozen copies of every SkillFathom version (V1, V2, V3, V3.1) with their tests | [`results/skillguard_runs/versions/`](results/skillguard_runs/versions/) |
-| Research notebooks 00–06 (exploration, Cisco scans, sampling, review, reports, LLM/Meta) | [`notebooks/`](notebooks/) (described in the [README](README.md#research-workflow-notebooks)) |
+| Research notebooks 00–06 (exploration, Cisco scans, sampling, review, reports, LLM/Meta) | [`notebooks/`](notebooks/) (described in [docs/research_workflow.md](docs/research_workflow.md#research-workflow-notebooks)) |
 | Report and dashboard generator | [`src/gitskills_reports/`](src/gitskills_reports/) |
 | LLM/Meta experiment runner and gap-analysis pattern search | [`src/gitskills_cisco_llm/`](src/gitskills_cisco_llm/) |
 | Experiment scripts for SkillFathom runs and the 1,000-skill experiment | [`results/skillguard_runs/`](results/skillguard_runs/README.md) |
@@ -148,7 +149,7 @@ PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
 
 | What | Why |
 |---|---|
-| `data/sample/agent_skills_sample.db` | dataset; download it as described in the [README](README.md#2-get-the-database) |
+| `data/sample/agent_skills_sample.db` | dataset; download it as described in [docs/research_workflow.md](docs/research_workflow.md#2-get-the-database) |
 | `results/cisco_dataset_runs/` | raw Cisco runs: exported, **untrusted** skill files and raw JSON reports |
 | Held-out skill exports and raw Cisco reports under `results/skillguard_runs/heldout/*/` | untrusted skill content |
 | Per-skill raw SkillFathom JSON (`raw/`, `raw_v2/`, `raw_v3/`) and executed-notebook copies (`main1000/provenance/`) | contain absolute local paths; every value is also in the tracked CSV tables, and the run settings are in `run_main1000.py` and the run log |
@@ -160,7 +161,7 @@ To re-create the raw data, download the database and re-run notebook 01 with the
 
 ## Current status and next steps
 
-- **Done:** the main1000 experiment; SkillFathom V3.2, which adds JS/TS, JSON/YAML/TOML config parsing and cross-file chains; and the three-scanner experiment on 1,000 new skills.
+- **Done:** the main1000 experiment; SkillFathom V3.2, which adds JS/TS, JSON/YAML/TOML config parsing and cross-file chains; the three-scanner experiment on 1,000 new skills; V3.3.0, the held-out evaluation, the 13,000-skill census and the full-release scan (sections above).
 - **Open threads** (see `REPORT_next1000.md` §10 and `MENTOR_BRIEF.md` §9):
   - **Human validation:** a protocol-based review of alerts, then an evaluation of a frozen version on the lockbox.
   - **Instruction detectors:** precision problems with negation and with "mentions vs writes" of agent config.

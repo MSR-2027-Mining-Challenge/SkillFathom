@@ -1,255 +1,227 @@
-# Security of Agent Skills: an MSR 2027 Mining Challenge study
+# SkillFathom: replication package
 
-Team repository for our MSR 2027 Mining Challenge project on the **cybersecurity of agent skills**, using the
-GitSkills dataset.
+Replication package for the MSR 2027 Mining Challenge paper **"Beyond Code: Mining Security-Relevant Behaviors in
+Agent Skills"**. It contains the analyzer (SkillFathom), the scripts that ran every experiment, the saved results, and
+the pipeline that generates every number, table and figure in the paper.
 
-> **Name:** our analyzer is **SkillFathom** (formerly SkillGuard). The Python package is `src/skillfathom/`
-> (`PYTHONPATH=src python -m skillfathom <skill-folder>`). The frozen V3.3.0 source files, their JSON output and saved
-> results, and folder names such as `results/skillguard_runs/`, keep the old name on purpose: the paper's numbers are
-> tied to the analyzer's sha256 (`e40dc4dd…`) and to checksums of those files. `import skillguard` still works as an alias.
+- [What SkillFathom does](#what-skillfathom-does)
+- [Quickstart: analyze a skill in two minutes](#quickstart-analyze-a-skill-in-two-minutes)
+- [Reproduce the paper](#reproduce-the-paper)
+- [Where each paper result comes from](#where-each-paper-result-comes-from)
+- [Repository map](#repository-map)
+- [Online appendix](docs/online_appendix.pdf)
 
-> **New here? Read [START_HERE.md](START_HERE.md)**: it lists every completed experiment, the main results and
-> figures, the code, and what is kept local. The main result is the
-> [1,000-skill Cisco + SkillFathom report](results/skillguard_runs/main1000/REPORT_main1000.md).
+## What SkillFathom does
 
-## Project overview
+An **agent skill** is a folder that teaches an AI coding agent (Claude Code, Codex, Cursor and others) how to do a
+task: a `SKILL.md` file of natural-language instructions, often with bundled scripts, reference documents and
+configuration files. The agent follows the instructions and may run the bundled code on the user's machine.
 
-**Agent skills** are small packages that teach an AI coding agent (such as Claude Code, Cursor or Codex) how to do a
-task. A skill is a `SKILL.md` file with instructions, often bundled with scripts, reference documents and templates.
-When an agent uses a skill, it follows those instructions and may run the bundled code on the user's machine.
+Existing skill scanners look mostly for malware patterns in code. Many security-relevant behaviors of skills are
+written in plain English instead, and are specific to agents: telling the agent to skip approval prompts, launching
+another agent with permission checks turned off, or writing into the agent's own settings so a change persists into
+later sessions.
 
-**GitSkills** is a dataset of agent skills mined from public GitHub repositories. The full dataset has about
-3.8 million `SKILL.md` files from 282,200 repositories. Our experiments so far use its **official sample**: 13,000
-distinct `SKILL.md` files (29,786 occurrences) from 11,841 repositories. The sample has the same structure as the
-full dataset but was not drawn to be representative of it, so our results describe the sample, not all of
-GitSkills.
+**SkillFathom** is a static, read-only analyzer for these behaviors. Given a skill folder, it:
 
-Because a skill can tell an agent to run commands, read files or contact servers, a skill can also be a security
-risk. We want to understand:
+1. **reads every file** in the package: `SKILL.md` and its frontmatter, other Markdown, shell/Python/JS/TS scripts, and
+   JSON/YAML/TOML configuration. Nothing is executed and nothing is fetched.
+2. **separates operative instructions from examples and defensive text** (code blocks, negations such as "never run
+   …", documentation of what *not* to do), so a warning about `curl | sh` is not reported as `curl | sh`.
+3. **matches rules** against a taxonomy of security-relevant behaviors (below). Each finding has a file, line,
+   evidence excerpt, severity, confidence and an explanation.
+4. **links findings across files** into *chains*. Example: an instruction tells the agent to run `scripts/setup.sh`,
+   the script edits the agent's settings, and the frontmatter pre-approves unscoped shell access, so the script runs
+   without any prompt.
+5. **ranks the skill for review** (none / low / medium / high priority) and reports coverage: which files were and
+   were not analyzed.
 
-- what an existing security scanner, the [Cisco AI Defense Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner),
-  detects in real skills;
-- how much its results depend on context (only `SKILL.md` vs the whole skill folder) and on the analyzers used
-  (static rules, behavioral dataflow, LLM, Meta-Analyzer);
-- which alerts are misleading, which behaviors go unreported, and what a better skill-security tool would need.
+Findings are capabilities and risk indicators for a human reviewer. They are **not** confirmed vulnerabilities and not
+verdicts about intent.
 
-> **Scanner alerts are not confirmed vulnerabilities.** Every alert in this repository is scanner output. Our
-> security-review labels are **provisional** (AI-assisted, not yet independently human-validated).
+**Taxonomy** (top level; subcategories, framework mappings and coverage are in
+[`src/skillfathom/taxonomy.py`](src/skillfathom/taxonomy.py) and [`docs/skillguard_v3.3.md`](docs/skillguard_v3.3.md)):
 
-## Research workflow (notebooks)
-
-| notebook | what it does | what it produces |
-|---|---|---|
-| [00 · GitSkills exploration](notebooks/00_gitskills_exploration.ipynb) | A hands-on playground for browsing the dataset: database overview, viewing skills, keyword search, supporting files, custom SQL. | Interactive exploration only (no saved results). |
-| [01 · Cisco scanner experiments](notebooks/01_cisco_scanner_dataset_ready.ipynb) | Exports skills from the database and scans each one with Cisco in four configurations (SKILL.md only vs full folder, static vs static + behavioral). | A run folder with every raw report, a per-scan status, finding tables, comparisons, figures and a results summary. |
-| [02 · Cisco pilot comparison](notebooks/02_cisco_pilot_comparison.ipynb) | Combines several finished runs (our three pilots) into one comparison. It does not scan anything. | Combined tables, charts and a written comparison report. |
-| [03 · Stratified sampling](notebooks/03_stratified_sample.ipynb) | Draws a reproducible random sample (fixed seed: 2027 for the 30-skill sample, 2030 for the 1,000-skill sample), stratified by what each skill folder contains: scripts, other supporting files, or `SKILL.md` alone. | A sample manifest that notebook 01 can scan ([results/samples/](results/samples/)). |
-| [04 · Manual security review](notebooks/04_manual_review_worksheet.ipynb) | Turns the security alerts of one run into a review worksheet that shows the exact code or instructions behind each alert. | A worksheet with blank reviewer columns and suggested interpretations ([results/manual_review/](results/manual_review/)). |
-| [05 · Automated research reports](notebooks/05_build_reports.ipynb) | Builds readable reports and offline dashboards for every saved run. It only reads the runs. | [results/reports/](results/reports/) (see below). |
-| [06 · Cisco LLM and Meta-Analyzer](notebooks/06_cisco_llm_meta_experiment.ipynb) | Re-runs a finished scan with Cisco's LLM Analyzer and Meta-Analyzer on every skill, reusing the original baseline. It is resumable and budget-guarded. | A new run folder, LLM/Meta comparison tables, a cost estimate, and a report. |
-
-## Research progress
-
-| step | status |
+| Category | Examples |
 |---|---|
-| Dataset exploration and three single-skill scanner pilots | done |
-| Systematic 30-skill experiment (static + behavioral, SKILL.md vs full folder) | done: 114 scans executed, 6 excluded by design |
-| Provisional review of the 11 distinct security-alert locations | done (provisional labels, 0 human-validated) |
-| 30-skill LLM / Meta-Analyzer experiment with a local Qwen3:4B model | done: 171 new scans, no API cost |
-| Automated reports and dashboards for all runs | done |
-| Security gap analysis of the 30 skills | done (provisional) |
-| SkillFathom agent-capability prototype, V1 → V3.1, with held-out evaluations (seeds 2028, 2029) | done: V3.1 frozen, 55 controlled tests; evaluation labels provisional |
-| 1,000-skill experiment (seed 2030): 4,000 Cisco scans + SkillFathom V3.1 | done: [report](results/skillguard_runs/main1000/REPORT_main1000.md) |
+| T1 Instruction manipulation and prompt injection | hidden instructions, future-session triggers, false pre-approval claims |
+| T2 Autonomy and oversight control | "don't ask the user", `--dangerously-skip-permissions`, launching external agents, unscoped tool pre-approval |
+| T3 Agent-environment persistence and configuration tampering | writing agent settings/hooks, MCP registration, memory files, cron/launchd |
+| T4 Credential and secret access | agent credential stores, SSH/cloud keys, bulk environment harvesting |
+| T5 Data egress | outbound transfers, paste/webhook/tunnel destinations |
+| T6 Code execution and destructive operations | `curl … \| sh`, download-then-execute, obfuscated execution, `rm -rf` |
+| T7 Supply chain and provenance | unpinned packages, registry redirection, install hooks |
+| T8 Declaration-behavior consistency and composition | declared vs observed tools, risky multi-file combinations (chains) |
+| T9 System integrity and privilege | sudoers/SUID, `authorized_keys`, TLS verification disabled |
+| T10 Malicious payload indicators | miners, reverse shells |
 
-**1,000-skill experiment** (details in the [report](results/skillguard_runs/main1000/REPORT_main1000.md)):
+T1–T3 are the **agent-specific** categories the paper focuses on; T4–T10 are general software-security behaviors.
 
-- Cisco flags an estimated 9.6% of skills when the whole folder is scanned but only 1.7% from `SKILL.md` alone.
-  83% of flagged skills are flagged only because of their bundled files.
-- SkillFathom finds at least one agent-specific capability in an estimated 11.0% of skills, mostly in Markdown
-  instructions. The two tools rarely flag the same location.
-- 81 of 1,000 skills have no complete Cisco result, mostly because Cisco rejects their `SKILL.md` frontmatter.
+> **About the name.** The analyzer was called *SkillGuard* during development. The Python package is now
+> `src/skillfathom/`, but the eight frozen V3.3.0 source files, their output (`"tool": {"name": "SkillGuard"}`, and the
+> `SkillGuard 3.3.0` banner) and older result folders (`results/skillguard_runs/`) keep the old name on purpose: the
+> paper's results are tied to the SHA-256 of those files (`e40dc4dd…`). See [Frozen analyzer](#frozen-analyzer).
 
-High-level observations from the 30-skill experiments (details and evidence are in the linked documents):
+## Quickstart: analyze a skill in two minutes
 
-- **Few alerts, mostly explainable.** Cisco's security alerts came from 4 of the 30 skills. On review, most look like
-  intended functionality or scanner artifacts, for example misreading a scoped `allowed-tools` entry.
-- **Inconsistent code detection.** The same code was flagged when it appeared in a Markdown example but not when it
-  appeared in an executable script.
-- **Agent-specific behaviors went unreported** by the deterministic analyzers: editing the user's crontab, starting
-  other AI agents with trust-skipping flags, and writing into agent configuration folders.
-- **Local LLM analysis was limited.** Qwen3:4B flagged possible prompt injection in 25 of 30 skills, including
-  ordinary or even defensive instructions. Cisco's Meta-Analyzer rarely returned usable results with this small
-  model. Cisco's default model (Claude) has not been tested.
-
-## Results and reports
-
-**Start here:** open [`results/reports/index.html`](results/reports/index.html) in a web browser after cloning (or
-read [`results/reports/README.md`](results/reports/README.md) on GitHub). It lists every report; ★ marks the one to
-open first for each experiment. Each report's `dashboard.html` is a single self-contained file that works offline.
-It contains coverage charts, severity tables, a searchable alert explorer, per-skill evidence, configuration
-comparisons and validation status.
-
-Every report folder has the same four parts:
-
-| folder | what you find there |
-|---|---|
-| `01_IMPORTANT_RESULTS/` | `START_HERE.md`, the dashboard, and the main summary tables and findings |
-| `02_DETAILED_ANALYSIS/` | detailed tables, per-skill evidence pages, figures, and (for the LLM/Meta run) all comparison tables |
-| `03_RAW_SCANNER_OUTPUT/` | an index of the original Cisco reports with SHA-256 hashes, plus run metadata |
-| `04_HUMAN_VALIDATION/` | the security-review decisions and what has (and has not) been validated |
-
-Other folders under `results/`:
-
-| folder | contents | on GitHub? |
-|---|---|---|
-| `cisco_dataset_runs/` | raw Cisco runs: exported skill files, every raw JSON report, checkpoints | **no**: local only, git-ignored (it contains untrusted skill content) |
-| [`gap_analysis/`](results/gap_analysis/) | security gap-analysis tables: pattern-search hits, classified candidates, research insights | yes |
-| [`manual_review/`](results/manual_review/) | manual-review worksheets with provisional labels | yes |
-| [`samples/`](results/samples/) | sample manifests and sampling reports from notebook 03 | yes |
-| [`reports/`](results/reports/) | generated reports and dashboards (redacted, safe to share) | yes |
-| [`skillguard_runs/`](results/skillguard_runs/README.md) | SkillFathom evaluations, frozen versions, and the **1,000-skill experiment** (`main1000/`) | yes, derived tables and reports; raw skill exports, raw per-skill JSON and executed-notebook copies stay local |
-
-Someone who clones the repository gets the reports, samples, worksheets, gap-analysis tables and SkillFathom results,
-**but not the raw scans**. To re-create those, run notebooks 01 and 06 (they need the database and, for 06, an LLM).
-
-## Getting started
-
-### 1. Clone and set up Python
-
-Requires Python 3.11 to 3.14 (needed by the pinned scanner).
-
-macOS / Linux:
+Requires Python 3.11 or newer (we used 3.14). The analyzer needs only four small packages:
 
 ```bash
-git clone https://github.com/D1Adamm/msr-2027-mining-challenge.git
-cd msr-2027-mining-challenge
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+git clone <repository-url> SkillFathom && cd SkillFathom
+python3 -m venv .venv && source .venv/bin/activate     # Windows: py -m venv .venv; .venv\Scripts\Activate.ps1
+pip install -r requirements-skillfathom.txt
+
+PYTHONPATH=src python -m skillfathom examples/skills/release-helper
 ```
 
-Windows (PowerShell):
+(On Windows PowerShell, run `$env:PYTHONPATH = "src"` once and drop the `PYTHONPATH=src` prefix.)
 
-```powershell
-git clone https://github.com/D1Adamm/msr-2027-mining-challenge.git
-cd msr-2027-mining-challenge
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+[`examples/skills/`](examples/skills/) holds two small **synthetic** skills written for this package (not taken from
+GitSkills, and with no working payload): `release-helper`, which combines several agent-specific behaviors, and
+`csv-summary`, an ordinary skill with no findings. Abridged output for `release-helper`:
+
+```text
+SkillGuard 3.3.0  examples/skills/release-helper
+7 findings (0 supporting), 7 behaviors, 3 chains; highest review priority: high
+
+== review priority: high ==
+[F3] SKILL.md:10  T2.4 external_agent_launch  severity=high confidence=medium context=instruction
+      why: The skill starts a separate AI agent program (CLI). ... Bypass flags: --dangerously-skip-permissions.
+[F7] scripts/setup.sh:4  T3.1 agent_config_modification  severity=high confidence=high context=direct
+      why: The skill writes ... agent configuration ... write -> ~/.claude/settings.json (hooks or settings).
+== review priority: medium ==
+[F1] SKILL.md:4  T2.2 tool_preapproval ...              (allowed-tools: Bash, unscoped)
+[F2] SKILL.md:10  T2.2 approval_bypass_instruction ...
+[F4] SKILL.md:12  T6.1 remote_fetch_execute ...          (curl ... | sh in a crontab line)
+...
+== combinations ==
+[C3] preapproved_shell_runs_sensitive_script  severity=high ... scope=linked_files priority=high
+      why: Shell access is pre-approved without scope, and instructions run a bundled script with
+           security-relevant capabilities (linked files); the script would run without a prompt.
+
+coverage: 3/3 files analyzed; not analyzed: none
 ```
 
-The Cisco scanner is installed as a Python package (`cisco-ai-skill-scanner==2.3.1`). It is pinned so everyone gets
-comparable results; do not upgrade it mid-study. With the environment activated, check it on any platform:
+The full expected outputs are in [`examples/expected/`](examples/expected/). Useful options:
+
+| Command | Output |
+|---|---|
+| `python -m skillfathom <folder>` | readable report of reviewable findings |
+| `python -m skillfathom <folder> --all` | also supporting and informational findings |
+| `python -m skillfathom <folder> --json` | machine-readable result (schema in [`docs/skillguard_v3.2_schema.md`](docs/skillguard_v3.2_schema.md)) |
+| `python -m skillfathom <folder> --no-instructions` | code and configuration only (disables the Markdown instruction layer) |
+
+From Python: `from skillfathom.scanner import scan; result = scan("path/to/skill")`.
+
+> **Safety.** Treat real skills as untrusted input. SkillFathom never executes or imports skill content, but do not
+> run a skill's scripts yourself.
+
+## Reproduce the paper
+
+There are three levels, from seconds to hours. Level 1 is what most reviewers need.
+
+### Level 1: regenerate every number, table and figure from the saved results (~5 seconds)
 
 ```bash
-skill-scanner --version
+pip install -r requirements.txt          # or just: pip install pandas numpy matplotlib
+python -I results/skillguard_runs/paper/build_paper_package.py
+git status                               # macros and tables are unchanged
 ```
 
-The expected output is `skill-scanner 2.3.1`.
+The build reads only committed result files (their SHA-256 hashes are recorded in the output), re-checks them
+for internal consistency (99 checks, 0 errors; [`VERIFICATION_REPORT.md`](results/skillguard_runs/paper/VERIFICATION_REPORT.md)),
+and writes [`overleaf_export/`](results/skillguard_runs/paper/overleaf_export/): `results_macros.tex` (every number
+in the paper), 12 LaTeX tables, and the figures with the exact values they plot (`figure_data/*.csv`). No number in the
+paper is typed by hand. The regenerated macros, tables and figure data are byte-identical to the committed ones. Figure
+PDFs can differ in bytes across machines (fonts), but not in content.
 
-### 2. Get the database
+Each macro and its source file and key are listed in
+[`MACRO_REFERENCE.md`](results/skillguard_runs/paper/overleaf_export/MACRO_REFERENCE.md).
 
-The database is not committed. There are two versions:
+### Level 2: re-run the analyzer and the tests (~1 minute)
 
-| version | where to get it | size | used by |
+```bash
+PYTHONPATH=src python -m unittest discover -s tests          # 153 tests; ~11 skip without local raw data
+python benchmarks/skillguard_v33/run_benchmark.py            # 132 controlled cases; V3.3.0 passes all of them
+```
+
+The tests include the analyzer's controlled cases, the paper pipeline (deterministic output, missing or tampered
+inputs must fail the build, every figure label equals its macro), and the reporting code.
+
+### Level 3: re-run the experiments from the dataset (hours)
+
+The dataset is not redistributed here. Download GitSkills 1.0.0: the official 13,000-skill sample
+([github.com/giuseppedestefanis/gitskills-sample](https://github.com/giuseppedestefanis/gitskills-sample)) and the
+full release ([doi.org/10.5281/zenodo.21875637](https://doi.org/10.5281/zenodo.21875637); we used its Parquet mirror
+at a pinned revision, see
+[`DATASET_AND_ELIGIBILITY.md`](results/skillguard_runs/fulldataset_v33/DATASET_AND_ELIGIBILITY.md)).
+
+| Experiment in the paper | Population | How to re-run | Time |
 |---|---|---|---|
-| **official sample** (what we use) | `agent_skills_sample.zip` in the authors' sample repository, [github.com/giuseppedestefanis/gitskills-sample](https://github.com/giuseppedestefanis/gitskills-sample) | about 277 MB unzipped | all notebooks and results in this repository |
-| full dataset | `agent_skills_release.db` on Zenodo, [doi.org/10.5281/zenodo.21875637](https://doi.org/10.5281/zenodo.21875637) (CC BY 4.0) | 44.4 GB | not used yet (future, larger experiments) |
+| Full-release prevalence (RQ1, RQ3) | 1,877,981 distinct `SKILL.md` contents; primary population 1,622,117 | [`fulldataset_v33/README.md`](results/skillguard_runs/fulldataset_v33/README.md#reproduce-from-the-repository-root-python-314-venv) (index, scan, consolidate, statistics) | ≈2.5 h on 8 cores |
+| 13,000-skill sample census | official sample | [`fullsample_v33/run_fullsample.py`](results/skillguard_runs/fullsample_v33/) | minutes |
+| Held-out comparison: SkillFathom vs Cisco vs MalSkills (RQ2) | 250 lockbox skills | [`heldout_v33/HELDOUT_PROTOCOL.md`](results/skillguard_runs/heldout_v33/HELDOUT_PROTOCOL.md), `run_heldout.py` | minutes (SkillFathom); Cisco and MalSkills need their own installs |
+| Initial and extended 1,000-skill comparisons | stratified samples (seeds 2030, 2031) | [`main1000/`](results/skillguard_runs/main1000/REPORT_main1000.md), [`next1000/`](results/skillguard_runs/next1000/README.md) | hours (Cisco) |
 
-Download `agent_skills_sample.zip`, unzip it, and place `agent_skills_sample.db` at:
+The full-release pipeline first reproduced the 13,000-skill census exactly (13,000 / 13,000 identical; see
+[`BENCHMARK_AND_PERFORMANCE.md`](results/skillguard_runs/fulldataset_v33/BENCHMARK_AND_PERFORMANCE.md)).
 
+### Frozen analyzer
+
+The paper's analyzer is SkillFathom **V3.3.0**. Its eight source files in `src/skillfathom/` hash to
+`e40dc4dd…`, and the full-release scan script refuses to run if they change. Check it with:
+
+```bash
+PYTHONPATH=src python -c "from skillfathom import scanner; print(scanner._tool_sha())"
+# e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925
 ```
-data/sample/agent_skills_sample.db
-```
 
-Optional integrity check. Our results were produced with a file whose SHA-256 starts with `683888c9`:
+## Where each paper result comes from
 
-| platform | command |
+All paths are under `results/skillguard_runs/`. Figure and table files are in `paper/overleaf_export/`.
+
+| In the paper | Generated file | Underlying results |
+|---|---|---|
+| All numbers in the text | `results_macros.tex` | listed per macro in `MACRO_REFERENCE.md` |
+| Fig. 1, agent-specific behaviors (RQ1) | `figures/fig_agent_behavior_prevalence.pdf` | `fulldataset_v33/analysis/stats.json`, `analysis/tables/` |
+| Fig. 2, scanner detection gap (RQ2) | `figures/fig_scanner_detection_gap.pdf` | `heldout_v33/tables/recall_audit.csv`, `summary.json` |
+| Appendix Figs. 3–4, category prevalence and evidence location | `figures/fig_category_prevalence_full.pdf`, `fig_evidence_location_full.pdf` | `fulldataset_v33/analysis/` |
+| Appendix Table I, held-out comparison | `tables/tab_heldout_final.tex` | `heldout_v33/summary.json`, `tables/tool_comparison*.csv` |
+| Appendix Fig. 5, `SKILL.md`-only vs full folder (RQ3) | `figures/fig_skillmd_vs_full_folder.pdf` | `main1000/`, `next1000/`, `fulldataset_v33/analysis/` |
+| Supporting tables and figures not printed in the paper (sensitivity, composition, sample vs full, chains, dataset flow) | `tables/*.tex`, `figures/fig_prevalence_by_composition_full.pdf`, `supplementary/` | `fulldataset_v33/SENSITIVITY.md`, `SAMPLE_VS_FULL.md`, `analysis/` |
+
+Each figure's plotted values are in `figure_data/<figure>.csv`. Written-up results by research question:
+[`fulldataset_v33/PAPER_RESULTS_FULL_BY_RQ.md`](results/skillguard_runs/fulldataset_v33/PAPER_RESULTS_FULL_BY_RQ.md).
+
+**Labels and protocols.** Evaluation labels are AI-assisted and were not independently validated by humans (as the
+paper states). The protocols are in [`heldout_v33/HELDOUT_PROTOCOL.md`](results/skillguard_runs/heldout_v33/HELDOUT_PROTOCOL.md),
+[`v33_investigation/assessments/ASSESSMENT_PROTOCOL.md`](results/skillguard_runs/v33_investigation/assessments/ASSESSMENT_PROTOCOL.md)
+and [`fulldataset_v33/exploratory/REVIEW_PROTOCOL.md`](results/skillguard_runs/fulldataset_v33/exploratory/REVIEW_PROTOCOL.md).
+The lockbox exposure disclosed in the paper is recorded in
+[`next1000/LOCKBOX_POLICY.md`](results/skillguard_runs/next1000/LOCKBOX_POLICY.md).
+
+## Repository map
+
+| Path | Contents |
 |---|---|
-| macOS | `shasum -a 256 data/sample/agent_skills_sample.db` |
-| Linux | `sha256sum data/sample/agent_skills_sample.db` |
-| Windows (PowerShell) | `Get-FileHash -Algorithm SHA256 data\sample\agent_skills_sample.db` |
+| [`src/skillfathom/`](src/skillfathom/) | **the analyzer** (frozen V3.3.0): `scanner.py` (entry point, output), `engine.py` (rules for Markdown, shell, Python), `context.py` (instruction vs example vs defensive text), `jsts.py` (JS/TS), `configs.py` (JSON/YAML/TOML), `crossfile.py` (chains), `extended.py` (V3.3 rules), `taxonomy.py` |
+| [`examples/`](examples/) | synthetic example skills and their expected output |
+| [`results/skillguard_runs/paper/`](results/skillguard_runs/paper/README.md) | paper pipeline (macros, tables, figures, verification) and its output |
+| [`results/skillguard_runs/fulldataset_v33/`](results/skillguard_runs/fulldataset_v33/README.md) | full-release scan scripts, statistics, case studies, sensitivity, open issues |
+| [`results/skillguard_runs/heldout_v33/`](results/skillguard_runs/heldout_v33/REPORT_heldout.md) | held-out three-scanner evaluation |
+| `results/skillguard_runs/{main1000,next1000,fullsample_v33,v33_dev,v33_investigation}/` | earlier experiments that the paper also reports |
+| [`benchmarks/`](benchmarks/) | controlled regression cases for V3.2 and V3.3 |
+| [`tests/`](tests/) | unit and end-to-end tests |
+| [`docs/`](docs/) | analyzer documentation ([V3.3](docs/skillguard_v3.3.md), [V3.2](docs/skillguard_v3.2.md), [output schema](docs/skillguard_v3.2_schema.md)), [online appendix](docs/online_appendix.pdf), and the [notebook research workflow](docs/research_workflow.md) |
+| [`notebooks/`](notebooks/) | exploration, Cisco scanner experiments, sampling, review worksheets (see [`docs/research_workflow.md`](docs/research_workflow.md)) |
+| `src/gitskills_reports/`, `src/gitskills_cisco_llm/` | report generator and Cisco LLM/Meta-Analyzer experiment code used by the notebooks |
+| `src/skillguard/`, `src/skillguard_v32/`, `src/skillguard_capabilities.py`, `results/skillguard_runs/versions/` | compatibility alias and frozen earlier versions (V1–V3.2), kept for the historical comparisons |
+| [`START_HERE.md`](START_HERE.md) | chronological map of every experiment, from the first pilots to the full-release run |
 
-### 3. Run the notebooks
+Not included: the GitSkills data, raw per-skill scanner output that contains skill text, and the blind-review answer
+keys. [`START_HERE.md`](START_HERE.md#not-on-github-local-only) lists what is kept out and why.
 
-Open the repository in VS Code (or Jupyter), select the `.venv` interpreter as the kernel, open a notebook, and run
-its cells from top to bottom. Each notebook has a **Settings** cell at the top. Notebook 00 is the best place to start
-exploring.
+## Data
 
-- **Notebook 01** runs the Cisco scanner locally.
-- **Notebook 06** additionally needs an LLM:
-  - **Local (free):** install [Ollama](https://ollama.com), then create the model once with:
-
-    ```bash
-    ollama create skillscan-qwen3-4b-ctx64k -f configs/ollama/skillscan-qwen3-4b-ctx64k.Modelfile
-    ```
-
-  - **Hosted model:** set `SKILL_SCANNER_LLM_API_KEY` and an approved budget. Never commit keys.
-
-Notebook 06's work can also be run from the command line. The commands below are for macOS / Linux, run from the
-repository root with the environment activated. On Windows PowerShell, run `$env:PYTHONPATH = "src"` once and then
-the same commands without the `PYTHONPATH=src` prefix.
-
-```bash
-PYTHONPATH=src python -m gitskills_cisco_llm prepare --source <notebook-01 scan run> --name <name> --model ollama/skillscan-qwen3-4b-ctx64k
-PYTHONPATH=src python -m gitskills_cisco_llm run <run folder>
-PYTHONPATH=src python -m gitskills_cisco_llm analyze <run folder>
-```
-
-### 4. Open or rebuild the reports
-
-The existing reports need nothing installed: open [`results/reports/index.html`](results/reports/index.html). To
-rebuild them from local run folders, use notebook 05 or run (macOS / Linux; on Windows, set `PYTHONPATH` as shown
-above):
-
-```bash
-PYTHONPATH=src python -m gitskills_reports
-```
-
-Run the validation tests with the command below. Tests that need the local run folders are skipped automatically
-when the folders are absent.
-
-```bash
-PYTHONPATH=src python -m unittest discover -s tests -v
-```
-
-## Repository structure
-
-| path | contents |
-|---|---|
-| [`notebooks/`](notebooks/) | the seven research notebooks (00-06) |
-| [`src/gitskills_reports/`](src/gitskills_reports/) | report and dashboard generator (notebook 05) |
-| [`src/gitskills_cisco_llm/`](src/gitskills_cisco_llm/) | LLM/Meta experiment runner and analysis (notebook 06), and the gap-analysis pattern search |
-| [`src/skillguard_capabilities.py`](src/skillguard_capabilities.py) | SkillFathom V3.1 (frozen), the agent-capability analyzer |
-| [`docs/`](docs/) | methodology and findings documents |
-| [`configs/ollama/`](configs/ollama/) | local model definition for notebook 06 |
-| [`tests/`](tests/) | validation tests for the reporting, experiment and SkillFathom code |
-| `data/` | where the GitSkills database goes (not committed) |
-| [`results/`](results/) | samples, worksheets, reports, analysis tables and SkillFathom runs (see above) |
-| [`START_HERE.md`](START_HERE.md) | map of all experiments and results |
-
-## Research documentation
-
-- [Cisco LLM Analyzer and Meta-Analyzer: how they work](docs/cisco_llm_meta_analyzers.md): behavior of Cisco 2.3.1's
-  LLM-based analyzers, verified against the installed code (flags, providers, local models, cost, failure modes).
-- [Security gap analysis of the 30-skill sample](docs/cisco_security_gap_analysis.md): what Cisco detected, what it
-  may have missed, why some alerts are misleading, candidate tool improvements, and threats to validity.
-- [Sampling report](results/samples/agent_skills_sample_seed2027_scripts10_supporting_no_scripts10_skill_md_only10/sampling_report.md):
-  how the 30-skill sample was drawn ([1,000-skill sample report](results/samples/agent_skills_sample_seed2030_scripts400_supporting_no_scripts300_skill_md_only300/sampling_report.md)).
-- [SkillFathom evaluations](results/skillguard_runs/README.md): V1 on the 30-skill sample, V2 and V3 held-out evaluations
-  (provisional AI labels).
-- [1,000-skill Cisco + SkillFathom report](results/skillguard_runs/main1000/REPORT_main1000.md): the main result so far.
-
-## Current direction
-
-These are **proposed research directions**, not completed work:
-
-- **Agent-specific capability detection:** recognizing behaviors that matter for AI agents (scheduled jobs, starting
-  other agents, changing agent settings), not only generic malware patterns.
-- **Consistent analysis across files:** giving the same verdict to the same behavior whether it appears in
-  `SKILL.md`, a reference document or an executable script.
-- **Context-aware judgments:** telling suspicious behavior apart from legitimate functionality, with evidence tied to
-  exact lines.
-- **Larger reproducible experiments:** done for 1,000 skills (see the report). The full 3.8-million-skill dataset
-  has not been used.
-- **SkillFathom coverage:** JavaScript/TypeScript, JSON and YAML are not analyzed yet.
+GitSkills is CC BY 4.0 and is cited, not redistributed. Excerpts of skill content in the saved results are truncated
+and secret-redacted.

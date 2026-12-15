@@ -1,7 +1,7 @@
 # Progress log: full-GitSkills investigation (branch `fulldataset-v33`)
 
-Analyzer: frozen SkillGuard V3.3.0 (combined sha256 `e40dc4dd…`), called **SkillFathom** in the paper. The rename is
-not applied to code or artifacts. The detection logic was not modified; `run_scan.py` refuses to start if the analyzer hash differs.
+Analyzer: frozen SkillFathom V3.3.0 (formerly SkillGuard; combined sha256 `e40dc4dd…`). The frozen source files and
+saved artifacts keep the old name. The detection logic was not modified; `run_scan.py` refuses to start if the analyzer hash differs.
 
 ## Decisions (with reasons)
 

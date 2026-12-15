@@ -1,6 +1,6 @@
-# SkillGuard V3.2 output schema (`schema_version` "5.0")
+# SkillFathom V3.2 output schema (`schema_version` "5.0")
 
-`python -m skillguard <folder> --json` prints one JSON object. Fields marked *list* are always present, possibly empty. All paths are relative to the skill folder, and line numbers are 1-based.
+`python -m skillfathom <folder> --json` prints one JSON object. Fields marked *list* are always present, possibly empty. All paths are relative to the skill folder, and line numbers are 1-based.
 
 ## Top level
 
@@ -93,4 +93,4 @@ A JSON list of `{"fingerprint", "status": "confirmed"|"rejected", "reviewer", "n
 - `confirmed` with a reviewer sets `layer` to `confirmed_issue`.
 - `rejected` sets `review_priority` to `none`.
 
-SkillGuard never sets these on its own.
+SkillFathom never sets these on its own.

@@ -1,7 +1,7 @@
-# Full GitSkills release × frozen SkillFathom (SkillGuard V3.3.0): comprehensive report
+# Full GitSkills release × frozen SkillFathom V3.3.0 (formerly SkillGuard): comprehensive report
 
-Branch `fulldataset-v33`. Analyzer frozen (sha256 `e40dc4dd…`, called SkillFathom in the paper; the code and
-artifacts keep the SkillGuard name). Every number below is in `analysis/stats.json` / `stats.csv` (id given in
+Branch `fulldataset-v33`. Analyzer frozen (sha256 `e40dc4dd…`, formerly SkillGuard; the frozen source files and
+saved artifacts keep the old name). Every number below is in `analysis/stats.json` / `stats.csv` (id given in
 brackets), `analysis/tables/*.csv` or `analysis/population_stats.json`. Denominators are stated in every table.
 
 **Labels used in this report**

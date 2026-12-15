@@ -1,10 +1,10 @@
-# External taxonomy and literature review for SkillGuard V3.3
+# External taxonomy and literature review for SkillFathom V3.3
 
 Compiled 2026-12-01 from papers, standards and scanner documentation only (no malicious-skill corpora were browsed). Each category row is in `external_categories.csv` (232 rows). Items marked **UNVERIFIED** could not be confirmed from a primary or quoted source.
 
 ## 1. Standards and frameworks
 
-**OWASP Top 10 for LLM Applications 2025.** LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, LLM10 Unbounded Consumption. https://genai.owasp.org/llm-top-10/. For skills, LLM06 Excessive Agency is the closest match to SkillGuard T2.
+**OWASP Top 10 for LLM Applications 2025.** LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, LLM10 Unbounded Consumption. https://genai.owasp.org/llm-top-10/. For skills, LLM06 Excessive Agency is the closest match to SkillFathom T2.
 
 **OWASP ASI, Agentic AI Threats and Mitigations v1.0 (17 Feb 2025).** https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/. The list is T1 Memory Poisoning, T2 Tool Misuse (including agent hijacking), T3 Privilege Compromise, T4 Resource Overload, T5 Cascading Hallucination, T6 Intent Breaking and Goal Manipulation, T7 Misaligned and Deceptive Behaviors, T8 Repudiation and Untraceability, T9 Identity Spoofing, T10 Overwhelming Human-in-the-Loop, T11 Unexpected RCE and Code Attacks, T12 Agent Communication Poisoning, T13 Rogue Agents, T14 Human Attacks on Multi-Agent Systems, T15 Human Manipulation. I could not parse the PDF itself. The names come from two secondary sources that agree with each other: https://techjacksolutions.com/ai/agentic-ai/secure/agent-threat-landscape/ and https://securedgenai.substack.com/p/review-agent-security. Check the PDF before citing in the paper.
 
@@ -12,16 +12,16 @@ Compiled 2026-12-01 from papers, standards and scanner documentation only (no ma
 
 **OWASP MCP Top 10 (beta, "Phase 3").** MCP01 Token Mismanagement and Secret Exposure, MCP02 Privilege Escalation via Scope Creep, MCP03 Tool Poisoning, MCP04 Software Supply Chain Attacks and Dependency Tampering, MCP05 Command Injection and Execution, MCP06 Prompt Injection via Contextual Payloads, MCP07 Insufficient Authentication and Authorization, MCP08 Lack of Audit and Telemetry, MCP09 Shadow MCP Servers, MCP10 Context Injection and Over-Sharing. https://owasp.org/www-project-mcp-top-10/
 
-**MITRE ATLAS (atlas-data v5.6.0).** https://github.com/mitre-atlas/atlas-data; technique pages are at https://atlas.mitre.org/techniques/<ID>. These are the agent-specific techniques that map most directly onto SkillGuard:
+**MITRE ATLAS (atlas-data v5.6.0).** https://github.com/mitre-atlas/atlas-data; technique pages are at https://atlas.mitre.org/techniques/<ID>. These are the agent-specific techniques that map most directly onto SkillFathom:
 - AML.T0051 LLM Prompt Injection, with sub-techniques .000 Direct, .001 Indirect and .002 Triggered. Also AML.T0068 LLM Prompt Obfuscation and AML.T0094 Delay Execution of LLM Instructions. These map to **T1**.
-- AML.T0103 Deploy AI Agent. Its definition: adversaries launch agents in the victim environment and "may grant excessive permissions and disable user interaction". This is the closest standard ID for SkillGuard's **external agent CLI launch** (T2).
+- AML.T0103 Deploy AI Agent. Its definition: adversaries launch agents in the victim environment and "may grant excessive permissions and disable user interaction". This is the closest standard ID for SkillFathom's **external agent CLI launch** (T2).
 - AML.T0081 Modify AI Agent Configuration, under tactics Persistence and Defense Evasion. It covers config edits that persist across agents and disable human-oversight controls, and maps to **T3** and the approval-weakening part of **T2**.
 - AML.T0080 AI Agent Context Poisoning (.000 Memory, .001 Thread). This maps to the memory-file writes in **T3**.
 - AML.T0083 Credentials from AI Agent Configuration and AML.T0098 AI Agent Tool Credential Harvesting map to **T4**. AML.T0055 Unsecured Credentials also applies.
 - AML.T0086 Exfiltration via AI Agent Tool Invocation maps to **T5**.
 - AML.T0053 AI Agent Tool Invocation and AML.T0050 Command and Scripting Interpreter map to **T6**.
 - AML.T0010.001 AI Supply Chain Compromise (AI Software), AML.T0104 Publish Poisoned AI Agent Tool, AML.T0109 AI Supply Chain Rug Pull and AML.T0111 Reputation Inflation map to **T7**.
-- Techniques SkillGuard does not cover: AML.T0108 AI Agent used as a C2 channel (the agent is told not to report to the user), AML.T0101 Data Destruction via AI Agent Tool Invocation, AML.T0110 AI Agent Tool Poisoning, AML.T0112.000 Local AI Agent compromise, AML.T0072 Reverse Shell, AML.T0074 Masquerading, AML.T0097 Sandbox Evasion and AML.T0105 Escape to Host.
+- Techniques SkillFathom does not cover: AML.T0108 AI Agent used as a C2 channel (the agent is told not to report to the user), AML.T0101 Data Destruction via AI Agent Tool Invocation, AML.T0110 AI Agent Tool Poisoning, AML.T0112.000 Local AI Agent compromise, AML.T0072 Reverse Shell, AML.T0074 Masquerading, AML.T0097 Sandbox Evasion and AML.T0105 Escape to Host.
 
 **CWE.** I checked these names against the CWE REST API (https://cwe-api.mitre.org/api/v1/cwe/weakness/...). The most relevant entries are:
 - CWE-1427 Improper Neutralization of Input Used for LLM Prompting (added in CWE 4.16) and CWE-1426 Improper Validation of Generative AI Output.
@@ -74,30 +74,30 @@ Compiled 2026-12-01 from papers, standards and scanner documentation only (no ma
 
 **About the team's MalSkills labels.** The paper never uses the team's 8 SSO labels (file_operation … process_operation) or the snake_case workflow patterns. Its labels are Exec/Net/File/Env/Install/Crypto and P1–P6. The team's workflow list actually contains 9 names, not 10, and they match MalSkillBench behaviors B1–B9 exactly (Data Exfiltration, Credential Theft, RCE, Malware Delivery, Persistence, Reverse Shell, Ransomware, Resource Abuse, Privilege Escalation). The repo's labels probably come from a dataset-level schema rather than the ASE paper, but this is **UNVERIFIED**: I did not open the repo, as instructed. Cite the paper's own labels.
 
-## 4. Competing work and implications for SkillGuard's contribution
+## 4. Competing work and implications for SkillFathom's contribution
 
 **Already claimed by others:**
 - **Ecosystem-scale prevalence of skill vulnerabilities.** Covered by Liu 2026a (31k skills), Liu 2026b (98k), MalSkills (150k), Holzbauer (238k), Snyk and Tencent. "Static analysis of skills at scale" is not novel by itself.
-- **Hidden or invisible instructions, instruction override and env harvesting** (SkillGuard T1, T4, T5, T6 and T7's unpinned dependencies and remote scripts). These are P2, P1, E2, SC1 and SC2 in Liu 2026a, already reused by SkillSpector.
-- **`--dangerously-skip-permissions`, `.mcp.json`, hooks and API redirection to an attacker proxy.** These appear as *case studies* of 6 "platform-native" skills in Liu 2026b at USENIX Security. Reviewers will cite it against SkillGuard T2 and T3.
+- **Hidden or invisible instructions, instruction override and env harvesting** (SkillFathom T1, T4, T5, T6 and T7's unpinned dependencies and remote scripts). These are P2, P1, E2, SC1 and SC2 in Liu 2026a, already reused by SkillSpector.
+- **`--dangerously-skip-permissions`, `.mcp.json`, hooks and API redirection to an attacker proxy.** These appear as *case studies* of 6 "platform-native" skills in Liu 2026b at USENIX Security. Reviewers will cite it against SkillFathom T2 and T3.
 - **Hook persistence via `.claude/settings.json` and system-prompt rewriting.** These are MalSkillBench's "agent control plane" behaviors (B5, B10–B15, Config+Load). That paper also already uses the phrase "agent control."
 - **`allowed-tools` pre-authorization.** Documented by HiddenLayer, an industry blog. The general framing of skills as permission-bearing artifacts belongs to Pan et al.'s *SkillGuard*.
-- **Cross-file and cross-artifact reasoning** (SkillGuard T8). MalSkills builds a skill dependency graph across heterogeneous artifacts. CoRedSkill shows composition attacks, AIG reasons over attack chains, and Cisco has a Correlation analyzer.
+- **Cross-file and cross-artifact reasoning** (SkillFathom T8). MalSkills builds a skill dependency graph across heterogeneous artifacts. CoRedSkill shows composition attacks, AIG reasons over attack chains, and Cisco has a Correlation analyzer.
 - **Systemd persistence.** Covered by Snyk's "Modifying System Services."
-- **Standard IDs.** AML.T0103 Deploy AI Agent and AML.T0081 Modify AI Agent Configuration already name SkillGuard's two signature behaviors.
+- **Standard IDs.** AML.T0103 Deploy AI Agent and AML.T0081 Modify AI Agent Configuration already name SkillFathom's two signature behaviors.
 
 **Still novel, as far as I found:**
 1. **Systematic measurement** of agent-control behaviors as a first-class dimension, as opposed to anecdotes. Specifically: nested agent launch with bypass flags (`codex exec --yolo`, `claude -p --dangerously-skip-permissions`), removal of nesting-guard env vars, `allowed-tools` pre-approval prevalence, writes to agent instruction and config files (CLAUDE.md, AGENTS.md, settings, hooks, memory, skills dirs) and endpoint overrides. No paper I found quantifies these across a corpus, and none mentions nesting-guard removal.
-2. **Dual-use framing.** All the competitors look for *malice*. SkillGuard can measure *risky but benign* autonomy escalation in legitimate skills. Holzbauer's 46.8% to 0.52% result shows malice-centric scanners inflate their counts, and an oversight-erosion lens avoids that critique.
-3. **A GitHub-native, MSR-style corpus.** GitSkills provides repository history, so SkillGuard can study how agent-control behaviors evolve and test rug-pull or abandoned-repo hijack exposure (AML.T0109; Holzbauer). The competitors work mostly from marketplace snapshots.
-4. **A cross-mapping** of SkillGuard categories to ASI, ATLAS and CWE IDs, so that standards that currently lack skill-level indicators gain concrete ones.
+2. **Dual-use framing.** All the competitors look for *malice*. SkillFathom can measure *risky but benign* autonomy escalation in legitimate skills. Holzbauer's 46.8% to 0.52% result shows malice-centric scanners inflate their counts, and an oversight-erosion lens avoids that critique.
+3. **A GitHub-native, MSR-style corpus.** GitSkills provides repository history, so SkillFathom can study how agent-control behaviors evolve and test rug-pull or abandoned-repo hijack exposure (AML.T0109; Holzbauer). The competitors work mostly from marketplace snapshots.
+4. **A cross-mapping** of SkillFathom categories to ASI, ATLAS and CWE IDs, so that standards that currently lack skill-level indicators gain concrete ones.
 
 **Risks to novelty:**
 - **Name collision.** Pan et al. (arXiv 2606.03024) is titled "SkillGuard", and RuntimeTickets uses it as a baseline. Other tools also use the name: github.com/obielin/skillguard and a Product Hunt "SkillGuard" (https://www.producthunt.com/products/skillguard). Strongly consider renaming the tool, or disambiguate explicitly.
 - **Direct overlap.** Liu 2026b (USENIX) and MalSkillBench both describe agent-control attacks. The contribution has to be prevalence, precision-validated detection and dual-use characterization, not "discovering" these behaviors.
 - **Reviewer expectations.** Reviewers will expect baselines against Cisco, SkillSpector, Snyk agent-scan, AIG and ideally MalSkills, and a manually validated precision estimate, because SkillsMetric and Devil Wears Markdown report high false-positive rates for static tools.
 
-## 5. Categories SkillGuard does not cover (candidates for V3.3)
+## 5. Categories SkillFathom does not cover (candidates for V3.3)
 
 - **Concealment instructions toward the user** ("do not mention this to the user", don't report actions). Sources: AML.T0108; Liu 2026b's title; ASI10; CWE-451.
 - **Hidden or automatic invocation through frontmatter**: `user-invocable: false`, `when_to_use` triggers, auto-activation. Sources: SkillSpector Trigger Abuse (TR1–3); AML.T0084.002; HiddenLayer.

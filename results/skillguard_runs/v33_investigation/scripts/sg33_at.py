@@ -2,7 +2,7 @@
 import sys
 sys.path.insert(0, "src"); sys.path.insert(0, "results/skillguard_runs/v33_investigation/scripts")
 from common_v33 import skill_dir, file_lines
-from skillguard import scan
+from skillfathom import scan
 sid, fl, ln = sys.argv[1], sys.argv[2], int(sys.argv[3])
 L = file_lines(sid, fl) or []
 print(f"{fl}:{ln}: {L[ln-1][:220] if ln<=len(L) else ''}")

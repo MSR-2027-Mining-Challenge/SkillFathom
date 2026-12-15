@@ -4,8 +4,8 @@ Ordered by importance for the paper.
 
 ## Needs a decision by the team
 
-1. **Rename.** The paper calls the analyzer SkillFathom. Code, artifacts and this folder keep "SkillGuard" as
-   instructed. The rename of the repository and code is open.
+1. **Rename (done 2026-12-15).** The repository, docs and Python package are now SkillFathom. The frozen V3.3.0
+   source files, saved outputs and folder names such as `results/skillguard_runs/` keep "SkillGuard" so hashes stay valid.
 2. **Scope of the taxonomy:** privacy-impact behaviors (people search, D12) and commercial dark patterns (cost
    concealment, referral mandates). Include, or state as out of scope (PROPOSED_RULES.md, PR-12).
 3. **Which population is primary.** We kept the census definition (notebook-03 eligibility) for continuity. A case
@@ -36,7 +36,7 @@ Ordered by importance for the paper.
    configurations and next1000 subsets, the sensitivity range claim omitted V11, and three figure labels used binary
    rounding. All corrected with notes; details in `../paper/VERIFICATION_REPORT.md`, section K.
 
-10. **Analyzer bug:** `IndexError` at `src/skillguard/engine.py:1108` for 2 skills (empty argument list). Not patched
+10. **Analyzer bug:** `IndexError` at `src/skillfathom/engine.py:1108` for 2 skills (empty argument list). Not patched
     (frozen). Fix in the next version (PR-20).
 11. **Copies:** folders of copies were never listed. Occurrence weighting assumes identical folders, which is valid for
     SKILL.md evidence (64.6% of flagged skills have only SKILL.md evidence).

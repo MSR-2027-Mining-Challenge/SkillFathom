@@ -1,4 +1,4 @@
-# SkillGuard V3.3: prioritized implementation plan
+# SkillFathom V3.3: prioritized implementation plan
 
 *Based on the 2026-12-01 investigation ([SUMMARY.md](SUMMARY.md)). V3.2 stays frozen (package sha256 `c15e43c3…`). V3.3 is developed in a new package directory and evaluated against frozen V3.2, frozen V3.1, Cisco 2.3.1 and MalSkills. No lockbox content was read to write this plan.*
 
@@ -86,16 +86,16 @@ These are added because our assessment shows real, uncovered or mislabeled insta
 | E4 Lockbox | After freeze: V3.3 vs V3.2 vs V3.1 vs Cisco core vs MalSkills on the 250 lockbox skills; blinded, protocol-based labels for all alerts plus a random no-alert sample for recall | precision per tool and region (exclusive/shared), recall estimate from the no-alert sample, Wilson CIs, cluster-aware by repository | needs a labelling decision (§7) |
 | E5 Reliability | Second-rater agreement on labels (Cohen's κ on detection) | κ | AI–AI now; human if available |
 
-- **Report by evidence level and by region:** SkillGuard-only, shared and other-only. Exclusive findings were the weakest part of the current story.
+- **Report by evidence level and by region:** SkillFathom-only, shared and other-only. Exclusive findings were the weakest part of the current story.
 - **Compare tools only on comparable units:** skill-level flags, and location-level within ±3 lines. Never pool ATR.
 
 ## 6. Scaling to the full GitSkills sample (13,000 representatives)
 
-1. **Cost:** SkillGuard needs seconds per 1,000 skills, so the full sample is cheap. The bottleneck is Cisco: about 5 s per scan, so 13,000 × 1 primary configuration ≈ 18 h serial and ≈ 5 h at 4 workers. MalSkills took about 3 h per 1,000 at 4 workers. Run SkillGuard on everything; run Cisco and MalSkills on the full sample only in their primary configuration.
+1. **Cost:** SkillFathom needs seconds per 1,000 skills, so the full sample is cheap. The bottleneck is Cisco: about 5 s per scan, so 13,000 × 1 primary configuration ≈ 18 h serial and ≈ 5 h at 4 workers. MalSkills took about 3 h per 1,000 at 4 workers. Run SkillFathom on everything; run Cisco and MalSkills on the full sample only in their primary configuration.
 2. **Stratify and weight** with the same 3 strata and design weights. Report research-corpus skills (81 unique) separately.
 3. **Order:**
    - V3.3 frozen;
-   - full-sample SkillGuard run, deterministic, with the run twice to check identity;
+   - full-sample SkillFathom run, deterministic, with the run twice to check identity;
    - a Cisco/MalSkills full run in batches with the next1000 harness (`run_next1000.py` already handles crash recovery, digests and lockbox splitting);
    - three-way prevalence with CIs.
 4. **Exclusions:** keep the lockbox and every earlier evaluation sample out of any tuning. A full-sample run is a *measurement* run after freeze, not development data.

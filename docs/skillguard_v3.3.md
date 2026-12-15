@@ -1,6 +1,6 @@
-# SkillGuard V3.3
+# SkillFathom V3.3
 
-SkillGuard is a static, read-only analyzer for AI agent skill folders (`SKILL.md` plus scripts, references and configuration). It never imports or executes skill content.
+SkillFathom is a static, read-only analyzer for AI agent skill folders (`SKILL.md` plus scripts, references and configuration). It never imports or executes skill content.
 
 V3.3 is built on V3.2. It changes three things:
 - it fixes the precision problems found in the 2026-12-01 investigation ([`v33_investigation/SUMMARY.md`](../results/skillguard_runs/v33_investigation/SUMMARY.md));
@@ -10,13 +10,13 @@ V3.3 is built on V3.2. It changes three things:
 Evaluation results are in [`v33_dev/REPORT_v33_dev.md`](../results/skillguard_runs/v33_dev/REPORT_v33_dev.md).
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m skillguard path/to/skill [--json]      # V3.3 (schema 5.1)
+PYTHONPATH=src .venv/bin/python -m skillfathom path/to/skill [--json]      # V3.3 (schema 5.1)
 PYTHONPATH=src .venv/bin/python -m skillguard_v32 path/to/skill [--json]  # frozen V3.2 for comparison
 ```
 
 | Version | Location | Combined source sha256 |
 |---|---|---|
-| V3.3.0 (freeze candidate, 2026-12-01) | `src/skillguard/` | `e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925` |
+| V3.3.0 (freeze candidate, 2026-12-01) | `src/skillfathom/` | `e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925` |
 | V3.2 (frozen) | `src/skillguard_v32/` | `c15e43c3d796dd5fc00aff62671fa2977adb7a76a18b7f888e39785e9f9aa82b` |
 
 ## What changed

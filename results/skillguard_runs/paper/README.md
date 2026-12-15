@@ -1,7 +1,7 @@
 # paper: reproducible numbers, tables and figures for the manuscript
 
-*Beyond Code: Mining Security-Relevant Behaviors in Agent Skills.* The analyzer is called SkillFathom in the paper
-(`\toolname`); code and earlier artifacts keep the name SkillGuard.
+*Beyond Code: Mining Security-Relevant Behaviors in Agent Skills.* The analyzer is SkillFathom (`\toolname`), formerly
+SkillGuard; the frozen V3.3.0 source files and earlier artifacts keep the old name so their hashes stay valid.
 
 The manuscript takes every number, table and figure from saved experiment outputs through this pipeline. Nothing is
 typed by hand, and no scan, Cisco or MalSkills run is repeated.

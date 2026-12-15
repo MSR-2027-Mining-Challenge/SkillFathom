@@ -80,7 +80,7 @@ def materialize(repo, path, folder):
 
 
 def work(rec):
-    from skillguard import scan
+    from skillfathom import scan
     folder = Path(tempfile.mkdtemp(dir=_tmp))
     try:
         written, refused = materialize(rec["repo"], rec["skill_path"], folder)
@@ -154,7 +154,7 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--tmp", default=None, help="parent dir for temporary skill folders (outside the repo)")
     a = ap.parse_args()
-    from skillguard.scanner import _tool_sha, VERSION
+    from skillfathom.scanner import _tool_sha, VERSION
     assert _tool_sha() == FROZEN, "not the frozen V3.3.0"
     recs = load_frame(a.limit)
     t0 = time.time()

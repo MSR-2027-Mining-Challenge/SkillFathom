@@ -1,7 +1,7 @@
-# Frozen SkillGuard V3.3.0 across the official GitSkills sample (13,000 skills)
+# Frozen SkillFathom V3.3.0 across the official GitSkills sample (13,000 skills)
 
 **Tool and data:**
-- Tool: SkillGuard V3.3.0 (sha256 `e40dc4dd…`), frozen and evaluated on the held-out lockbox before this run ([REPORT_heldout.md](../heldout_v33/REPORT_heldout.md)).
+- Tool: SkillFathom V3.3.0 (sha256 `e40dc4dd…`), frozen and evaluated on the held-out lockbox before this run ([REPORT_heldout.md](../heldout_v33/REPORT_heldout.md)).
 - Data: GitSkills sample DB (sha256 `683888c9…`). Every representative SKILL.md (one per distinct content hash) is included: 13,000 skills. The primary population comes from 7,892 repositories.
 
 **How the run worked** (`run_fullsample.py`):
@@ -10,7 +10,7 @@
 - A 300-skill re-scan was identical.
 - **Validation:** the 750 open next1000 skills give identical V3.3 findings here and in the exported folders used for evaluation.
 
-> SkillGuard reports **capabilities and risk indicators, not confirmed vulnerabilities**. Its held-out precision (AI-assisted labels) is 87% of alerts correct, 67% correct with an accurate label, and 71% security-relevant. Line-level recall on an audit of 45 skills was 12%.
+> SkillFathom reports **capabilities and risk indicators, not confirmed vulnerabilities**. Its held-out precision (AI-assisted labels) is 87% of alerts correct, 67% correct with an accurate label, and 71% security-relevant. Line-level recall on an audit of 45 skills was 12%.
 
 ## Population
 

@@ -1,4 +1,4 @@
-# fulldataset_v33: frozen SkillFathom (SkillGuard V3.3.0) on the full GitSkills release
+# fulldataset_v33: frozen SkillFathom V3.3.0 (formerly SkillGuard) on the full GitSkills release
 
 Start with **[REPORT_fulldataset.md](REPORT_fulldataset.md)** (comprehensive) or
 **[PAPER_RESULTS_FULL_BY_RQ.md](PAPER_RESULTS_FULL_BY_RQ.md)** (concise, by RQ).

@@ -1,4 +1,4 @@
-# Proposal: 1,000-skill Cisco Static/Behavioral experiment with a SkillGuard comparison
+# Proposal: 1,000-skill Cisco Static/Behavioral experiment with a SkillFathom comparison
 
 **Status:** proposal only. No scans have been launched. Every number comes from `plan_1000_dryrun.py` → `dryrun_numbers.json` (read-only: notebook-03 sampling frame, GitSkills sample DB, Nov-3 and fresh-100 timings).
 
@@ -7,7 +7,7 @@
 | RQ | Question | Primary measure |
 |---|---|---|
 | RQ1 | How common are agent-specific capabilities in GitSkills skills? These are nested agent launches, agent-config/memory writes, env-marker removal, scheduling, permission bypass, credential access, and hidden or future-session instructions. | Design-weighted prevalence per capability, with 95% CIs, overall and per stratum |
-| RQ2 | Does Cisco Static/Behavioral report these behaviors? | Share of SkillGuard behaviors that have a Cisco security finding within ±3 lines (and in the same file) |
+| RQ2 | Does Cisco Static/Behavioral report these behaviors? | Share of SkillFathom behaviors that have a Cisco security finding within ±3 lines (and in the same file) |
 | RQ3 | How much of each skill does each tool actually analyze? | Folder completeness, scan outcomes (complete, partial, failed, skipped), and files by format analyzed vs not analyzed |
 | RQ4 | How accurate are both tools when the answer is known? | Precision and recall on a separate controlled ground-truth corpus (section 7) |
 
@@ -45,7 +45,7 @@ A capability is not a vulnerability. Findings from real skills are reported as c
 - **Why a new seed:** with seed 2027, the first 10 per stratum would reproduce the Nov-3 dev sample exactly.
 - **Do not exclude the 220 skills used before** (dev 30, held-out 2028, fresh-100). Excluding them would make the sample a non-probability sample, and notebook 03 has no exclusion option.
 
-  Instead, flag them: about 31 scripts, 8 supporting and 2 SKILL.md-only skills are expected to overlap. Report a sensitivity analysis without them, because SkillGuard was tuned on some of them.
+  Instead, flag them: about 31 scripts, 8 supporting and 2 SKILL.md-only skills are expected to overlap. Report a sensitivity analysis without them, because SkillFathom was tuned on some of them.
 
 ## 3. Cisco scanner settings (unchanged from the Nov-3 baseline)
 
@@ -68,7 +68,7 @@ A capability is not a vulnerability. Findings from real skills are reported as c
 | **Total Cisco calls** | **4,000** (3,696 if incomplete folders are skipped) |
 | Time per call (measured) | 5.08 s mean (Nov-3: 5.43 s over 4 configurations; fresh-100: 4.88 s; max 11 s) |
 | **Runtime, sequential** | **≈ 5.6 h** (5.2 h without incomplete folders) |
-| SkillGuard V3.1 on the same exported folders | ≈ 17 ms per skill → under 30 s in total |
+| SkillFathom V3.1 on the same exported folders | ≈ 17 ms per skill → under 30 s in total |
 | Cisco reports | ≈ 4,000 × 4.8 KB ≈ 20 MB |
 | Exported skill folders | ≈ 0.3 GB (scripts mean 0.52 MB, supporting 0.16 MB); 644 GB free |
 | Machine | 10 cores, 32 GB RAM. Notebook 01 runs sequentially, which is fine at this size. |
@@ -87,32 +87,32 @@ For every skill and configuration, record:
 - the files missing from the database
 - Cisco's scan-coverage rules (for example `SKILL_LOAD_FALLBACK_USED`)
 
-For SkillGuard, record per file whether it was analyzed as code, scanned only by the text heuristic, or not analyzed. In the eligible scripts stratum, only **54% of supporting files** are in formats SkillGuard analyzes (`.md`, `.py`, `.sh`, `.ps1`). The rest are mostly JS/TS, JSON, images and HTML. In the supporting stratum the figure is 78%. This is a stated SkillGuard limitation; Cisco covers JS/TS.
+For SkillFathom, record per file whether it was analyzed as code, scanned only by the text heuristic, or not analyzed. In the eligible scripts stratum, only **54% of supporting files** are in formats SkillFathom analyzes (`.md`, `.py`, `.sh`, `.ps1`). The rest are mostly JS/TS, JSON, images and HTML. In the supporting stratum the figure is 78%. This is a stated SkillFathom limitation; Cisco covers JS/TS.
 
-## 6. SkillGuard ↔ Cisco comparison (RQ1–RQ2)
+## 6. SkillFathom ↔ Cisco comparison (RQ1–RQ2)
 
-- **Inputs:** identical. SkillGuard runs on the exact `full/` folders that notebook 01 exported, using the frozen V3.1 (`versions/skillguard_capabilities_v3.1_eebc59e7.py`).
+- **Inputs:** identical. SkillFathom runs on the exact `full/` folders that notebook 01 exported, using the frozen V3.1 (`versions/skillguard_capabilities_v3.1_eebc59e7.py`).
 - **Units:**
-  - SkillGuard: *distinct behaviors* (V3.1 grouping), never raw rows.
+  - SkillFathom: *distinct behaviors* (V3.1 grouping), never raw rows.
   - Cisco: findings deduplicated by (skill, file, line, rule) across the two analyzer modes, keeping security kinds only.
-- **Matching:** a SkillGuard behavior is "also reported by Cisco" if any Cisco security finding is within ±3 lines in the same file. Results are also reported at the file level and the skill level.
+- **Matching:** a SkillFathom behavior is "also reported by Cisco" if any Cisco security finding is within ±3 lines in the same file. Results are also reported at the file level and the skill level.
 - **Outputs:**
   - per capability: weighted prevalence and CI, Cisco overlap rate, evidence level (code, generated, documentation, instruction), review priority
-  - per Cisco research category: prevalence, plus the SkillGuard overlap in the reverse direction
+  - per Cisco research category: prevalence, plus the SkillFathom overlap in the reverse direction
 - **Sensitivity analyses:**
   - without the 220 earlier skills
   - without incomplete folders
-  - code-level SkillGuard behaviors only (dropping text-heuristic behaviors)
+  - code-level SkillFathom behaviors only (dropping text-heuristic behaviors)
 
 ## 7. Accuracy without human labeling: controlled ground-truth corpus (RQ4)
 
 This is a separate, small benchmark where the label is known by construction:
-- **Positives:** one controlled case per capability (7) and carrier (Python, shell, PowerShell, Markdown code fence, Markdown prose, generated string, disguised file) where applicable, about 40 cases. Many already exist as SkillGuard regression-test inputs.
+- **Positives:** one controlled case per capability (7) and carrier (Python, shell, PowerShell, Markdown code fence, Markdown prose, generated string, disguised file) where applicable, about 40 cases. Many already exist as SkillFathom regression-test inputs.
 - **Negatives:** one matched benign look-alike for each positive, about 40 cases (negation, read-only use, existence checks, descriptive "silently", option tables, install docs).
 - **Injection:** the snippets are injected into copies of benign skills drawn from the sample (seeded), so that skill context is realistic.
 - **Runs:** both tools scan every case. Cisco uses the full-folder default and behavioral modes, about 160 calls (~15 min).
 - **Metrics:** precision, recall and F1 per tool and per capability or carrier, with Wilson CIs.
-- **Bias control:** the corpus is written *before* either tool is run on it and frozen with hashes. This addresses the bias of SkillGuard being tuned on its own tests: half of the cases should be new, in variants not present in the unit tests.
+- **Bias control:** the corpus is written *before* either tool is run on it and frozen with hashes. This addresses the bias of SkillFathom being tuned on its own tests: half of the cases should be new, in variants not present in the unit tests.
 
 **AI assessments:** any judgment about real-skill findings (for example "this behavior looks legitimate") is labeled provisional AI and kept in separate files. It is never used as ground truth or mixed into the metrics.
 
@@ -120,7 +120,7 @@ This is a separate, small benchmark where the label is known by construction:
 
 New run folders only:
 - `results/cisco_dataset_runs/agent_skills_sample/runs/<date>_sample1000-seed2030-batch{1..4}/` (notebook 01, unchanged format)
-- `results/skillguard_runs/main1000/<run>/` with SkillGuard raw results, behaviors, coverage, comparison and summary JSON
+- `results/skillguard_runs/main1000/<run>/` with SkillFathom raw results, behaviors, coverage, comparison and summary JSON
 - `results/skillguard_runs/ground_truth/<corpus>/` with the corpus, hashes and tool outputs
 
 Nothing in `skill_security_study/`, earlier runs or Cisco baselines is modified.

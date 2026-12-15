@@ -33,7 +33,7 @@ import pandas as pd  # noqa: E402
 from common import AGENT_SPECIFIC, CAT_NAMES, FROZEN, FULL, HERE, REPO, STRATA  # noqa: E402
 
 sys.path.insert(0, str(REPO / "src"))
-from skillguard import taxonomy as T  # noqa: E402
+from skillfathom import taxonomy as T  # noqa: E402
 
 SEED = 2041
 OUT = HERE / "analysis"

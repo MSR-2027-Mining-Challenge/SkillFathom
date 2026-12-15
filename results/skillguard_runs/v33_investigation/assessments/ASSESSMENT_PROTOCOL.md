@@ -3,9 +3,9 @@
 **Status of labels produced with this protocol: AI-assisted, single-rater, provisional. Not human-validated.**
 
 ## Scope and safety
-- Items: findings of SkillGuard V3.2, Cisco 2.3.1 (full folder, behavioral) and MalSkills (static SSOs) on the **750 open skills** of the seed-2031 next1000 sample. The 250 lockbox skills are never read.
+- Items: findings of SkillFathom V3.2, Cisco 2.3.1 (full folder, behavioral) and MalSkills (static SSOs) on the **750 open skills** of the seed-2031 next1000 sample. The 250 lockbox skills are never read.
 - Each item comes from `packets/*.jsonl` with a redacted ±6-line source context. An assessor may read more of the **same skill's** exported folder (`results/cisco_dataset_runs/agent_skills_sample/runs/<batch>/<skill_id>/full/`) for context, read-only. Nothing is executed, imported or installed. No other skill folder is opened.
-- Sampling: SkillGuard reviewable behaviors and chains are a census; Cisco CRITICAL/HIGH are a census, MEDIUM/LOW up to 4 per rule (`weight` = rule size / sampled); MalSkills SSOs 12 per category (`weight`). See `item_index.csv`.
+- Sampling: SkillFathom reviewable behaviors and chains are a census; Cisco CRITICAL/HIGH are a census, MEDIUM/LOW up to 4 per rule (`weight` = rule size / sampled); MalSkills SSOs 12 per category (`weight`). See `item_index.csv`.
 
 ## Label fields (one row per item)
 | Field | Values |

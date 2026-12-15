@@ -1,4 +1,4 @@
-# SkillGuard V3.3: development evaluation (2026-12-01)
+# SkillFathom V3.3: development evaluation (2026-12-01)
 
 > **Read the numbers this way.**
 > - **Development data:** every result is from the 750 **open** next1000 skills. The same skills informed V3.3, so nothing here is a held-out estimate.
@@ -6,7 +6,7 @@
 > - **Lockbox:** no lockbox skill file or sealed table was read. The helpers refuse lockbox IDs and `sealed/` paths.
 
 **Versions compared:**
-- V3.3.0 freeze candidate (`src/skillguard`, sha256 `e40dc4dd…`);
+- V3.3.0 freeze candidate (`src/skillfathom`, sha256 `e40dc4dd…`);
 - frozen V3.2 (`src/skillguard_v32`, sha256 `c15e43c3…`).
 
 What changed is described in [docs/skillguard_v3.3.md](../../../docs/skillguard_v3.3.md).
@@ -23,7 +23,7 @@ Cases are synthetic reproductions of the patterns found in the assessment; no da
 
 ## 2. Re-evaluation of the 538 assessed findings
 
-### 2.1 The 188 V3.2 SkillGuard behaviors (labels from the investigation)
+### 2.1 The 188 V3.2 SkillFathom behaviors (labels from the investigation)
 
 | AI label of the V3.2 finding | n | V3.3 outcome |
 |---|---|---|

@@ -1,17 +1,17 @@
-# SkillGuard V3.2
+# SkillFathom V3.2
 
-SkillGuard is a static, read-only security analyzer for AI agent skill folders (`SKILL.md` plus bundled scripts, references and configuration). V3.2 is the first version organized around a security taxonomy. It separates what a skill **can do** (capabilities) from what **deserves review** (risk indicators). A **confirmed issue** can only come from an independent human validation record.
+SkillFathom is a static, read-only security analyzer for AI agent skill folders (`SKILL.md` plus bundled scripts, references and configuration). V3.2 is the first version organized around a security taxonomy. It separates what a skill **can do** (capabilities) from what **deserves review** (risk indicators). A **confirmed issue** can only come from an independent human validation record.
 
-- **Code:** `src/skillguard/` (package). Frozen V3.1 stays unchanged in `src/skillguard_capabilities.py` and `results/skillguard_runs/versions/`.
+- **Code:** `src/skillfathom/` (package). Frozen V3.1 stays unchanged in `src/skillguard_capabilities.py` and `results/skillguard_runs/versions/`.
 - **Output schema:** [skillguard_v3.2_schema.md](skillguard_v3.2_schema.md).
 - **Evaluation:**
   - [benchmark report](../benchmarks/skillguard_v32/results/BENCHMARK_REPORT.md)
   - [V3.1 vs V3.2 report](../results/skillguard_runs/v32_regression/REPORT_v32.md)
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m skillguard path/to/skill            # text report, grouped by review priority
-PYTHONPATH=src .venv/bin/python -m skillguard path/to/skill --json     # machine-readable (schema 5.0)
-PYTHONPATH=src .venv/bin/python -m skillguard path/to/skill --validations reviews.json
+PYTHONPATH=src .venv/bin/python -m skillfathom path/to/skill            # text report, grouped by review priority
+PYTHONPATH=src .venv/bin/python -m skillfathom path/to/skill --json     # machine-readable (schema 5.0)
+PYTHONPATH=src .venv/bin/python -m skillfathom path/to/skill --validations reviews.json
 ```
 
 Nothing from a skill is imported or executed. Symlinks are not followed. Files over 2 MB, binary files and malformed input are reported in the coverage section instead of being silently skipped.

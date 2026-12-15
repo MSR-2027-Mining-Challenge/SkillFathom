@@ -1,4 +1,4 @@
-# SkillGuard V3.2: development evaluation and comparison with frozen V3.1
+# SkillFathom V3.2: development evaluation and comparison with frozen V3.1
 
 **Date:** 2026-11-22. **Branch:** `skillguard-v3.2`.
 
@@ -153,7 +153,7 @@ The real-skill output was inspected item by item for every new capability and ev
 - **`tool_preapproval` from `allowed-tools`** appears in 128 skills; most are scoped and info. It is reported for transparency and excluded from priority.
 - **Not analyzed:** HTML, `.txt`, compiled languages.
 - **No interprocedural or cross-language dataflow.** Chains connect findings by file and instruction links, not by value flow.
-- **Incomplete-folder anomaly:** the main1000 observation that incomplete script folders carry more SkillGuard behaviors was not investigated further here.
+- **Incomplete-folder anomaly:** the main1000 observation that incomplete script folders carry more SkillFathom behaviors was not investigated further here.
 
 ## 5. Scanner comparison
 
@@ -206,7 +206,7 @@ By capability:
 
 ### Summary: what each tool covers (from the research plan, checked against these runs)
 
-| Area | Cisco core | Cisco ATR (optional) | MalSkills (static) | SkillGuard V3.2 |
+| Area | Cisco core | Cisco ATR (optional) | MalSkills (static) | SkillFathom V3.2 |
 |---|---|---|---|---|
 | Generic code security, secrets, prompt injection | yes | yes (prose regex) | operation evidence plus malicious-chain patterns | out of scope (deliberately) |
 | Agent configuration content (hooks, MCP, permission modes, auto-approve, endpoints) | no | regex on paths/prose only | generic file/config operations | **parsed structure** |
@@ -223,7 +223,7 @@ Prepared, not launched; see [../next1000/README.md](../next1000/README.md).
 
 - **Sample:** seed 2031, 400/300/300, with 2,174 previously used identities excluded.
 - **Lockbox:** 250 skills, untouched.
-- **Pilot:** 12 skills through notebook 01 (48 Cisco scans), export verification, Cisco + ATR, SkillGuard V3.1 and V3.2. Byte-identical exports, deterministic outputs.
+- **Pilot:** 12 skills through notebook 01 (48 Cisco scans), export verification, Cisco + ATR, SkillFathom V3.1 and V3.2. Byte-identical exports, deterministic outputs.
 - **MalSkills:** the corpus is prepared, but MalSkills is not installed in this environment.
 
 ## Reproduce

@@ -1,11 +1,11 @@
-# 1,000-skill experiment: Cisco skill-scanner 2.3.1 and SkillGuard V3.1 (seed 2030)
+# 1,000-skill experiment: Cisco skill-scanner 2.3.1 and SkillFathom V3.1 (seed 2030)
 
 **Status:** all 4 batches finished, and all 4,000 Cisco scans were verified. This is a consolidated analysis; nothing has been committed.
 **Consolidated outputs:** `consolidated/2026-11-16_012423_4runs/` (`summary.json`, `tables/*.csv`, `figures/fig1–fig6.png`). They are produced by `analyze_main1000.py` (sha256 `summary.json → analysis_sha256`).
 **Raw inputs, all preserved:**
 
 - Cisco runs: `results/cisco_dataset_runs/agent_skills_sample/runs/*_sample1000-seed2030-batch{1..4}/`
-- SkillGuard outputs: `skillguard/<run>/`
+- SkillFathom outputs: `skillguard/<run>/`
 - Executed notebook copies: `provenance/`
 - Run log: `main_run_log.jsonl`
 - Gate investigations: `SCAN_STATUS_INVESTIGATION.md`, covering batches 1, 3 and 4
@@ -15,9 +15,9 @@
 - **Cisco security finding:** a notebook-01 row with `finding_kind = security`. Metadata-quality and scan-coverage rows are counted separately.
   - A finding is an **alert, not a confirmed vulnerability**.
   - **A missing Cisco alert is not a false negative.** No ground truth exists for these 1,000 skills, and none was created (no manual labeling).
-- **SkillGuard behavior:** a grouped agent-specific *capability*, such as invoking a nested agent, editing agent configuration, or an instruction to bypass approval.
+- **SkillFathom behavior:** a grouped agent-specific *capability*, such as invoking a nested agent, editing agent configuration, or an instruction to bypass approval.
   - Every behavior keeps `assessment = needs_context`.
-  - **A capability is not a vulnerability.** The SkillGuard numbers below are a *capability inventory*. They are not validated detection performance, and no precision or recall figures are reported or implied.
+  - **A capability is not a vulnerability.** The SkillFathom numbers below are a *capability inventory*. They are not validated detection performance, and no precision or recall figures are reported or implied.
 - **Unit of analysis:** the skill (the share of skills with at least one item), unless a figure says findings or files.
 - **Population estimates ("weighted"):**
   - stratified design weights N_h/n_h: scripts 1,404/400, supporting files without scripts 2,634/300, SKILL.md only 7,260/300
@@ -33,7 +33,7 @@
 | Cisco scans | 4,000 of 4,000 executed (250 skills × 4 configurations × 4 batches); scanner 2.3.1, policy `balanced`, fingerprint `3f48e661…`; no LLM or OSV analyzers |
 | Status | **3,712 `COMPLETE`**, 272 `PARTIAL`, 12 `CONTRACT_ONLY`, 4 `FAILED_SCANNER_ERROR` |
 | Runtime | 3.18 h of scan time (mean 2.87 s per scan); batch 1 averaged 4.0 s and batches 2–4 averaged 2.5 s |
-| SkillGuard V3.1 | frozen `eebc59e7` (hash-checked on every batch); 1,000 skills, 5,280 files, about 11 s total; skill code is never executed |
+| SkillFathom V3.1 | frozen `eebc59e7` (hash-checked on every batch); 1,000 skills, 5,280 files, about 11 s total; skill code is never executed |
 | Restarts | none needed. The orchestrator paused 3 times at the strict status gate; each pause was investigated, and no scan was repeated |
 
 **The 81 skills outside the primary set.** Every one has a known cause in its input or a known Cisco issue:
@@ -44,7 +44,7 @@
 | Known `FindingContract` / `UNKNOWN_BUNDLED_PYTHON_RULE` registration error | 12 | Full folder, behavioral only (`CONTRACT_ONLY`) | findings kept; the other 3 configurations are complete |
 | SKILL.md contains a NUL byte that is also in the source DB text (`android-icon-processing`); Cisco refuses binary content | 1 | all 4 (`FAILED_SCANNER_ERROR`) | none |
 
-By stratum the 81 are: scripts 44 of 400 (11%), supporting files 16 of 300 (5%), SKILL.md only 21 of 300 (7%). Skills with malformed frontmatter are not missing at random, so the primary Cisco rates describe skills that Cisco can load fully. SkillGuard analyzed all 1,000 skills, including these 81.
+By stratum the 81 are: scripts 44 of 400 (11%), supporting files 16 of 300 (5%), SKILL.md only 21 of 300 (7%). Skills with malformed frontmatter are not missing at random, so the primary Cisco rates describe skills that Cisco can load fully. SkillFathom analyzed all 1,000 skills, including these 81.
 
 ## 2. Coverage limitations
 
@@ -55,17 +55,17 @@ By stratum the 81 are: scripts 44 of 400 (11%), supporting files 16 of 300 (5%),
 | SKILL.md only (300) | 300 | 0 | 0 |
 
 - **Missing files.** 2,848 listed files have no stored text in the snapshot. That count covers only skills with a complete listing. For the 23 truncated-listing skills, the number of missing files is **unknown, not zero**: `coverage_per_skill.csv` records them as `"unknown"`. Both tools saw exactly the same partial folders.
-- **What SkillGuard analyzes** (fig. 5, share of exported files):
+- **What SkillFathom analyzes** (fig. 5, share of exported files):
   - Scripts: 48% parsed as code (Python, shell, PowerShell), 27% covered only by the Markdown/text heuristic, 24% not analyzed.
   - Supporting files: 22% code, 66% text, 12% not analyzed.
   - Most common file types not analyzed: `.json` 291, `.mjs` 124, `.yaml` 112, `.txt` 89, `.ts` 77, `.js` 71.
-  - **SkillGuard has no JavaScript/TypeScript analysis**, whereas Cisco reports many JS findings (§4). This is a known coverage gap, not evidence that those files are benign.
+  - **SkillFathom has no JavaScript/TypeScript analysis**, whereas Cisco reports many JS findings (§4). This is a known coverage gap, not evidence that those files are benign.
 - **Cisco coverage notes:**
   - The only scan-coverage rule that fired is `SKILL_LOAD_FALLBACK_USED`, 272 times: the 68 frontmatter skills × 4 configurations.
   - Cisco 2.3.1 does not report unparsed files.
 
 ![Folder completeness](consolidated/2026-11-16_012423_4runs/figures/fig6_folder_completeness.png)
-![SkillGuard file coverage](consolidated/2026-11-16_012423_4runs/figures/fig5_skillguard_file_coverage.png)
+![SkillFathom file coverage](consolidated/2026-11-16_012423_4runs/figures/fig5_skillguard_file_coverage.png)
 
 ## 3. Cisco: overall rates and scan configurations
 
@@ -143,7 +143,7 @@ Full folder, both modes combined, findings deduplicated per (skill, rule, file, 
 
 ![Cisco categories](consolidated/2026-11-16_012423_4runs/figures/fig3_cisco_categories_weighted.png)
 
-## 6. SkillGuard V3.1 capability inventory
+## 6. SkillFathom V3.1 capability inventory
 
 All 1,000 skills. Tables: `skillguard_capabilities.csv`, `skillguard_behaviors_all.csv`.
 
@@ -168,9 +168,9 @@ All 1,000 skills. Tables: `skillguard_capabilities.csv`, `skillguard_behaviors_a
   - They are: approval bypass (6), credential access (6), removal of the agent's environment marker (3), suspicious future-session instructions (2) and 1 nested agent invocation.
   - "High" means *look at this first*, not *malicious*.
 
-![SkillGuard capabilities](consolidated/2026-11-16_012423_4runs/figures/fig4_skillguard_capabilities_weighted.png)
+![SkillFathom capabilities](consolidated/2026-11-16_012423_4runs/figures/fig4_skillguard_capabilities_weighted.png)
 
-## 7. How Cisco and SkillGuard relate
+## 7. How Cisco and SkillFathom relate
 
 This section describes overlap only; it does not measure accuracy.
 
@@ -178,12 +178,12 @@ This section describes overlap only; it does not measure accuracy.
 
 | | Cisco security finding | No Cisco security finding |
 |---|---|---|
-| **SkillGuard behavior** | 55 | 81 |
-| **No SkillGuard behavior** | 162 | 621 |
+| **SkillFathom behavior** | 55 | 81 |
+| **No SkillFathom behavior** | 162 | 621 |
 
 **Location level:**
 
-- Only **4 of 244** SkillGuard behaviors have a Cisco security finding within ±3 lines of the same file.
+- Only **4 of 244** SkillFathom behaviors have a Cisco security finding within ±3 lines of the same file.
   - The 4 are: a scheduler instruction next to `ACTIVE_OS_PERSISTENCE_DIRECTIVE`, a suspicious instruction next to `PIPELINE_TAINT_FLOW`, and nested-agent / approval-bypass instructions next to `BEHAVIOR_BASH_TAINT_FLOW`.
   - One of them (`launchd-cron-installer`) comes from a `PARTIAL` scan.
 - In the 55 skills flagged by both tools, the two flag different things. Cisco's categories in those skills are mostly command execution (38), excessive permissions / undeclared network (20) and network / exfiltration (19).
@@ -192,15 +192,15 @@ This section describes overlap only; it does not measure accuracy.
 
 - The two tools measure different properties:
   - **Cisco** mostly flags code-level patterns in bundled scripts: JS/Python execution, network use, and manifest mismatches.
-  - **SkillGuard** mostly inventories agent-directed instructions in Markdown: spawning sub-agents, editing agent config, and skipping approvals. These are not Cisco rule categories.
-- **The 81 "SkillGuard only" skills are not Cisco false negatives**, and the 162 "Cisco only" skills are not SkillGuard misses: neither tool claims to cover the other's property, and no ground truth was established. Whether any of these capabilities is *harmful* in context was not assessed.
-- SkillGuard's controlled test cases (55 tests) and the earlier provisional evaluations remain the only evidence of its correctness. This experiment measures **prevalence and coverage, not detection performance**.
+  - **SkillFathom** mostly inventories agent-directed instructions in Markdown: spawning sub-agents, editing agent config, and skipping approvals. These are not Cisco rule categories.
+- **The 81 "SkillFathom only" skills are not Cisco false negatives**, and the 162 "Cisco only" skills are not SkillFathom misses: neither tool claims to cover the other's property, and no ground truth was established. Whether any of these capabilities is *harmful* in context was not assessed.
+- SkillFathom's controlled test cases (55 tests) and the earlier provisional evaluations remain the only evidence of its correctness. This experiment measures **prevalence and coverage, not detection performance**.
 
 ## 8. Sensitivity analyses
 
 Table: `sensitivity.csv`. Weighted % with 95% CI.
 
-| Subset | n | Cisco security (full folder) | SkillGuard any behavior |
+| Subset | n | Cisco security (full folder) | SkillFathom any behavior |
 |---|---|---|---|
 | Primary (all 4 scans complete) | 919 | 9.63 (8.34–10.92) | 10.68 (8.54–12.82) |
 | Primary, excluding the 44 previously examined skills | 880 | 9.82 (8.50–11.13) | 10.89 (8.71–13.06) |
@@ -208,21 +208,21 @@ Table: `sensitivity.csv`. Weighted % with 95% CI.
 | Primary, excluding previously examined, complete folders only | 748 | 9.36 (7.95–10.76) | 9.24 (7.06–11.42) |
 | All 1,000 skills, including findings from `PARTIAL`/`CONTRACT_ONLY` scans | 1,000 | 9.70 (8.48–10.91) | 10.99 (8.87–13.11) |
 
-- **Previously examined skills.** Excluding the skills used during SkillGuard development or earlier held-out testing changes nothing materially (SkillGuard 10.68% → 10.89%), so the development overlap does not inflate the inventory.
-- **Incomplete folders.** These matter mainly for SkillGuard in the scripts stratum. Script skills whose folder has *files without stored text* carry SkillGuard behaviors far more often (36 of 89) than complete script folders (34 of 288).
+- **Previously examined skills.** Excluding the skills used during SkillFathom development or earlier held-out testing changes nothing materially (SkillFathom 10.68% → 10.89%), so the development overlap does not inflate the inventory.
+- **Incomplete folders.** These matter mainly for SkillFathom in the scripts stratum. Script skills whose folder has *files without stored text* carry SkillFathom behaviors far more often (36 of 89) than complete script folders (34 of 288).
   - The likely reason is that such folders belong to larger agent-framework repositories. This was **not verified**; it is an observation for follow-up.
   - Cisco's flag rate among script skills is similar across complete (128/257 primary), files-without-text (43/77) and truncated (15/22) folders.
 - **Exclusions.** Including the 81 excluded skills, with their partial findings, moves the Cisco estimate by under 0.1 percentage points.
 
 ## 9. Limitations
 
-1. **No ground truth.** Cisco alerts and SkillGuard capabilities are unverified. A missing Cisco alert is not a false negative, and a SkillGuard capability is not a vulnerability.
+1. **No ground truth.** Cisco alerts and SkillFathom capabilities are unverified. A missing Cisco alert is not a false negative, and a SkillFathom capability is not a vulnerability.
 2. **Partial coverage.**
    - 148 incomplete folders, including 23 truncated listings whose missing-file count is unknown.
-   - SkillGuard does not analyze JS/TS, JSON or YAML.
+   - SkillFathom does not analyze JS/TS, JSON or YAML.
    - Both tools saw identical partial inputs, but neither sees files missing from the snapshot.
 3. **Primary set.** 81 skills (8.1%) are not in the primary Cisco set because of malformed frontmatter, the known contract issue, or a NUL byte. This loss is not random.
-4. **Scanner version.** All results are for Cisco skill-scanner 2.3.1 static and behavioral analyzers with the balanced policy, without the LLM or meta analyzers, plus SkillGuard V3.1.
+4. **Scanner version.** All results are for Cisco skill-scanner 2.3.1 static and behavioral analyzers with the balanced policy, without the LLM or meta analyzers, plus SkillFathom V3.1.
 5. **Category labels.** The category labels are notebook 01's mapping of Cisco rules. "Excessive permissions" is mostly undeclared network use (§5).
 6. **Frame.** Weighted estimates apply to the GitSkills sample DB frame (11,298 representatives), not to all public skills.
 7. **Gate changes during the run.** The status gate was revised 3 times (batches 1, 3 and 4) to accept explained, input-caused outcomes. No scan was repeated or altered. `SCAN_STATUS_INVESTIGATION.md` records each change.
@@ -232,7 +232,7 @@ Table: `sensitivity.csv`. Weighted % with 95% CI.
 - **Sample:** notebook 03, seed 2030, byte-identical when re-drawn.
 - **Batches:** manifests in `manifests/`.
 - **Scans:** notebook 01 executed headless by `run_notebook.py` with the pilot-validated settings. The notebooks on disk were unchanged, as asserted after each run.
-- **SkillGuard:** `run_skillguard_on_run.py`, which hash-checks frozen V3.1.
+- **SkillFathom:** `run_skillguard_on_run.py`, which hash-checks frozen V3.1.
 - **Consolidated analysis:** `analyze_main1000.py <batch1..4 run dirs>`. Re-running gave identical numbers: a first pass with layout-only figure fixes is identical apart from timestamps.
 - **Pilot evidence:** reproducibility and crash recovery are covered in `PILOT_REPORT.md`.
 - **Repository state:**

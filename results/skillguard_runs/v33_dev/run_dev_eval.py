@@ -1,7 +1,7 @@
 """V3.3 development evaluation on the 750 OPEN next1000 skills (lockbox never touched).
 
 1. Scans every open skill with frozen V3.2 (src/skillguard_v32, sha c15e43c3) and current V3.3
-   (src/skillguard); records reviewable findings, behaviors, chains and wall time per skill.
+   (src/skillfathom); records reviewable findings, behaviors, chains and wall time per skill.
 2. Re-evaluates the 538 AI-assessed findings (v33_investigation/assessments):
    - SkillGuard V3.2 items: what V3.3 does at the same location (kept / reclassified /
      downgraded / dropped) scored against the AI label (incorrect -> should go; correct+accurate
@@ -28,10 +28,10 @@ sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "results/skillguard_runs/v33_investigation/scripts"))
 from common_v33 import OUT as INV, open_ids, read_csv, skill_dir, write_csv  # noqa: E402
 
-import skillguard as SG33  # noqa: E402
+import skillfathom as SG33  # noqa: E402
 import skillguard_v32 as SG32  # noqa: E402
 from skillguard_v32.scanner import _tool_sha as sha32  # noqa: E402
-from skillguard.scanner import _tool_sha as sha33  # noqa: E402
+from skillfathom.scanner import _tool_sha as sha33  # noqa: E402
 
 PRI = ["none", "low", "medium", "high"]
 SEV = ["info", "low", "medium", "high", "critical"]

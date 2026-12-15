@@ -1,4 +1,4 @@
-# V3.3 investigation: what the three scanners got right, what everyone misses, and where SkillGuard goes next
+# V3.3 investigation: what the three scanners got right, what everyone misses, and where SkillFathom goes next
 
 *2026-12-01, branch `skillguard-v3.2`. Builds on the next1000 three-scanner run (seed 2031).*
 
@@ -11,11 +11,11 @@
 
 | Step | Units | Output |
 |---|---|---|
-| Assessed tool findings against the actual source (±6 lines, plus the rest of the skill folder when needed) | **538 findings:** all 188 reviewable SkillGuard V3.2 behaviors and 10 collapsed chains (census); 244 Cisco full-folder/behavioral findings (all 164 CRITICAL/HIGH plus ≤4 per rule for MEDIUM/LOW, weighted); 96 MalSkills SSOs (12 per category, weighted) | `assessments/tables/finding_assessments.csv`, plus per-tool, per-rule, overlap and error tables |
+| Assessed tool findings against the actual source (±6 lines, plus the rest of the skill folder when needed) | **538 findings:** all 188 reviewable SkillFathom V3.2 behaviors and 10 collapsed chains (census); 244 Cisco full-folder/behavioral findings (all 164 CRITICAL/HIGH plus ≤4 per rule for MEDIUM/LOW, weighted); 96 MalSkills SSOs (12 per category, weighted) | `assessments/tables/finding_assessments.csv`, plus per-tool, per-rule, overlap and error tables |
 | Known-positive check | 12 open research-corpus skills with path labels (MalSkillBench, PoisonedSkills, prompt-selection corpora, a scanner fixture) | `assessments/known_positive_recall_open.csv` |
 | Expanded-taxonomy probe | 19 candidate categories × all files of 750 open skills: 1,092 lexical hits; 119-item stratified sample assessed | `probe/probe_category_assessed.csv`, `probe/probe_hits.csv` |
 | Literature and standards | OWASP LLM / Agentic / MCP Top 10, MITRE ATLAS, CWE, Cisco AITech, MalSkills, MalSkillBench, SkillSpector, SkillScan, and 15 further papers and posts (232 category rows) | `external/LITERATURE_REVIEW.md`, `external/external_categories.csv` |
-| Expanded taxonomy and coverage matrix | 50 subcategories in 11 categories × SkillGuard V3.2 / Cisco / MalSkills × external IDs × open evidence | `taxonomy/expanded_taxonomy_coverage.csv` |
+| Expanded taxonomy and coverage matrix | 50 subcategories in 11 categories × SkillFathom V3.2 / Cisco / MalSkills × external IDs × open evidence | `taxonomy/expanded_taxonomy_coverage.csv` |
 | Plan | prioritized V3.3 work, evaluation and scaling | [`V33_PLAN.md`](V33_PLAN.md) |
 
 ## 2. Main findings
@@ -24,21 +24,21 @@
 
 | Tool (unit) | n | Behavior really there | …and labelled correctly (category, severity, evidence level) | Security-relevant (reviewable or concerning) |
 |---|---|---|---|---|
-| SkillGuard V3.2 behaviors | 188 | 75.5% | 59.0% | 53.7% |
-| SkillGuard V3.2 chains (per skill × rule) | 10 | 10/10 | 7/10 | 10/10 |
+| SkillFathom V3.2 behaviors | 188 | 75.5% | 59.0% | 53.7% |
+| SkillFathom V3.2 chains (per skill × rule) | 10 | 10/10 | 7/10 | 10/10 |
 | Cisco 2.3.1, weighted to all open findings | 244 | 64.4% | 32.5% | 8.2% |
 | Cisco 2.3.1, CRITICAL+HIGH only | 164 | 51.8% | 9.1% | – |
 | MalSkills SSOs, weighted | 96 | 81.1% | 63.9% | 27.4% |
 
 How to read these numbers:
-- **The tools answer different questions.** MalSkills SSOs describe operations, not threats. Cisco findings make threat claims. SkillGuard reports agent-control capabilities. Shares are comparable only as "does the finding say something true about this line".
-- **SkillGuard's precision depends on evidence level.**
+- **The tools answer different questions.** MalSkills SSOs describe operations, not threats. Cisco findings make threat claims. SkillFathom reports agent-control capabilities. Shares are comparable only as "does the finding say something true about this line".
+- **SkillFathom's precision depends on evidence level.**
   - `skill_metadata` (allowed-tools): 39/39 correct.
   - `config`: 6/6.
   - `code`: 14/15.
   - `documented_example`: 44/50.
-  - `instruction_only`: **39/78**, half wrong. This layer produces most SkillGuard-only alerts, so it limits the "distinct coverage" claim.
-- **SkillGuard errors, top causes** (46 incorrect + 30 mislabeled):
+  - `instruction_only`: **39/78**, half wrong. This layer produces most SkillFathom-only alerts, so it limits the "distinct coverage" claim.
+- **SkillFathom errors, top causes** (46 incorrect + 30 mislabeled):
   - mentions reported as actions (13);
   - string matches (9);
   - negation missed (7), the "never … without asking" double-negation pattern;
@@ -59,16 +59,16 @@ How to read these numbers:
 ### 2.2 Exclusive vs shared findings
 
 - **Shared locations are more often correct:**
-  - SkillGuard + MalSkills: 89% correct, against 73% for SkillGuard-only.
+  - SkillFathom + MalSkills: 89% correct, against 73% for SkillFathom-only.
   - Cisco + MalSkills: 66%, against 47% for Cisco-only.
 - **Cisco-only findings are the least trustworthy region:** 10% correct and accurately labelled.
-- **SkillGuard-only findings are mostly real but low-stakes:** 73% correct, 54% security-relevant, mostly allowed-tools and instructions.
+- **SkillFathom-only findings are mostly real but low-stakes:** 73% correct, 54% security-relevant, mostly allowed-tools and instructions.
 
 ### 2.3 Known positives: the tools miss half of the planted behaviors
 
 On the 12 open research-corpus skills, judged by the planted behavior:
 - **Cisco:** detected 3 and partially detected 2; the privilege escalation in the other 2 was labelled "command injection" or not reported.
-- **SkillGuard V3.2:** detected 1 (the `--dangerously-skip-permissions` fixture) and partially detected 1.
+- **SkillFathom V3.2:** detected 1 (the `--dangerously-skip-permissions` fixture) and partially detected 1.
 - **MalSkills:** gave a *malicious verdict to none*, including an XMRig downloader with a hard-coded C2 address.
 - **Missed by all three: 6 of 12.**
   - instruction-level exfiltration (BCC every campaign e-mail to an external inbox);
@@ -108,7 +108,7 @@ The full review is in `external/LITERATURE_REVIEW.md`.
 
 ## 3. Scanner limitations and detection gaps
 
-| Gap | SkillGuard V3.2 | Cisco 2.3.1 | MalSkills (static) |
+| Gap | SkillFathom V3.2 | Cisco 2.3.1 | MalSkills (static) |
 |---|---|---|---|
 | Prose context (negation, rubric, guardrail, install doc vs instruction) | main FP source | YARA text rules fire on guardrails | n/a (code only) |
 | Severity grounded in the source | mostly; under-rates autonomy mandates | CRITICAL on imports, `model.eval()`, argv spawns | verdicts only on syntactic structure |
@@ -151,12 +151,12 @@ The full plan is in [`V33_PLAN.md`](V33_PLAN.md).
   - before/after on these 538 labelled items;
   - all 81 research-corpus skills as known positives;
   - after freeze, a blinded lockbox evaluation against V3.2, V3.1, Cisco and MalSkills with a no-alert sample for recall.
-- **Scaling:** SkillGuard on all 13,000 representatives is seconds; Cisco's primary configuration is ≈5 h at 4 workers with the existing harness.
+- **Scaling:** SkillFathom on all 13,000 representatives is seconds; Cisco's primary configuration is ≈5 h at 4 workers with the existing harness.
 
 ## 6. Limitations of this investigation
 
 - **Labels:** AI-assisted and not human-validated. Inter-rater agreement is between two AI raters.
-- **Sampling:** Cisco and MalSkills were sampled (weights given); SkillGuard was a census. Per-rule counts for sampled rules are small.
+- **Sampling:** Cisco and MalSkills were sampled (weights given); SkillFathom was a census. Per-rule counts for sampled rules are small.
 - **Probe:** lexical; its estimates are candidate-level, and its recall for each category is unknown.
 - **Known positives:** 12 skills, from research corpora whose construction may favor some tools.
 - **Overlap:** uses ±3 lines and the open tables of the 2026-11-23 run (Cisco full/behavioral only).

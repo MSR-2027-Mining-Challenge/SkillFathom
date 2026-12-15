@@ -1,8 +1,15 @@
-"""SkillGuard V3.2: static, read-only security analysis of AI agent skill folders.
+"""Compatibility alias: SkillGuard was renamed SkillFathom. New code should `import skillfathom`.
 
-Frozen V3.1 remains in src/skillguard_capabilities.py and is not imported by this package.
+Keeps older scripts (results/skillguard_runs/main1000, next1000, v32_*) and `python -m skillguard` working.
+`skillguard.<module>` and `skillfathom.<module>` are the same module objects, so the frozen hash is unchanged.
 """
 
-from .scanner import SCHEMA_VERSION, VERSION, format_text, scan
+import importlib
+import sys
+
+from skillfathom import SCHEMA_VERSION, VERSION, format_text, scan  # noqa: F401
+
+for _name in ("engine", "configs", "jsts", "crossfile", "scanner", "taxonomy", "context", "extended"):
+    sys.modules[f"{__name__}.{_name}"] = importlib.import_module(f"skillfathom.{_name}")
 
 __all__ = ["scan", "format_text", "VERSION", "SCHEMA_VERSION"]

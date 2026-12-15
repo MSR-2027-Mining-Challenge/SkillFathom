@@ -1,4 +1,4 @@
-# Research update: SkillGuard V3.2 and the three-scanner experiment
+# Research update: SkillFathom V3.2 and the three-scanner experiment
 
 *Prepared 2026-11-23 for the mentor meeting. Details:*
 - *[REPORT_next1000.md](REPORT_next1000.md): design, execution and numbers.*
@@ -8,14 +8,14 @@
 
 ## 1. What we worked on since the last update
 
-- Finished **SkillGuard V3.2** on a separate branch, with frozen V3.1 kept unchanged for comparison.
+- Finished **SkillFathom V3.2** on a separate branch, with frozen V3.1 kept unchanged for comparison.
 - Got **MalSkills** running locally and verified that it reproduces the teammate's earlier run. Finding and fixing two bugs in how it runs was a large part of this.
-- Ran a **new 1,000-skill experiment** in which Cisco, MalSkills and SkillGuard scan exactly the same skills for the first time.
+- Ran a **new 1,000-skill experiment** in which Cisco, MalSkills and SkillFathom scan exactly the same skills for the first time.
 - Set aside a 250-skill **evaluation lockbox** for a future, cleaner evaluation.
 
-## 2. What we improved in SkillGuard V3.2
+## 2. What we improved in SkillFathom V3.2
 
-The goal of SkillGuard is not to be another general code scanner. It focuses on **things that change what an AI agent is allowed to do, how it is configured, or who supervises it.**
+The goal of SkillFathom is not to be another general code scanner. It focuses on **things that change what an AI agent is allowed to do, how it is configured, or who supervises it.**
 
 Main changes since V3.1:
 - **Taxonomy.** A proper taxonomy with nine categories. Every finding has a capability, an evidence level (code, config, metadata, instruction, documented example), and separate severity, confidence and review priority.
@@ -33,10 +33,10 @@ Main changes since V3.1:
 - **Tools:**
   - Cisco skill-scanner 2.3.1: four configurations, plus its optional ATR rule pack as a fifth;
   - MalSkills (latest public commit, static mode);
-  - SkillGuard V3.1 and V3.2.
+  - SkillFathom V3.1 and V3.2.
 - **Identical inputs.** Every exported file matched the database byte for byte. Folder checksums were verified before and after every scan.
 - **Completion.**
-  - MalSkills and SkillGuard: all 1,000 skills.
+  - MalSkills and SkillFathom: all 1,000 skills.
   - Cisco: 930 skills complete in all four configurations; 70 had a loader or analyzer error.
   - Run time: about 5.4 hours in four batches.
 - **The MalSkills fixes:**
@@ -59,7 +59,7 @@ Main changes since V3.1:
 - **The four open malicious verdicts all come from one line of documentation piping a download into an interpreter.** Three are standard installers from the projects' own sites. One example is `curl -SsL https://get.riot.ml | sh -`, in the Riot project's own contributor skill. The fourth pipes a web page into `python3 -c` as *data* to parse; nothing downloaded is executed.
 - **So a malicious verdict marks a structure, not intent.** We have not confirmed any of the five as malicious.
 
-## 6. What SkillGuard detected
+## 6. What SkillFathom detected
 
 - **Headline:** 185 of 1,000 skills have a reviewable behavior (15.5% weighted). Only 9 have high review priority (0.26%).
 - **Most common capabilities (whole sample):**
@@ -79,20 +79,20 @@ Main changes since V3.1:
 
 - **The tools barely look at the same things.**
   - Cisco and MalSkills largely agree: 183 of Cisco's 198 flagged skills also have MalSkills operations.
-  - SkillGuard's findings rarely coincide with theirs at the line level: 5 of 246 behaviors near a Cisco alert, 32 near a MalSkills operation.
-  - 53 skills are flagged by SkillGuard alone.
-- **SkillGuard-only findings come from text and metadata, not code.** They are in instructions and `allowed-tools`, mostly in skills without scripts. That is exactly where the other tools do not look.
-- **Our instruction detectors are imprecise.** Reading the open SkillGuard-only cases informally, roughly half of the approval-bypass and config-modification alerts look real. The rest are mentions, reads, or negations, e.g. *"Do not overwrite … without asking the user first"* was flagged as a bypass.
+  - SkillFathom's findings rarely coincide with theirs at the line level: 5 of 246 behaviors near a Cisco alert, 32 near a MalSkills operation.
+  - 53 skills are flagged by SkillFathom alone.
+- **SkillFathom-only findings come from text and metadata, not code.** They are in instructions and `allowed-tools`, mostly in skills without scripts. That is exactly where the other tools do not look.
+- **Our instruction detectors are imprecise.** Reading the open SkillFathom-only cases informally, roughly half of the approval-bypass and config-modification alerts look real. The rest are mentions, reads, or negations, e.g. *"Do not overwrite … without asking the user first"* was flagged as a bypass.
 - **The new JS/TS and config parsers added coverage, not many findings.** Agent-steering in this population lives almost entirely in instructions and metadata.
 - **Reproducing another tool is real work.** Without the two MalSkills fixes, our comparison would have quietly under-counted MalSkills on Markdown.
 
 ## 8. What our tool contributes
 
-- **A different lens:** SkillGuard reports *agent-control* behavior (pre-approval, bypass, external agents, agent config, persistence), with the evidence level and file/line for each.
+- **A different lens:** SkillFathom reports *agent-control* behavior (pre-approval, bypass, external agents, agent config, persistence), with the evidence level and file/line for each.
 - **Cross-file evidence** that surfaces combinations a single-file view misses: a cron job plus an unattended agent run, or a pre-approved shell plus an external agent with bypass flags.
 - **A reproducible comparison harness** for three scanners on identical inputs. It includes checks that would have caught both MalSkills problems automatically.
 
-**What we can *not* claim yet:** that SkillGuard is more accurate, or that its distinct findings are real risks. There are no ground-truth labels.
+**What we can *not* claim yet:** that SkillFathom is more accurate, or that its distinct findings are real risks. There are no ground-truth labels.
 
 ## 9. What we should work on next
 

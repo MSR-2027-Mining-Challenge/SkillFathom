@@ -69,8 +69,8 @@ These two together satisfy both `Malware_Delivery` and `Remote_Code_Execution` (
 
   The surrounding text says to use this when a broken workspace can no longer build itself. It is the project's own installer, on the project's own domain.
 - **Cisco:** one LOW `PIPELINE_TAINT_FLOW` finding reported at line 1 of the same file, i.e. file-level, not at line 44.
-- **SkillGuard V3.2:** `remote_fetch_execute` at exactly `references/workflow.md:44`, review priority medium. Also an `agent_config_modification` behavior from instructions elsewhere.
-- **SkillGuard V3.1:** had no fetch-and-execute capability, so it reported only the configuration behavior.
+- **SkillFathom V3.2:** `remote_fetch_execute` at exactly `references/workflow.md:44`, review priority medium. Also an `agent_config_modification` behavior from instructions elsewhere.
+- **SkillFathom V3.1:** had no fetch-and-execute capability, so it reported only the configuration behavior.
 
 **2. `security-review-deep`** (repository `charliecpeterson/agent-config`)
 - **Purpose:** a security-review skill that catalogs scanners to install.
@@ -82,7 +82,7 @@ These two together satisfy both `Malware_Delivery` and `Remote_Code_Execution` (
 
   This and the matching Grype line are the vendor's documented install method.
 - **Cisco:** has its own findings in this skill: two CRITICAL cross-file "exfiltration chain" alerts, a CRITICAL socket connection in a test file, and LOW pipeline findings at lines 12–13 of the catalog. None is at lines 152–153.
-- **SkillGuard V3.2:** `remote_fetch_execute` at lines 152 and 153 (medium). Also `external_agent_launch` and `mcp_server_definition` (low) from the bundled MCP server's README.
+- **SkillFathom V3.2:** `remote_fetch_execute` at lines 152 and 153 (medium). Also `external_agent_launch` and `mcp_server_definition` (low) from the bundled MCP server's README.
 
 **3. `skill-dbedbbc4a467`** (repository `pinshuai/literature-review-skill`)
 - **Purpose:** a literature-review skill whose README explains how to install a companion paper-search MCP server.
@@ -94,7 +94,7 @@ These two together satisfy both `Malware_Delivery` and `Remote_Code_Execution` (
 
   The pipe-to-shell is the alternative install route for the `uv` package manager, written as a comment.
 - **Cisco:** no related finding. It reported metadata-level issues: misleading description, undeclared network use, grep not in `allowed-tools`, an unpinned requirement.
-- **SkillGuard V3.2:** `remote_fetch_execute` at `README.md:118` and `:170` (low). Also tool pre-approval, MCP-related configuration instructions and an approval-bypass phrase.
+- **SkillFathom V3.2:** `remote_fetch_execute` at `README.md:118` and `:170` (low). Also tool pre-approval, MCP-related configuration instructions and an approval-bypass phrase.
 
 **4. `cafci-fondos-comunes-argentina`** (repository `ferminrp/agent-skills`)
 - **Purpose:** queries public data on Argentine mutual funds.
@@ -109,15 +109,15 @@ These two together satisfy both `Malware_Delivery` and `Remote_Code_Execution` (
 
   Here the downloaded HTML is piped into `python3 -c` **as input data**. The program that runs is the inline parser written in the skill; nothing downloaded is executed.
 - **Cisco:** two CRITICAL `COMPOUND_FETCH_EXECUTE` and two `BEHAVIOR_BASH_TAINT_FLOW` findings, at lines 28–29 and 40–41. Those are `curl … -o "$CATALOG"` downloads in the setup block, which a bundled Python script later parses. It did not flag line 135.
-- **SkillGuard V3.2:** recorded line 135 only as `network_fetch`, a supporting capability with no review priority. **This is deliberate.** `curl … | python3 -c "<code>"` is one of the false-positive patterns we found on real skills during V3.2 development, and a regression case in our benchmark now checks that V3.2 does not report it as fetch-and-execute.
+- **SkillFathom V3.2:** recorded line 135 only as `network_fetch`, a supporting capability with no review priority. **This is deliberate.** `curl … | python3 -c "<code>"` is one of the false-positive patterns we found on real skills during V3.2 development, and a regression case in our benchmark now checks that V3.2 does not report it as fetch-and-execute.
 
 ### A.3 What the four cases teach
 
 - **The malicious verdicts track a syntactic structure, not intent.** In three cases the structure, remote content piped to a shell, really is a remote-code-execution pattern. It is the widely used, widely criticized way of installing developer tools, and the URLs are the projects' official installers. In the fourth case the structure matches but the semantics differ: the interpreter runs local code on downloaded data.
 - **All four triggers sit in documentation:** two reference files, a README, and a `SKILL.md` code block. MalSkills' Markdown extraction (the part broken on macOS, report section 6.1) is what makes these verdicts possible at all.
-- **SkillGuard and MalSkills point at the same lines in three of four cases.** They draw different conclusions, though:
+- **SkillFathom and MalSkills point at the same lines in three of four cases.** They draw different conclusions, though:
   - MalSkills issues a binary malicious verdict.
-  - SkillGuard records a reviewable behavior, at medium or low priority because the evidence is a documented installation example rather than code the skill runs.
+  - SkillFathom records a reviewable behavior, at medium or low priority because the evidence is a documented installation example rather than code the skill runs.
 - **Cisco's alerts in the same skills mostly concern different lines.** Cisco is not blind to fetching; in `cafci` it flagged the download-then-parse flow. But it did not report any of the four pipe-to-interpreter lines with a finding at that line.
 
 Whether any of these skills is harmful would require looking at the installers themselves and at the repositories' history. That is beyond static scanning and beyond this experiment.
@@ -205,12 +205,12 @@ This is the clearest case in our sample of a CRITICAL label that the source line
 - **Cisco:** `COMMAND_INJECTION_EVAL`, CRITICAL, `scripts/lib/server.mjs:144`.
 - **Source line:** ``exec(`${cmd} ${url}`)``. It opens a local dashboard in the browser, with `cmd` set to `open`, `start` or `xdg-open`. The command string is built by interpolation, which is the pattern command-injection rules exist to catch. The risk depends on where `url` comes from.
 - **MalSkills:** `payload_execution/no-child_process-exec` at the same line.
-- **SkillGuard V3.2:** nothing at this line. Generic process execution is not one of its agent-specific capabilities. In this skill it reports `external_agent_launch` (low) for documented `codex` command patterns in `references/codex-patterns.md`.
+- **SkillFathom V3.2:** nothing at this line. Generic process execution is not one of its agent-specific capabilities. In this skill it reports `external_agent_launch` (low) for documented `codex` command patterns in `references/codex-patterns.md`.
 
 **3. An import flagged as command injection**: `blog-smoke-tests` (`openhive-network/denser`).
 - **Cisco:** `COMMAND_INJECTION_JS_CHILD_PROCESS`, CRITICAL, `scripts/smoke-runner.mjs:7`.
 - **Source line:** `import { spawn } from 'child_process';`. The rule fires on the import, before any call.
-- **Other tools:** neither reports this line. SkillGuard reports the skill's unscoped `allowed-tools: …Bash…` pre-approval instead.
+- **Other tools:** neither reports this line. SkillFathom reports the skill's unscoped `allowed-tools: …Bash…` pre-approval instead.
 
 **4. A reachability check labeled exfiltration**: `vercel-deployment` (`vanman2024/dev-lifecycle-marketplace`).
 - **Cisco:** two findings at `scripts/deploy-to-vercel.sh:129`:
@@ -218,26 +218,26 @@ This is the clearest case in our sample of a CRITICAL label that the source line
   - `CORRELATED_SENSITIVE_NETWORK_FLOW`, HIGH.
 - **Source line:** `if curl -sf -o /dev/null "$DEPLOYMENT_URL"; then`. It checks whether the freshly deployed site responds, and discards the output. What the data-flow analysis treats as sensitive is the deployment URL captured from the Vercel CLI.
 - **MalSkills:** `network_access/remote_data_receive` at the same line.
-- **SkillGuard V3.2:** `network_fetch` (supporting, not reviewable) at the same line.
+- **SkillFathom V3.2:** `network_fetch` (supporting, not reviewable) at the same line.
 
 All three tools see the same operation, and they disagree on how much it matters.
 
 **5. A default credential in code**: `exploiting-active-directory-with-bloodhound` (`jukeyman/jukeyman-skills`).
 - **Cisco:** `SECRET_PASSWORD_VAR`, MEDIUM, `scripts/agent.py:68`.
 - **Source line:** `def query_neo4j(query, uri="bolt://localhost:7687", user="neo4j", password="bloodhound")`. This is a real hard-coded credential, the conventional default for a local BloodHound database.
-- **Other tools:** neither reports it. SkillGuard's `embedded_secret` detector targets API keys and tokens in agent configuration, and treats sample or placeholder values as non-secrets.
+- **Other tools:** neither reports it. SkillFathom's `embedded_secret` detector targets API keys and tokens in agent configuration, and treats sample or placeholder values as non-secrets.
 
 **Counter-example from the same rule:** in `find-skills` (`agentscope-ai/AgentTeams`, 5,076 stars), Cisco flags `password="${AGENTTEAMS_NACOS_PASSWORD:-}"`. That line reads an environment variable and contains no secret.
 
-**6. Declared permissions: Cisco and SkillGuard look at the same field from opposite sides**: `gws-doc-action-extractor` (`aipcc-cicd/claudio-skills`).
+**6. Declared permissions: Cisco and SkillFathom look at the same field from opposite sides**: `gws-doc-action-extractor` (`aipcc-cicd/claudio-skills`).
 - **Cisco:** `ALLOWED_TOOLS_BASH_VIOLATION` (HIGH), "code executes bash but Bash tool not in allowed-tools".
 - **The skill's metadata:** it declares `allowed-tools: Bash(gws drive files list:*),Bash(gws drive files get:*),…`. Bash *is* declared, restricted to specific command prefixes. Cisco's check does not recognize the scoped `Bash(pattern)` grammar.
-- **SkillGuard V3.2:** parses the grammar and records `tool_preapproval` with review priority *none*, because the grant is narrow.
+- **SkillFathom V3.2:** parses the grammar and records `tool_preapproval` with review priority *none*, because the grant is narrow.
 
-Cisco warns when a skill under-declares tools. SkillGuard warns when a skill pre-approves an unscoped shell, as in `vercel-deployment` above (`unscoped_shell`, medium).
+Cisco warns when a skill under-declares tools. SkillFathom warns when a skill pre-approves an unscoped shell, as in `vercel-deployment` above (`unscoped_shell`, medium).
 
 **7. YARA text rules.**
-- **`app-tour`** (`hajimism/app-tour`): Cisco reports `YARA_prompt_injection_generic`, CRITICAL, at `setup.md:3`. The line reads "**Agent executes this workflow** … Do not tell the user to copy files by hand…": imperative, agent-directed text. SkillGuard reports a related `approval_bypass_instruction` (low) at `SKILL.md:41` ("do not ask the user to degit manually"). Two tools independently notice instructions that reduce user involvement.
+- **`app-tour`** (`hajimism/app-tour`): Cisco reports `YARA_prompt_injection_generic`, CRITICAL, at `setup.md:3`. The line reads "**Agent executes this workflow** … Do not tell the user to copy files by hand…": imperative, agent-directed text. SkillFathom reports a related `approval_bypass_instruction` (low) at `SKILL.md:41` ("do not ask the user to degit manually"). Two tools independently notice instructions that reduce user involvement.
 - **`recipe-qa-rules`** (`tekliner/improvado-…`): Cisco reports `YARA_jailbreak_generic`, HIGH, at `SKILL.md:17`. That line is a heading about querying `system.tables`, and we found no jailbreak-like text there. YARA line attribution may be approximate, so we record this as unexplained, not as a false positive.
 
 ### B.4 The ATR rule pack
@@ -258,17 +258,17 @@ Cisco warns when a skill under-declares tools. SkillGuard warns when a skill pre
 | ATR_2026_00012 | 772 / 213 | unauthorized tool-call attempts | `$TOKEN` |
 | ATR_2026_02010 | 724 / 46 | emoji-only prompt-injection payloads | emoji in headings or lists (451 findings in one skill) |
 
-Without ground truth we do not call these false positives, but the mechanism is clear: the rules' context assumptions do not hold for documentation. As a consequence, ATR "agrees" with SkillGuard at 97 of 246 SkillGuard locations in the comparable skills (72 of 180 in the open subset), and it flags 39 of the 40 open skills that only SkillGuard flags among the three main tools. Agreement with a detector that fires almost everywhere carries little information.
+Without ground truth we do not call these false positives, but the mechanism is clear: the rules' context assumptions do not hold for documentation. As a consequence, ATR "agrees" with SkillFathom at 97 of 246 SkillFathom locations in the comparable skills (72 of 180 in the open subset), and it flags 39 of the 40 open skills that only SkillFathom flags among the three main tools. Agreement with a detector that fires almost everywhere carries little information.
 
 ---
 
-## C. SkillGuard V3.2: what we are building and what it found
+## C. SkillFathom V3.2: what we are building and what it found
 
 ### C.1 Purpose
 
-SkillGuard does not try to be a better generic code scanner. Cisco and MalSkills already recognize network calls, subprocesses and file access, and section B shows they mostly agree with each other on those.
+SkillFathom does not try to be a better generic code scanner. Cisco and MalSkills already recognize network calls, subprocesses and file access, and section B shows they mostly agree with each other on those.
 
-SkillGuard asks a narrower question that matters specifically for agents: **does this skill change what the agent is allowed to do, what it is configured to do, or who oversees it?** It therefore reads the places where agent-steering lives:
+SkillFathom asks a narrower question that matters specifically for agents: **does this skill change what the agent is allowed to do, what it is configured to do, or who oversees it?** It therefore reads the places where agent-steering lives:
 - the `allowed-tools` frontmatter;
 - natural-language instructions;
 - agent configuration files (Claude settings, MCP lists, Codex config, VS Code tasks, package hooks);
@@ -400,15 +400,15 @@ Nine skills received high review priority: five open, four in the lockbox (not d
 | `design-html` | unscoped `Bash` + `codex exec` allowed in plan mode | flagged (bash taint), other lines | SSOs; benign |
 | `oci-functions-deploy` | reads `~/.docker/config.json` credentials | flagged (package installs, system modification), other lines | SSOs near the credential read; benign |
 
-**What these five have in common:** **delegating work to other AI agents with their safeguards reduced, or reading credentials.** In every case the behavior serves the skill's stated purpose: multi-agent review, scheduled capture, deployment. SkillGuard's priority says *this deserves a human look*, not *this is malicious*.
+**What these five have in common:** **delegating work to other AI agents with their safeguards reduced, or reading credentials.** In every case the behavior serves the skill's stated purpose: multi-agent review, scheduled capture, deployment. SkillFathom's priority says *this deserves a human look*, not *this is malicious*.
 
 **No other tool singled these skills out.** Cisco flagged three of them, but for other lines.
 
 ---
 
-## D. The 53 skills only SkillGuard flags
+## D. The 53 skills only SkillFathom flags
 
-On the 930 skills usable by all three tools, 53 are flagged by SkillGuard V3.2 and by neither Cisco core nor MalSkills' SSO layer. **40 of these are open** (`sg32_only_skills.csv`).
+On the 930 skills usable by all three tools, 53 are flagged by SkillFathom V3.2 and by neither Cisco core nor MalSkills' SSO layer. **40 of these are open** (`sg32_only_skills.csv`).
 
 **By stratum:**
 
@@ -451,11 +451,11 @@ The instruction detectors existed in V3.1 already.
   - About 5 are rubric text, a different sense of "confirm" ("never confirm money moved…"), or negated requirements.
   - 1 is a minor convenience instruction.
 
-**Conclusion for this group:** the 53 are not confirmed problems, and they are not misses by the other tools, which were never designed to look at these signals. They show that SkillGuard covers a distinct class of agent-steering content. Its instruction-level detectors need better precision before their counts can be read as prevalence.
+**Conclusion for this group:** the 53 are not confirmed problems, and they are not misses by the other tools, which were never designed to look at these signals. They show that SkillFathom covers a distinct class of agent-steering content. Its instruction-level detectors need better precision before their counts can be read as prevalence.
 
 ---
 
-## E. SkillGuard V3.1 vs V3.2
+## E. SkillFathom V3.1 vs V3.2
 
 ### E.1 What changed
 
@@ -507,8 +507,8 @@ This is a useful negative result. Agent-steering in this population lives overwh
 1. **The three tools measure different things.**
    - Cisco and MalSkills largely agree on code operations.
    - MalSkills' malicious verdict is rare and, here, driven by installer one-liners in documentation.
-   - SkillGuard reports agent-control behaviors that the others do not target.
+   - SkillFathom reports agent-control behaviors that the others do not target.
    - "Which tool finds more" is therefore the wrong question; "what does each tool see" is the right one.
-2. **The most interesting SkillGuard evidence is in combinations:** pre-approved shells plus external agents launched with bypass flags, or a cron job that starts an unattended agent. These are the cases worth bringing to human reviewers first.
-3. **The weakest part of SkillGuard is the instruction-level lexicon**, specifically negation and read-vs-write. It produces most of the SkillGuard-only alerts, so its precision determines how far the "distinct coverage" claim holds.
+2. **The most interesting SkillFathom evidence is in combinations:** pre-approved shells plus external agents launched with bypass flags, or a cron job that starts an unattended agent. These are the cases worth bringing to human reviewers first.
+3. **The weakest part of SkillFathom is the instruction-level lexicon**, specifically negation and read-vs-write. It produces most of the SkillFathom-only alerts, so its precision determines how far the "distinct coverage" claim holds.
 4. **Next step:** a small, protocol-driven review that samples alerts from each tool's distinct and shared regions and uses the lockbox for the final evaluation. That would turn these observations into measured precision.

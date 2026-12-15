@@ -100,7 +100,7 @@ def load_v31():
 
 # ---------------------------------------------------------------------------------------------- freeze
 def stage_freeze():
-    from skillguard.scanner import _tool_sha as sha33
+    from skillfathom.scanner import _tool_sha as sha33
     from skillguard_v32.scanner import _tool_sha as sha32
     got = {"v3.1": hashlib.sha256(V31.read_bytes()).hexdigest(), "v3.2": sha32(), "v3.3": sha33()}
     for k, v in EXPECTED.items():
@@ -139,7 +139,7 @@ def v31_cap(b, mech_at):
 
 
 def stage_scan():
-    import skillguard as SG33
+    import skillfathom as SG33
     import skillguard_v32 as SG32
     v31 = load_v31()
     ids = sorted(lockbox())

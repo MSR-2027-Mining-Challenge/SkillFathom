@@ -1,6 +1,6 @@
 """Shared constants for the full-GitSkills SkillGuard (SkillFathom) V3.3.0 investigation.
 
-Nothing here changes detection: the analyzer is imported unchanged from src/skillguard and its combined sha256 is
+Nothing here changes detection: the analyzer is imported unchanged from src/skillfathom and its combined sha256 is
 asserted against FROZEN before any scan.
 """
 from __future__ import annotations

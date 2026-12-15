@@ -1,6 +1,6 @@
 # Lockbox policy (next 1,000-skill experiment, seed 2031)
 
-**Purpose:** keep an untouched evaluation subset so that a future SkillGuard version (V3.3+, or any change to V3.2 after its freeze) can be evaluated on skills whose outputs did not influence its development.
+**Purpose:** keep an untouched evaluation subset so that a future SkillFathom version (V3.3+, or any change to V3.2 after its freeze) can be evaluated on skills whose outputs did not influence its development.
 
 ## Rules
 
@@ -8,7 +8,7 @@
    - Drawn by `make_manifests.py` with `random.Random(203125)` per stratum.
    - Listed in `manifests/lockbox_skill_ids.csv`; its sha256 is in `manifests/SHA256SUMS`.
 2. **All tools scan all 1,000 skills,** so the three-way comparison uses the full sample.
-3. **Item-level outputs for lockbox skills** go to `sealed/` subfolders of each output directory, with sha256 recorded in `sealed/SHA256SUMS`. Covered tools: SkillGuard V3.1 and V3.2, Cisco + ATR, and MalSkills after import.
+3. **Item-level outputs for lockbox skills** go to `sealed/` subfolders of each output directory, with sha256 recorded in `sealed/SHA256SUMS`. Covered tools: SkillFathom V3.1 and V3.2, Cisco + ATR, and MalSkills after import.
    - Notebook 01 also writes per-skill Cisco reports into its local run folders. These are not split, so treat lockbox skills there the same way.
 4. **During development, do not open item-level lockbox results.** This covers the `sealed/` files and lockbox skills in raw reports, and also means not reading those skills' files to design rules. The restriction applies until:
    - the version under evaluation is frozen (its source sha256 is recorded), and
@@ -16,12 +16,12 @@
 5. **Aggregate statistics over all 1,000 skills are allowed in reports and the paper.** Examples: flag rates, overlap counts, weighted prevalence.
 6. **If a lockbox result is opened early,** record it in this file (date, who, why), and treat the affected skills as development data in later evaluations.
 
-**Status (2026-11-22):** no lockbox output has been produced or opened yet. SkillGuard V3.2 was developed using only previously used samples and synthetic fixtures.
+**Status (2026-11-22):** no lockbox output has been produced or opened yet. SkillFathom V3.2 was developed using only previously used samples and synthetic fixtures.
 
 ## Exposure record (2026-11-23)
 
 **What happened.** The repository is public. Commit `4d10ef5`, pushed to `origin/skillguard-v3.2` on 2026-11-23, tracked the `sealed/` folders of the full run.
-- **Sealed files:** 44 item-level files for lockbox skills (SkillGuard behaviors/chains/coverage, Cisco + ATR findings, MalSkills SSO findings and pattern verdicts, analysis rows).
+- **Sealed files:** 44 item-level files for lockbox skills (SkillFathom behaviors/chains/coverage, Cisco + ATR findings, MalSkills SSO findings and pattern verdicts, analysis rows).
 - **Open `scans.csv` tables** (Cisco + ATR and MalSkills): these also contained the lockbox rows, i.e. per-skill scan statuses and MalSkills verdicts, patterns and SSO counts.
 - **Earlier commits:** `6cda695` and `688c23e` tracked only empty, header-only sealed files from the open-only pilot.
 
@@ -54,12 +54,12 @@ After the rewrite:
 **Consequences for evaluation:**
 - No team member or analysis has opened item-level lockbox findings. During the run, masked execution statuses of incomplete lockbox scans (no skill IDs, no findings) were printed once in the console.
 - Because the outputs were publicly readable, a post-freeze evaluation should state this exposure.
-- It should also confirm that the evaluated SkillGuard version was not tuned using these files. V3.2 was frozen (source sha256 `c15e43c3…`) before the run.
+- It should also confirm that the evaluated SkillFathom version was not tuned using these files. V3.2 was frozen (source sha256 `c15e43c3…`) before the run.
 
 
 ## Post-freeze evaluation (2026-12-01)
 
-- **Frozen version under evaluation:** SkillGuard V3.3.0, combined source sha256 `e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925` (`src/skillguard/`). It is compared with V3.1 (`eebc59e7…`), V3.2 (`c15e43c3…`, `src/skillguard_v32/`), Cisco 2.3.1 and MalSkills.
+- **Frozen version under evaluation:** SkillFathom V3.3.0, combined source sha256 `e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925` (`src/skillfathom/`). It is compared with V3.1 (`eebc59e7…`), V3.2 (`c15e43c3…`, `src/skillguard_v32/`), Cisco 2.3.1 and MalSkills.
 - **Evaluation script and protocol:** `results/skillguard_runs/heldout_v33/run_heldout.py` and `HELDOUT_PROTOCOL.md`, committed before any lockbox output or lockbox skill content was opened for this evaluation.
 - **No tuning:** V3.3 development used only the 750 open skills, earlier samples and synthetic fixtures. No lockbox item was opened during V3.3 development.
 - **Exposure statement:** the 2026-11-23 exposure applies to V3.1, V3.2, Cisco and MalSkills outputs. This evaluation reports it, together with a development-data contamination check (near-duplicates of lockbox skills among development skills).

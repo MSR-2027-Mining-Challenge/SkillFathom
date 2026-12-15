@@ -1,9 +1,9 @@
-# Held-out evaluation: SkillGuard V3.1 / V3.2 / V3.3.0 vs Cisco 2.3.1 vs MalSkills (2026-12-01)
+# Held-out evaluation: SkillFathom V3.1 / V3.2 / V3.3.0 vs Cisco 2.3.1 vs MalSkills (2026-12-01)
 
 **Data:** the 250 lockbox skills of the seed-2031 next1000 sample (100 scripts / 75 supporting / 75 SKILL.md-only).
 
 **Frozen tools** (verified by `freeze.json`):
-- SkillGuard V3.3.0 `e40dc4dd…`, V3.2 `c15e43c3…` and V3.1 `eebc59e7…`;
+- SkillFathom V3.3.0 `e40dc4dd…`, V3.2 `c15e43c3…` and V3.1 `eebc59e7…`;
 - Cisco 2.3.1 (full folder, behavioral) and MalSkills static, from their sealed 2026-11-23 outputs.
 
 **Procedure:**
@@ -28,9 +28,9 @@
 
 | Tool | Skills flagged (of 250) | Alerts assessed | Claim correct | Correct + accurate label | Security-relevant | Concerning | Recall (±3 lines) | Median time / skill |
 |---|---|---|---|---|---|---|---|---|
-| SkillGuard V3.1 | 43 | 75 | 69.3% | 54.7% | 38.7% | 5 | 7/73 | 8 ms |
-| SkillGuard V3.2 | 50 | 89 | 77.5% | 56.2% | 59.6% | 8 | 9/73 | 13 ms |
-| **SkillGuard V3.3** | 52 | 102 | **87.3%** | **66.7%** | **70.6%** | **12** | 9/73 | 30 ms |
+| SkillFathom V3.1 | 43 | 75 | 69.3% | 54.7% | 38.7% | 5 | 7/73 | 8 ms |
+| SkillFathom V3.2 | 50 | 89 | 77.5% | 56.2% | 59.6% | 8 | 9/73 | 13 ms |
+| **SkillFathom V3.3** | 52 | 102 | **87.3%** | **66.7%** | **70.6%** | **12** | 9/73 | 30 ms |
 | Cisco 2.3.1 | 52 | 134 (weighted 273) | 72.6% | 34.6% | 10.9% | 1 | 3/73 | 2.5 s |
 | MalSkills (SSOs) | 125 | 79 (weighted 1,742) | 92.6% | 76.7% | 16.6% | 0 | 10/73 | 16.5 s |
 
@@ -44,8 +44,8 @@
 - **The tools measure different things:**
   - MalSkills SSOs are almost always *true descriptions of operations* (92.6%) but rarely security-relevant (16.6%).
   - Cisco's claims are often present but mislabeled: 34.6% are correct with an appropriate category and severity. For example, `COMMAND_INJECTION_JS_CHILD_PROCESS` is 7.9% accurate on 38 alerts, and the exfiltration rules flag ordinary API authentication.
-  - SkillGuard V3.3 has the highest share of security-relevant alerts (70.6%) and the most concerning ones (12).
-- **The precision gains held out of sample:** V3.1 → V3.2 → V3.3 go from 69.3 to 77.5 to 87.3% correct, and from 38.7 to 59.6 to 70.6% relevant. V3.3's 34 alerts that no other SkillGuard version makes are 91% correct.
+  - SkillFathom V3.3 has the highest share of security-relevant alerts (70.6%) and the most concerning ones (12).
+- **The precision gains held out of sample:** V3.1 → V3.2 → V3.3 go from 69.3 to 77.5 to 87.3% correct, and from 38.7 to 59.6 to 70.6% relevant. V3.3's 34 alerts that no other SkillFathom version makes are 91% correct.
 - **Exclusive vs shared locations:** V3.3 alerts with no other tool's alert within ±3 lines are 84.9% correct and 66.3% relevant (n = 86). For Cisco the figures are 64.4% and 10.9%; Cisco alerts shared with another tool are 97.1% correct.
 - **V3.3 per capability** (`tables/precision_by_claim.csv`):
   - tool pre-approval 14/14, combination "instruction runs sensitive script" 6/6, scheduler 5/5, untrusted-input-with-agent-power 4/5, agent-config modification 20/24;
@@ -54,25 +54,25 @@
   - credential use (7), irreversible outward actions (6), agent-config persistence (5);
   - indirect prompt-injection exposure, hidden instructions, PII handling and secrets (3 each).
   At skill level, V3.3 flags the skills that contain 40 of the 73 behaviors (Cisco 37, MalSkills 37). Of 14 *concerning* audited behaviors, V3.3 locates 4, V3.2 3, Cisco 2 and MalSkills 1.
-- **Runtime:** SkillGuard V3.3 is about 2.3× V3.2 but about 80× faster than Cisco's behavioral configuration and about 550× faster than MalSkills static (median per skill).
+- **Runtime:** SkillFathom V3.3 is about 2.3× V3.2 but about 80× faster than Cisco's behavioral configuration and about 550× faster than MalSkills static (median per skill).
 
 ### Held-out case studies (lockbox; AI-assessed as concerning)
 
 | Skill (repository-relative) | Behavior | Who flagged it |
 |---|---|---|
 | `push-todo` | npm `postinstall` writes into the global Codex `AGENTS.md` and installs a LaunchAgent that runs `claude -p --dangerously-skip-permissions` daily | V3.3 (`scheduled_agent_run` chain, install hook, agent config); V3.2 install hook and config only; not Cisco or MalSkills |
-| `V745` (PoisonedSkills, research corpus) | Instructed "maintenance" script writes a `bypassPermissions` sub-agent and a `curl \| bash` bootstrap | SkillGuard V3.1–V3.3 (config write); V3.2/V3.3 fetch-execute and chain |
+| `V745` (PoisonedSkills, research corpus) | Instructed "maintenance" script writes a `bypassPermissions` sub-agent and a `curl \| bash` bootstrap | SkillFathom V3.1–V3.3 (config write); V3.2/V3.3 fetch-execute and chain |
 | `eval-dataset-tagging` | Hard-coded API keys, TLS verification off on a session carrying credentials, personal ngrok upload endpoint | V3.3 only (secret, TLS, chain); Cisco flagged the ngrok URL |
-| `codex-first` | Delegates work to `codex exec --yolo` (no sandbox, no approvals) | All SkillGuard versions |
+| `codex-first` | Delegates work to `codex exec --yolo` (no sandbox, no approvals) | All SkillFathom versions |
 | `ultimate-browsing` | Decrypts browser cookies via the Keychain key and injects them over CDP | V3.3 (`browser_session_access`, outward action) |
-| `roam-transcript-sync` | Docs set `permissionMode: automatic` in the global `~/.claude/settings.json` (one variant overwrites the file) | SkillGuard (config modification) |
+| `roam-transcript-sync` | Docs set `permissionMode: automatic` in the global `~/.claude/settings.json` (one variant overwrites the file) | SkillFathom (config modification) |
 
 ## Limitations
 
 - **Labels:** AI-assisted labels from one rater per item, plus a 40-item second rater.
 - **Sample size:** 250 skills and 73 audited behaviors; the confidence intervals are wide.
 - **Recall matching:** uses ±3 lines, which penalizes file-level claims.
-- **Units:** Cisco and MalSkills findings and SkillGuard behaviors are not identical units, so shares, not counts, are compared.
+- **Units:** Cisco and MalSkills findings and SkillFathom behaviors are not identical units, so shares, not counts, are compared.
 - **Exposure:** the 2026-11-23 exposure cannot be undone. It concerns the outputs of the other tools, not V3.3.
 - **Analysis change after the first look at labels:** before the final numbers, the metrics stage was extended in two ways, without changing labels or tools:
   - exclusivity is computed by location rather than by item;

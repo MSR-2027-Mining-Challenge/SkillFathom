@@ -20,9 +20,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "skill_security_study"))
-import skillguard as SG33  # noqa: E402
+import skillfathom as SG33  # noqa: E402
 import skillguard_v32 as SG32  # noqa: E402
-from skillguard.scanner import _tool_sha  # noqa: E402
+from skillfathom.scanner import _tool_sha  # noqa: E402
 
 DEV = REPO / "results/skillguard_runs/v33_dev"
 DB = REPO / "data/sample/agent_skills_sample.db"

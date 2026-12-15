@@ -1,6 +1,6 @@
 # Comparing three security scanners on 1,000 new agent skills
 
-**Study:** next 1,000-skill experiment (seed 2031), SkillGuard project, MSR 2027 Mining Challenge
+**Study:** next 1,000-skill experiment (seed 2031), SkillFathom project, MSR 2027 Mining Challenge
 **Run:** 2026-11-22 22:35 to 2026-11-23 04:00 (plus a MalSkills re-run of one batch). **Branch:** `skillguard-v3.2`
 **Companion documents:**
 - [ANALYSIS_next1000.md](ANALYSIS_next1000.md): what was actually detected, with worked examples.
@@ -31,14 +31,14 @@ When a task matches the description, the agent reads the instructions and may ru
 
 Skills are shared in public GitHub repositories and installed with little review.
 
-**What this project investigates.** We study how existing scanners characterize real skills, and we are building **SkillGuard**, a static analyzer for agent-specific capabilities. Three questions:
+**What this project investigates.** We study how existing scanners characterize real skills, and we are building **SkillFathom**, a static analyzer for agent-specific capabilities. Three questions:
 - What does each tool detect?
 - Where do the tools agree, and where do they disagree?
 - Does an agent-aware analyzer surface behaviors that generic scanners do not?
 
 ## 2. Objective of this experiment
 
-Earlier work compared Cisco's skill-scanner with SkillGuard V3.1 on 1,000 skills ([main1000](../main1000/REPORT_main1000.md)). A teammate ran MalSkills separately on a different 1,100-skill sample. This experiment compares **Cisco, MalSkills and SkillGuard on the exact same 1,000 skills**, none of which was used during SkillGuard development. It also runs the frozen SkillGuard V3.1 next to the new V3.2.
+Earlier work compared Cisco's skill-scanner with SkillFathom V3.1 on 1,000 skills ([main1000](../main1000/REPORT_main1000.md)). A teammate ran MalSkills separately on a different 1,100-skill sample. This experiment compares **Cisco, MalSkills and SkillFathom on the exact same 1,000 skills**, none of which was used during SkillFathom development. It also runs the frozen SkillFathom V3.1 next to the new V3.2.
 
 We wanted to learn:
 1. how often each tool raises an alert, and under what definition of "alert";
@@ -58,7 +58,7 @@ All skills come from the GitSkills sample database (`data/sample/agent_skills_sa
 
 ### 3.2 Exclusions
 
-To keep the sample new, we excluded every `SKILL.md` identity (`file_sha`) used in any earlier SkillGuard or MalSkills experiment, 2,174 identities in total:
+To keep the sample new, we excluded every `SKILL.md` identity (`file_sha`) used in any earlier SkillFathom or MalSkills experiment, 2,174 identities in total:
 
 | Source | Identities |
 |---|---|
@@ -88,7 +88,7 @@ The sample was drawn by notebook 03's own code (via `draw_sample.py`, seed 2031)
 
 ### 3.4 Evaluation lockbox
 
-250 of the 1,000 skills (100 / 75 / 75) form an evaluation lockbox, reserved for testing a future SkillGuard version on data that did not influence it. The rules:
+250 of the 1,000 skills (100 / 75 / 75) form an evaluation lockbox, reserved for testing a future SkillFathom version on data that did not influence it. The rules:
 - **Scanned like the rest:** every tool scanned the lockbox skills, and aggregate statistics include them.
 - **Sealed outputs:** item-level outputs for these skills are written to `sealed/` folders. They are not used in any analysis here.
 - **Item-level discussion:** every example in this report and in the analysis comes from the 750 open skills.
@@ -106,12 +106,12 @@ The frame is the GitSkills database, not all skills on GitHub. Skills are export
 | **Cisco skill-scanner** | 2.3.1, policy `balanced` | four core configurations: {SKILL.md only, full folder} × {default, behavioral}. Run by notebook 01 in manifest mode, exactly as in main1000 | Industry scanner and the strongest existing baseline. The four configurations separate what the `SKILL.md` text alone triggers from what the folder triggers, and show what the behavioral (data-flow) analyzer adds. The primary configuration is **full folder + behavioral** |
 | Cisco + ATR rule pack | same, `--rule-packs atr` (712 rules), full folder + behavioral | fifth configuration (`run_cisco_atr.py`) | ATR is an optional community rule pack for agent threats. Run once to see what agent-oriented rules add. Reported separately |
 | **MalSkills** | commit `46d60f09` (latest public), Semgrep 1.186.0 | `scan-corpus --profile static --disable-yasa --retain all` (`malskills_runner.py`) | Academic malicious-skill detector. It extracts security-sensitive operations (SSOs) with Semgrep, links them across files, and applies formal malicious-behavior patterns. Static profile, no LLM, matching the teammate's earlier run (YASA was unavailable there too) |
-| **SkillGuard V3.1** | frozen, sha `eebc59e7` | default (`run_skillguard.py`) | Our previous version, the baseline for V3.2 |
-| **SkillGuard V3.2** | package sha256 `c15e43c3…`, frozen before the run | default | Our current analyzer (section 7.3) |
+| **SkillFathom V3.1** | frozen, sha `eebc59e7` | default (`run_skillguard.py`) | Our previous version, the baseline for V3.2 |
+| **SkillFathom V3.2** | package sha256 `c15e43c3…`, frozen before the run | default | Our current analyzer (section 7.3) |
 
 **Not enabled:** Cisco's LLM, meta and OSV analyzers, matching main1000. They need API keys or network access, and they would make results depend on a model.
 
-**Same inputs for every tool.** Each skill was exported once from the database. Cisco and SkillGuard scanned the exported folders. MalSkills scanned a byte-identical copy, because it needs a different directory layout. Folder digests were checked before and after every scan, so no tool could have seen different bytes.
+**Same inputs for every tool.** Each skill was exported once from the database. Cisco and SkillFathom scanned the exported folders. MalSkills scanned a byte-identical copy, because it needs a different directory layout. Folder digests were checked before and after every scan, so no tool could have seen different bytes.
 
 **Execution.** The 1,000 skills ran in four stratified batches of 250, orchestrated by `run_next1000.py`, which stops a batch for investigation on any failure. A 12-skill pilot came first, drawn from open skills only, and confirmed end-to-end determinism.
 
@@ -126,7 +126,7 @@ The frame is the GitSkills database, not all skills on GitHub. Skills are export
 | Cisco core, full folder, behavioral | 1,000 | 930 COMPLETE, 59 PARTIAL, 11 CONTRACT_ONLY |
 | Cisco + ATR | 1,000 | 941 COMPLETE, 59 PARTIAL |
 | MalSkills | 1,000 | 1,000 ok. 0 identity mismatches, 0 scans from a nested skill file (after the fix in section 6) |
-| SkillGuard V3.1 / V3.2 | 1,000 each | all scanned |
+| SkillFathom V3.1 / V3.2 | 1,000 each | all scanned |
 
 **Two different Cisco problems**, each affecting a fixed set of skills:
 - **PARTIAL (59 skills, in every configuration):** Cisco's skill loader reported an error, usually malformed or non-standard frontmatter, and fell back to a partial load.
@@ -144,18 +144,18 @@ So **930 skills have all four core configurations complete**. Cisco rates use on
 | Folder digests changed by any scan | 0 |
 | MalSkills corpus changed during the scan | 0 files (checksums after every batch) |
 
-**The missing files are a limitation of the database, not an execution failure.** A skill whose scripts were never stored looks smaller to every tool than it is on GitHub. Restricting to complete folders lowers Cisco's weighted rate from 8.07% to 7.47% and SkillGuard V3.2's from 15.45% to 14.62% (`prevalence.csv`).
+**The missing files are a limitation of the database, not an execution failure.** A skill whose scripts were never stored looks smaller to every tool than it is on GitHub. Restricting to complete folders lowers Cisco's weighted rate from 8.07% to 7.47% and SkillFathom V3.2's from 15.45% to 14.62% (`prevalence.csv`).
 
 ### 5.3 Runtime
 
-| Batch | Wall time | Cisco core (4 configs) | Cisco + ATR | MalSkills (4 workers) | SkillGuard |
+| Batch | Wall time | Cisco core (4 configs) | Cisco + ATR | MalSkills (4 workers) | SkillFathom |
 |---|---|---|---|---|---|
 | 1 | 92.5 min | 61.1 min | 14.0 min | 17.4 min | 7.5 s |
 | 2 | 87.5 min | 55.9 min | 14.4 min | 17.0 min | 7.5 s |
 | 3 | 72.9 min | 41.4 min | 14.1 min | 17.3 min | 6.3 s |
 | 4 | 72.5 min | 41.3 min | 13.9 min | 17.1 min | 6.3 s |
 
-In total the run took 5.4 hours, plus 17 minutes for the MalSkills re-run of batch 1. Cisco's 4,000 core scans add up to 3.3 hours of scan time, about 3 s per scan. SkillGuard is several hundred times faster (about 7 s per batch of 250 skills), because it parses files without running scanner pipelines.
+In total the run took 5.4 hours, plus 17 minutes for the MalSkills re-run of batch 1. Cisco's 4,000 core scans add up to 3.3 hours of scan time, about 3 s per scan. SkillFathom is several hundred times faster (about 7 s per batch of 250 skills), because it parses files without running scanner pipelines.
 
 ## 6. Engineering problems found and fixed
 
@@ -237,7 +237,7 @@ We report ATR separately and never pool it into Cisco's rates. Without ground tr
 
 The verdict marks a structural pattern. It is not evidence of intent (analysis section A).
 
-### 7.3 SkillGuard V3.1 and V3.2
+### 7.3 SkillFathom V3.1 and V3.2
 
 | Measure | Skills / 1,000 | Scripts | Supporting | SKILL.md only | Weighted (95% CI) |
 |---|---|---|---|---|---|
@@ -259,11 +259,11 @@ The verdict marks a structural pattern. It is not evidence of intent (analysis s
 
 It also links behaviors across files into **50 chains**, for example an unscoped shell pre-approval combined with launching an external agent.
 
-**SkillGuard's alerts are spread more evenly across strata than the other tools'.** About a fifth of supporting-file skills are flagged, and 13% of SKILL.md-only skills, compared with 3.6% for Cisco. Agent-steering behavior lives largely in instructions and metadata, which every skill has.
+**SkillFathom's alerts are spread more evenly across strata than the other tools'.** About a fifth of supporting-file skills are flagged, and 13% of SKILL.md-only skills, compared with 3.6% for Cisco. Agent-steering behavior lives largely in instructions and metadata, which every skill has.
 
 ## 8. Comparison
 
-**Overlap at the skill level.** On the 930 skills usable by all three tools (Cisco core full-folder behavioral, MalSkills any SSO, SkillGuard V3.2 reviewable), see figure 3:
+**Overlap at the skill level.** On the 930 skills usable by all three tools (Cisco core full-folder behavioral, MalSkills any SSO, SkillFathom V3.2 reviewable), see figure 3:
 
 | Cisco | MalSkills SSO | SG V3.2 | Skills |
 |---|---|---|---|
@@ -278,16 +278,16 @@ It also links behaviors across files into **50 chains**, for example an unscoped
 
 **Cisco and MalSkills see largely the same thing.** 183 of Cisco's 198 flagged skills also contain MalSkills SSOs, and 312 of 713 Cisco full-folder alert locations (44%) have a MalSkills SSO within three lines (aggregate over the 930 comparable skills). Both tools respond mainly to code operations: network calls, subprocesses, file access. MalSkills' SSO layer is simply broader.
 
-**SkillGuard sees something different.** Its location agreement with the other tools is low. Of the 246 reviewable V3.2 behaviors in the 930 comparable skills, only 5 have a Cisco core alert within three lines, and 32 have a MalSkills SSO. In the open subset alone, the figures are 1 and 25 of 180. In 53 skills, SkillGuard is the only one of the three that flags anything.
+**SkillFathom sees something different.** Its location agreement with the other tools is low. Of the 246 reviewable V3.2 behaviors in the 930 comparable skills, only 5 have a Cisco core alert within three lines, and 32 have a MalSkills SSO. In the open subset alone, the figures are 1 and 25 of 180. In 53 skills, SkillFathom is the only one of the three that flags anything.
 
-**The category crosswalk shows why** (figure 2). The categories are mapped to SkillGuard's taxonomy, approximately.
-- **SkillGuard's alerts:** concentrated in T2 (autonomy and oversight control, 99 skills) and T3 (agent-environment configuration, 88).
+**The category crosswalk shows why** (figure 2). The categories are mapped to SkillFathom's taxonomy, approximately.
+- **SkillFathom's alerts:** concentrated in T2 (autonomy and oversight control, 99 skills) and T3 (agent-environment configuration, 88).
 - **MalSkills' alerts:** concentrated in T4–T7 (credentials, egress, execution, supply chain: 123–206 skills each).
 - **Cisco's alerts:** both groups, but none in T3.
 
-**The strict outputs do not coincide.** MalSkills' 5 malicious verdicts and SkillGuard's 9 high-priority skills share no skill. In the open subset, the reason is visible:
-- MalSkills' verdicts rest on installer one-liners. SkillGuard flags three of the four as `remote_fetch_execute` at the same lines, but at medium or low priority, because they are documented installation steps.
-- SkillGuard's high-priority skills involve launching other agents with approvals disabled, which is not a MalSkills pattern.
+**The strict outputs do not coincide.** MalSkills' 5 malicious verdicts and SkillFathom's 9 high-priority skills share no skill. In the open subset, the reason is visible:
+- MalSkills' verdicts rest on installer one-liners. SkillFathom flags three of the four as `remote_fetch_execute` at the same lines, but at medium or low priority, because they are documented installation steps.
+- SkillFathom's high-priority skills involve launching other agents with approvals disabled, which is not a MalSkills pattern.
 
 **V3.1 vs V3.2 on new data.**
 - **Agreement:** the versions agree on 912 of 1,000 skills (785 neither, 127 both).
@@ -298,11 +298,11 @@ Analysis section E explains this with examples.
 
 ## 9. Limitations
 
-- **No accuracy is measured.** All numbers describe alerts. Agreement between tools is not correctness, and a skill flagged only by SkillGuard is neither a confirmed issue nor a false negative of the others. In an informal reading of the open SkillGuard-only cases (analysis section D), several approval-bypass and config-modification alerts were negations or mere mentions. That reading was done by one person and is not validated.
-- **The definitions differ.** Cisco counts any non-metadata security finding, MalSkills either an operation or a pattern verdict, and SkillGuard reviewable behaviors. Comparing rates across tools compares definitions as much as detectors.
+- **No accuracy is measured.** All numbers describe alerts. Agreement between tools is not correctness, and a skill flagged only by SkillFathom is neither a confirmed issue nor a false negative of the others. In an informal reading of the open SkillFathom-only cases (analysis section D), several approval-bypass and config-modification alerts were negations or mere mentions. That reading was done by one person and is not validated.
+- **The definitions differ.** Cisco counts any non-metadata security finding, MalSkills either an operation or a pattern verdict, and SkillFathom reviewable behaviors. Comparing rates across tools compares definitions as much as detectors.
 - **Tool configurations are partial.** MalSkills ran without its LLM stage and without YASA, and Cisco without LLM, meta or OSV analyzers. The full profiles may behave differently.
 - **Inputs are incomplete.** 122 folders lack some files, and 70 skills have incomplete Cisco scans. The latter are concentrated in skills with malformed frontmatter, so they are not missing at random.
-- **The category mapping is approximate.** Cisco and MalSkills categories were mapped to SkillGuard's taxonomy by rule, not by reviewing individual findings.
+- **The category mapping is approximate.** Cisco and MalSkills categories were mapped to SkillFathom's taxonomy by rule, not by reviewing individual findings.
 - **The lockbox outputs were publicly exposed** for about 18 hours (section 3.4). No team member opened them, but the lockbox can no longer be described as never accessible, and a future evaluation on it must state the exposure.
 - **The frame is a database snapshot** with mostly low-star repositories. Rates may differ for popular, curated skill collections.
 
@@ -315,11 +315,11 @@ Analysis section E explains this with examples.
 **What the data shows:**
 - **Cisco and MalSkills** mostly overlap on code-level operations. MalSkills' malicious verdict is rare and, in the open cases, driven by installer one-liners.
 - **Cisco's ATR pack** fires on almost every skill, because its rules target runtime agent traffic rather than static documentation.
-- **SkillGuard V3.2** reports a different class of behavior, agent control and configuration. It locates it mostly in instructions and metadata, where the other tools rarely look.
+- **SkillFathom V3.2** reports a different class of behavior, agent control and configuration. It locates it mostly in instructions and metadata, where the other tools rarely look.
 - **V3.1 to V3.2:** the version change on unseen data is explained by two deliberate design decisions, parsing `allowed-tools` and separating in-host delegation from external agents.
 
 **What remains open:**
-- **Validation.** Whether SkillGuard's distinct alerts are *useful* is still unknown; that requires a labeling protocol and human review, ideally on the lockbox.
+- **Validation.** Whether SkillFathom's distinct alerts are *useful* is still unknown; that requires a labeling protocol and human review, ideally on the lockbox.
 - **Precision of the instruction detectors.** The approval-bypass and config-modification detectors need work on negation and on "mentions vs writes".
 - **Chain reporting** inflates counts (one skill produced 16 chains) and should be deduplicated.
 - **Full tool profiles.** Running MalSkills and Cisco with their LLM stages would show whether the observed overlap holds.
@@ -331,16 +331,16 @@ Analysis section E explains this with examples.
 | ![fig1](figures/fig1_flag_rates_by_tool.png) | **Figure 1.** Weighted flag rates with 95% CIs, by tool and definition |
 | ![fig2](figures/fig2_categories_by_tool.png) | **Figure 2.** Skills with alerts per taxonomy category, by tool |
 | ![fig3](figures/fig3_three_way_overlap.png) | **Figure 3.** Three-way overlap on 930 comparable skills |
-| ![fig4](figures/fig4_v31_vs_v32_capabilities.png) | **Figure 4.** SkillGuard V3.1 vs V3.2 behaviors by capability (open subset) |
-| ![fig5](figures/fig5_sg32_capabilities.png) | **Figure 5.** SkillGuard V3.2 reviewable behaviors by capability |
-| ![fig6](figures/fig6_sg32_coverage.png) | **Figure 6.** SkillGuard V3.2 file coverage by file type (open subset) |
+| ![fig4](figures/fig4_v31_vs_v32_capabilities.png) | **Figure 4.** SkillFathom V3.1 vs V3.2 behaviors by capability (open subset) |
+| ![fig5](figures/fig5_sg32_capabilities.png) | **Figure 5.** SkillFathom V3.2 reviewable behaviors by capability |
+| ![fig6](figures/fig6_sg32_coverage.png) | **Figure 6.** SkillFathom V3.2 file coverage by file type (open subset) |
 
 ## Sources for every number
 
 | Numbers | File |
 |---|---|
 | Rates, CIs, overlap, crosswalk, location agreement, V3.1/V3.2 cross-tab | `analysis/2026-11-23_040133/` (`summary.json`, `prevalence.csv`, `category_crosswalk_skills.csv`, `sg32_location_agreement_*.csv`), by `analyze_next1000.py` |
-| Open-subset breakdowns (rules, file types, configurations, ATR, SSO rules, capabilities, SkillGuard-only skills) | `analysis/findings_open/`, by `analyze_findings_open.py` |
+| Open-subset breakdowns (rules, file types, configurations, ATR, SSO rules, capabilities, SkillFathom-only skills) | `analysis/findings_open/`, by `analyze_findings_open.py` |
 | Scan statuses, timings, re-run | `run_log.jsonl`; per-tool `scans.csv` and `summary.json` |
 | Input integrity | `exports/<run>/export_summary.csv`, `folder_manifests.jsonl` |
 | Figures | `figures/`, by `make_figures.py` |

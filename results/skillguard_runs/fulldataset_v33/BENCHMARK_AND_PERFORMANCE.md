@@ -1,7 +1,7 @@
 # Benchmark, resource estimate and full-run performance
 
 Machine: 10-core Apple-silicon laptop, 32 GB RAM, local SSD (≈ 637 GB free at the start). Python 3.14, 8 worker processes.
-Analyzer: frozen SkillGuard V3.3.0 (sha256 `e40dc4dd…`), unchanged. Sources: `data/full/scans/full_v330/logs/run_log.jsonl`,
+Analyzer: frozen SkillFathom V3.3.0 (sha256 `e40dc4dd…`), unchanged. Sources: `data/full/scans/full_v330/logs/run_log.jsonl`,
 per-batch `batch.json` and the `seconds` column of `skills.parquet`.
 
 ## 1. Reproduction before scale-up
@@ -50,7 +50,7 @@ Per-skill time by stratum (`skills.parquet`):
 
 ## 4. The two analyzer errors
 
-Both are `IndexError: list index out of range` at `src/skillguard/engine.py:1108` (`a[0][0]` on an empty argument
+Both are `IndexError: list index out of range` at `src/skillfathom/engine.py:1108` (`a[0][0]` on an empty argument
 list while checking command arguments). Affected: `NVIDIA/sop-monitoring-blueprints` `agentic/vss-sop-skills/vss-sop-deploy/SKILL.md`
 and `ai-freer/fortune-skill` `SKILL.md` (both eligible, scripts stratum). They are kept with status `error:IndexError` and
 excluded from prevalence denominators (`status = 'ok'`). Effect on any headline percentage: < 0.0002 percentage points.

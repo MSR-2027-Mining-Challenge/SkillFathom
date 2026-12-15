@@ -4,7 +4,7 @@ import csv, sys, tempfile, shutil
 from pathlib import Path
 sys.path.insert(0, "src"); sys.path.insert(0, "results/skillguard_runs/fullsample_v33")
 import run_fullsample as R
-from skillguard import scan
+from skillfathom import scan
 csv.field_size_limit(10**9)
 frame = {r["skill_id"]: r for r in csv.DictReader(open(R.FRAME))}
 R._init(None)

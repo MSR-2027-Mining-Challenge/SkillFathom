@@ -1,10 +1,10 @@
-# Human labeling guide: SkillGuard V3 vs Cisco on the fresh 100-skill sample
+# Human labeling guide: SkillFathom V3 vs Cisco on the fresh 100-skill sample
 
 Files in this folder:
 
 | File | Purpose |
 |---|---|
-| `review_items_blind.csv` | 123 items, shuffled with a fixed seed: 15 SkillGuard V3 behaviors and 108 distinct Cisco security findings. It has no tool names. |
+| `review_items_blind.csv` | 123 items, shuffled with a fixed seed: 15 SkillFathom V3 behaviors and 108 distinct Cisco security findings. It has no tool names. |
 | `review_key_DO_NOT_OPEN_BEFORE_LABELING.csv` | Maps `item_id` to the tool and rule. **Open it only after labeling.** |
 | `recall_audit_skills.csv` | 20 randomly chosen skills to read in full, to find behaviors that both tools missed. |
 

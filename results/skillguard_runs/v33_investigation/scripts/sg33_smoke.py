@@ -2,7 +2,7 @@
 import sys
 sys.path.insert(0, "src"); sys.path.insert(0, "results/skillguard_runs/v33_investigation/scripts")
 from common_v33 import skill_dir
-from skillguard import scan
+from skillfathom import scan
 for sid in sys.argv[1:]:
     r = scan(skill_dir(sid))
     print(f"== {sid}  highest={r['summary']['highest_priority']}")

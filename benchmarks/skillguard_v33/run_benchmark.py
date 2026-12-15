@@ -1,5 +1,5 @@
 """Run the V3.2 benchmark (65 cases, with documented V3.3 overrides) plus the V3.3 regression cases
-against SkillGuard V3.3 (src/skillguard) and frozen V3.2 (src/skillguard_v32).
+against SkillGuard V3.3 (src/skillfathom) and frozen V3.2 (src/skillguard_v32).
 
     PYTHONPATH=src .venv/bin/python -I benchmarks/skillguard_v33/run_benchmark.py [--out DIR]
 
@@ -29,7 +29,7 @@ _mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mod)
 V33_CASES, V32_OVERRIDES = _mod.CASES, _mod.V32_OVERRIDES
 
-import skillguard as SG33  # noqa: E402
+import skillfathom as SG33  # noqa: E402
 import skillguard_v32 as SG32  # noqa: E402
 
 

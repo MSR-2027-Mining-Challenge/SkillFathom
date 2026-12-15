@@ -17,7 +17,7 @@
 | RQ | Question |
 |---|---|
 | **RQ1** | How prevalent are agent-control and other security-relevant behaviors in GitHub agent skills, and where in a skill do they occur? |
-| **RQ2** | How well do existing skill scanners (Cisco AI Defense skill-scanner, MalSkills) detect these behaviors, and how does an agent-control-aware analyzer (SkillGuard) compare on precision, classification, coverage and recall? |
+| **RQ2** | How well do existing skill scanners (Cisco AI Defense skill-scanner, MalSkills) detect these behaviors, and how does an agent-control-aware analyzer (SkillFathom) compare on precision, classification, coverage and recall? |
 | **RQ3** | How much of a skill does each tool actually analyze, and how does skill-package context (bundled files, prose vs code, cross-file links) change what is detected? |
 
 **Data and tools:**
@@ -26,12 +26,12 @@
 
 | Experiment | Skills | Tools | Labels |
 |---|---|---|---|
-| main1000 (seed 2030) | 1,000, stratified 400 / 300 / 300 | Cisco 2.3.1 × 4 configurations; SkillGuard V3.1 | none (measurement) |
-| next1000 (seed 2031) | 1,000 (750 open + 250 lockbox), new skills | Cisco × 4 configurations (+ ATR pack), MalSkills static, SkillGuard V3.1/V3.2 | none (measurement) |
+| main1000 (seed 2030) | 1,000, stratified 400 / 300 / 300 | Cisco 2.3.1 × 4 configurations; SkillFathom V3.1 | none (measurement) |
+| next1000 (seed 2031) | 1,000 (750 open + 250 lockbox), new skills | Cisco × 4 configurations (+ ATR pack), MalSkills static, SkillFathom V3.1/V3.2 | none (measurement) |
 | Investigation (open 750) | 538 assessed findings, 12 known-malicious corpus skills, 119 probe candidates | all three | blind AI, second rater κ 0.89 |
 | V3.3 development (open 750) | 255 labelled items + 26 contamination-checked corpus skills | V3.2 vs V3.3 | blind AI |
-| **Held-out evaluation (lockbox 250)** | 365 alerts + 45-skill recall audit (73 relevant behaviors) | SkillGuard V3.1/V3.2/V3.3, Cisco, MalSkills | blind AI, tool hidden, second rater κ 0.89 |
-| **Census** | all 13,000 representatives | frozen SkillGuard V3.3.0 (`e40dc4dd…`) | precision carried over from the held-out evaluation |
+| **Held-out evaluation (lockbox 250)** | 365 alerts + 45-skill recall audit (73 relevant behaviors) | SkillFathom V3.1/V3.2/V3.3, Cisco, MalSkills | blind AI, tool hidden, second rater κ 0.89 |
+| **Census** | all 13,000 representatives | frozen SkillFathom V3.3.0 (`e40dc4dd…`) | precision carried over from the held-out evaluation |
 
 **Label status:** all labels are AI-assisted and not human-validated (§6). Findings are capabilities and risk indicators, not confirmed vulnerabilities.
 
@@ -92,7 +92,7 @@ Sources: `fullsample_v33/tables/capability_prevalence.csv`, `category_prevalence
   - executable code 11%.
 - **Code-level findings are rare:** only 134 skills (1.2%) have one.
 - **By category:** T1–T3 come almost entirely from prose and metadata; credential (T4) and system-integrity (T9) findings come mostly from code (`fig_evidence_context.pdf`).
-- **Agreement with next1000:** of the SkillGuard-only skills there, 36 of 40 had no scripts. Their evidence was instructions and `allowed-tools`.
+- **Agreement with next1000:** of the SkillFathom-only skills there, 36 of 40 had no scripts. Their evidence was instructions and `allowed-tools`.
 
 ### Finding 1.4: Skills with code carry more risk, but the instruction-only majority is not risk-free
 
@@ -123,7 +123,7 @@ Sources: `fullsample_v33/tables/capability_prevalence.csv`, `category_prevalence
 
 ---
 
-## RQ2: How existing scanners and SkillGuard detect these behaviors
+## RQ2: How existing scanners and SkillFathom detect these behaviors
 
 ### Finding 2.1: Held-out, tools differ less in "is the claim true" than in "does it matter"
 
@@ -131,9 +131,9 @@ Lockbox of 250 skills; blind raters with the tool hidden; Cisco and MalSkills al
 
 | Tool | Skills flagged | Claim correct | Correct + accurate label | Security-relevant | Concerning | Recall (of 73) | Median / skill |
 |---|---|---|---|---|---|---|---|
-| SkillGuard V3.1 | 43 | 69.3% | 54.7% | 38.7% | 5 | 7 | 8 ms |
-| SkillGuard V3.2 | 50 | 77.5% | 56.2% | 59.6% | 8 | 9 | 13 ms |
-| **SkillGuard V3.3** | 52 | **87.3%** (78–94) | **66.7%** | **70.6%** | **12** | 9 | 30 ms |
+| SkillFathom V3.1 | 43 | 69.3% | 54.7% | 38.7% | 5 | 7 | 8 ms |
+| SkillFathom V3.2 | 50 | 77.5% | 56.2% | 59.6% | 8 | 9 | 13 ms |
+| **SkillFathom V3.3** | 52 | **87.3%** (78–94) | **66.7%** | **70.6%** | **12** | 9 | 30 ms |
 | Cisco 2.3.1 (full folder, behavioral) | 52 | 72.6% (62–85) | 34.6% | 10.9% | 1 | 3 | 2.5 s |
 | MalSkills static (SSOs) | 125 | 92.6% (85–99) | 76.7% | 16.6% | 0 | 10 | 16.5 s |
 
@@ -141,14 +141,14 @@ Lockbox of 250 skills; blind raters with the tool hidden; Cisco and MalSkills al
 - **Cisco:** findings are often present but mis-severitized or mis-categorized.
   - Of CRITICAL/HIGH findings in the development sample, 52% point at a real behavior but only 9% carry an appropriate label.
   - Recurring errors: `COMMAND_INJECTION_JS_CHILD_PROCESS` fires on imports and fixed commands (8% accurate held-out); `COMMAND_INJECTION_EVAL` matches PyTorch `model.eval()`; YARA prompt-injection and jailbreak hits were 0/17 correct; exfiltration rules flag a key sent to its own provider.
-- **SkillGuard V3.3** has the highest share of security-relevant alerts and the most concerning ones. Its alerts that no other SkillGuard version makes are 91% correct.
+- **SkillFathom V3.3** has the highest share of security-relevant alerts and the most concerning ones. Its alerts that no other SkillFathom version makes are 91% correct.
 
 ### Finding 2.2: The tools look at different things
 
 - **next1000 overlap (930 comparable skills):**
   - Cisco and MalSkills overlap heavily: 183 of Cisco's 198 flagged skills also have MalSkills SSOs.
-  - Only 5 of 246 SkillGuard V3.2 behaviors had a Cisco finding within ±3 lines (32 a MalSkills SSO).
-  - 53 skills were flagged by SkillGuard alone, mostly with no scripts.
+  - Only 5 of 246 SkillFathom V3.2 behaviors had a Cisco finding within ±3 lines (32 a MalSkills SSO).
+  - 53 skills were flagged by SkillFathom alone, mostly with no scripts.
 - **Held-out exclusivity by location:**
   - V3.3 alerts with no other tool's alert nearby are 84.9% correct and 66.3% relevant.
   - Cisco's exclusive alerts are 64.4% correct and 10.9% relevant; its alerts shared with another tool are 97.1% correct.
@@ -174,7 +174,7 @@ Lockbox of 250 skills; blind raters with the tool hidden; Cisco and MalSkills al
 ### Finding 2.5: Cost
 
 Median scan time per skill:
-- SkillGuard V3.3: 30 ms; the 13,000-skill census took 76 s on 8 workers.
+- SkillFathom V3.3: 30 ms; the 13,000-skill census took 76 s on 8 workers.
 - Cisco behavioral: about 2.5 s.
 - MalSkills static: about 16.5 s.
 
@@ -185,7 +185,7 @@ Median scan time per skill:
 ### Finding 3.1: The instruction file alone hides most code findings, and code-only analysis hides most agent-control findings
 
 - **Cisco, SKILL.md only vs full folder** (main1000): 1.65% vs 9.63% weighted. 180 of 217 flagged skills (83%) are flagged only when bundled files are scanned. next1000 replicates this: 1.95% vs 8.07%.
-- **The converse for agent control (Finding 1.3):** 50% of SkillGuard findings are in prose or metadata and only 11% in code. A tool that analyzes code, and Markdown only as code blocks, cannot see most of them. Hence the 5/246 location agreement.
+- **The converse for agent control (Finding 1.3):** 50% of SkillFathom findings are in prose or metadata and only 11% in code. A tool that analyzes code, and Markdown only as code blocks, cannot see most of them. Hence the 5/246 location agreement.
 
 ### Finding 3.2: Scanners fail or silently drop content on real skills
 
@@ -195,7 +195,7 @@ Median scan time per skill:
   - only 930/1,000 complete in all four configurations;
   - a misparse of scoped `allowed-tools` (`Bash(git:*)`) raises HIGH "violations".
 - **MalSkills on macOS** dropped every finding in Markdown code fences: a temp-folder symlink broke the path mapping. With the fix it reproduced a reference run on 40/40 skills, against 18/40 before. It also scanned a nested `SKILL.md` instead of the skill in multi-skill folders. Both bugs were found only through identity and coverage checks.
-- **SkillGuard V3.3** analyzed 95.8% of files in the census (scripts stratum 91.8%; the rest are unsupported formats, reported per file). V3.2 reduced unanalyzed files from 1,235 to 397 compared with V3.1.
+- **SkillFathom V3.3** analyzed 95.8% of files in the census (scripts stratum 91.8%; the rest are unsupported formats, reported per file). V3.2 reduced unanalyzed files from 1,235 to 397 compared with V3.1.
 
 ### Finding 3.3: Dataset completeness bounds every tool
 
@@ -226,7 +226,7 @@ Median scan time per skill:
    - all tables and figures regenerate from committed scripts.
 
 **Claims to avoid:**
-- "SkillGuard detects malicious skills" (recall is low; capabilities are not vulnerabilities);
+- "SkillFathom detects malicious skills" (recall is low; capabilities are not vulnerabilities);
 - "more accurate than X" without stating the label source and the overlapping CIs;
 - "the lockbox was never accessible".
 
@@ -254,7 +254,7 @@ Mention them as future work.
 - **Statistical.**
   - 250 held-out skills and 73 audited behaviors give wide CIs (V3.3 78–94% vs V3.2 66–87% correct).
   - Census CIs are repository-clustered.
-  - Shares, not counts, are compared across tools with different units: SkillGuard behaviors vs Cisco findings vs MalSkills SSOs.
+  - Shares, not counts, are compared across tools with different units: SkillFathom behaviors vs Cisco findings vs MalSkills SSOs.
 - **Coverage.** Static analysis only, and recall is low. 5.6% of census folders are incomplete in the DB. The prose rules are mostly English. Tools ran with LLM stages disabled.
 - **Generalization.** One snapshot of the GitSkills sample. Research-corpus skills are excluded from prevalence and reported separately.
 
@@ -272,7 +272,7 @@ Mention them as future work.
 
 **Positioning sentence.** Prior work characterizes malicious skills or prose oversight directives. We measure how GitHub skills *reconfigure the agent's control plane* (what it may run unprompted, which other agents it starts and with what flags, what it writes into its own configuration and schedule) across instructions, metadata, configuration and code. We also show that existing scanners neither target nor reliably see this.
 
-## 8. Alternative names for SkillGuard
+## 8. Alternative names for SkillGuard (historical; the team chose SkillFathom)
 
 **Search method:** quick web searches on 2026-12-01; not a trademark search.
 

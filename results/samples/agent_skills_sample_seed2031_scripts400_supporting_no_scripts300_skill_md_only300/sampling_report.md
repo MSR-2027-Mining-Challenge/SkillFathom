@@ -12,7 +12,7 @@ Created 2026-11-23T05:21:26+00:00 from `data/sample/agent_skills_sample.db` (SHA
 
 | reason | representatives |
 |---|---|
-| excluded: previously used in SkillGuard experiments | 2034 |
+| excluded: previously used in SkillFathom experiments | 2034 |
 | excluded: listing truncated, script presence unknown | 1670 |
 | excluded: program source but no executable script | 22 |
 | excluded: folder listing not captured | 10 |

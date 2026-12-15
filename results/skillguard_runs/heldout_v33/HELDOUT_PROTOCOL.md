@@ -3,9 +3,9 @@
 *Written and committed before any lockbox output or lockbox skill content was opened for this evaluation (LOCKBOX_POLICY.md rule 4).*
 
 **Frozen tools** (hashes verified by `run_heldout.py freeze`):
-- SkillGuard V3.1 `eebc59e7…`;
-- SkillGuard V3.2 `c15e43c3…`;
-- SkillGuard V3.3.0 `e40dc4dd…`;
+- SkillFathom V3.1 `eebc59e7…`;
+- SkillFathom V3.2 `c15e43c3…`;
+- SkillFathom V3.3.0 `e40dc4dd…`;
 - Cisco skill-scanner 2.3.1 and MalSkills static, with outputs produced on 2026-11-23 and sealed.
 
 **V3.3 tuning rule:** V3.3 is not changed after this point. Anything learned from the lockbox goes into a later version and is reported as such.
@@ -19,11 +19,11 @@
 
 | Tool | Alert unit | Sample |
 |---|---|---|
-| SkillGuard V3.1 / V3.2 / V3.3 | reviewable behavior (V3.1: review priority ≠ none) and, for V3.2/V3.3, chain | census |
+| SkillFathom V3.1 / V3.2 / V3.3 | reviewable behavior (V3.1: review priority ≠ none) and, for V3.2/V3.3, chain | census |
 | Cisco 2.3.1, full folder + behavioral | security finding (deduplicated on skill, rule, file, line) | census of CRITICAL/HIGH; ≤ 4 per rule otherwise (weights = rule size / sampled) |
 | MalSkills static | security-sensitive operation (SSO) | every SSO in skills with a malicious verdict; ≤ 8 per category otherwise (weights) |
 
-- **Identical claims:** the same claim from several SkillGuard versions (same skill, file, line, capability) is one item, credited to each version that makes it.
+- **Identical claims:** the same claim from several SkillFathom versions (same skill, file, line, capability) is one item, credited to each version that makes it.
 - **Recall audit:** 45 lockbox skills (18 scripts / 14 supporting / 13 SKILL.md-only), chosen by the sha256 order of `skill_id + 2035`. Each is reviewed in full, independently of any tool output.
 
 ## Raters
@@ -40,4 +40,4 @@
 - **Exclusive vs shared:** the same measures for alerts no other tool makes.
 - **Recall:** share of audited security-relevant behaviors with a tool alert within ±3 lines, overall and by category.
 - **Coverage:** skills flagged out of 250.
-- **Runtime:** SkillGuard measured now; Cisco and MalSkills from their run records.
+- **Runtime:** SkillFathom measured now; Cisco and MalSkills from their run records.

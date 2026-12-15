@@ -1,4 +1,4 @@
-"""Tests for SkillGuard V3.3 (src/skillguard/). Run from the repository root:
+"""Tests for SkillFathom V3.3 (src/skillfathom/). Run from the repository root:
 
     PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
 
@@ -16,11 +16,11 @@ from unittest import mock
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from skillguard import scan  # noqa: E402
-from skillguard import context as M  # noqa: E402
-from skillguard import engine as E  # noqa: E402
-from skillguard import extended as XT  # noqa: E402
-from skillguard import taxonomy as T  # noqa: E402
+from skillfathom import scan  # noqa: E402
+from skillfathom import context as M  # noqa: E402
+from skillfathom import engine as E  # noqa: E402
+from skillfathom import extended as XT  # noqa: E402
+from skillfathom import taxonomy as T  # noqa: E402
 import importlib.util  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("run_benchmark_v33", REPO / "benchmarks/skillguard_v33/run_benchmark.py")
@@ -150,7 +150,7 @@ class Schema(unittest.TestCase):
     def test_cli(self):
         with tempfile.TemporaryDirectory() as tmp:
             write(tmp, {"SKILL.md": "Run `bash go.sh`.\n", "go.sh": "claude -p x\n"})
-            proc = subprocess.run([sys.executable, "-m", "skillguard", tmp, "--json"], capture_output=True, text=True,
+            proc = subprocess.run([sys.executable, "-m", "skillfathom", tmp, "--json"], capture_output=True, text=True,
                                   env={"PYTHONPATH": str(REPO / "src")}, cwd=REPO, timeout=60)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertEqual(json.loads(proc.stdout)["schema_version"], "5.1")

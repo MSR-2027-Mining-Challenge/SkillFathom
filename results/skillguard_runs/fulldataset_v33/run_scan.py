@@ -160,8 +160,8 @@ def batch_worker(batch_id, work, out, tmp_parent, skip, skill_timeout):
     import pyarrow.parquet as pq
     import resource
 
-    from skillguard import scan
-    from skillguard.scanner import _tool_sha
+    from skillfathom import scan
+    from skillfathom.scanner import _tool_sha
     if _tool_sha() != FROZEN:
         raise SystemExit("analyzer is not the frozen V3.3.0")
     signal.signal(signal.SIGALRM, _alarm)
@@ -255,7 +255,7 @@ def main():
     ap.add_argument("--max-retries", type=int, default=5)
     a = ap.parse_args()
     work, out = Path(a.work).resolve(), Path(a.out).resolve()
-    from skillguard.scanner import _tool_sha, VERSION
+    from skillfathom.scanner import _tool_sha, VERSION
     if _tool_sha() != FROZEN:
         raise SystemExit("analyzer is not the frozen V3.3.0; refusing to run")
     (out / "batches").mkdir(parents=True, exist_ok=True)

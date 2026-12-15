@@ -1,6 +1,6 @@
-# Paper results index (MSR 2027, GitSkills): SkillGuard V3.3
+# Paper results index (MSR 2027, GitSkills): SkillFathom V3.3
 
-All numbers are reproducible from committed scripts and data. All precision and recall figures rest on blind AI-assisted labels: agreement with a second AI rater is detection κ 0.89 (held-out) and 0.89 (development). None is human-validated. SkillGuard findings are capabilities, not confirmed vulnerabilities.
+All numbers are reproducible from committed scripts and data. All precision and recall figures rest on blind AI-assisted labels: agreement with a second AI rater is detection κ 0.89 (held-out) and 0.89 (development). None is human-validated. SkillFathom findings are capabilities, not confirmed vulnerabilities.
 
 **Paper draft basis:** [`PAPER_RESULTS_BY_RQ.md`](PAPER_RESULTS_BY_RQ.md) — findings by RQ1–RQ3, contributions, competitor positioning (incl. Sanko & Tian 2026), remaining necessary work, rename proposal.
 
@@ -8,7 +8,7 @@ All numbers are reproducible from committed scripts and data. All precision and 
 
 | Claim | Value | Source |
 |---|---|---|
-| Held-out precision, SkillGuard V3.1 → V3.2 → V3.3 (claim correct) | 69.3 → 77.5 → **87.3%** | `heldout_v33/tables/tool_comparison.csv` |
+| Held-out precision, SkillFathom V3.1 → V3.2 → V3.3 (claim correct) | 69.3 → 77.5 → **87.3%** | `heldout_v33/tables/tool_comparison.csv` |
 | Held-out security-relevant alert share, V3.3 vs Cisco vs MalSkills SSOs | **70.6%** vs 10.9% vs 16.6% | same |
 | Held-out correct-and-accurately-labelled alerts, V3.3 vs Cisco | 66.7% vs 34.6% | same |
 | Held-out recall: audited security-relevant behaviors located (±3 lines), any tool | 19/73 (26%) by any of the five tools incl. prototypes V3.1/V3.2; **18/73** by any of the three final tools; V3.3 9, MalSkills 10, Cisco 3 (corrected 2026-12-06: 19 was quoted next to the three final tools) | `heldout_v33/tables/recall_audit.csv` |

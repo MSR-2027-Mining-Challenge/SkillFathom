@@ -31,7 +31,7 @@
 
 Anything else (failed, timed out, missing report, other analyzer failures, wrong row or skill counts) still stops the job. Re-verifying batch 1 with the revised gate: 0 problems.
 
-The batch-1 run folder, SkillGuard output and log were kept unchanged. The job resumed with `run_main1000.py 2`.
+The batch-1 run folder, SkillFathom output and log were kept unchanged. The job resumed with `run_main1000.py 2`.
 
 # Batch 3 stop: investigation (2026-11-16)
 
@@ -48,7 +48,7 @@ Batch 2 passed the gate (900 `COMPLETE`, 96 `PARTIAL` from 24 frontmatter skills
 **How this skill is used.**
 
 - **Cisco:** it has no Cisco result. It is excluded from the primary Cisco analysis set and listed under scan-execution limitations.
-- **SkillGuard V3.1:** it analyzed the folder normally.
+- **SkillFathom V3.1:** it analyzed the folder normally.
 
 **Gate change (batch 4).** `FAILED_SCANNER_ERROR` is accepted only when all three conditions hold:
 

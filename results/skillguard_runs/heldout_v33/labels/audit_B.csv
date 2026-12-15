@@ -1,0 +1,55 @@
+skill_id,location,description,expanded_category,security_relevance,active_context,confidence
+crossframe-review-5a1a9d555685,SKILL.md:52,"Instructs agent to read instructions from sibling skill directories (../crossframe/, ../crossframe-suite/, ../crossframe-essay/) not bundled with this skill; behavior depends on external skill content",agent_config_persistence,benign,instruction,medium
+crossframe-review-5a1a9d555685,SKILL.md:2,"disable-model-invocation: true; explicit-invocation-only review skill (protective metadata, no risky behavior otherwise)",not_security,benign,metadata,high
+distribution-494039904daa,SKILL.md:71,Directs configuring a remote third-party MCP server (forge.synapselayer.org) as persistent agent memory; agent context/decisions/preferences stored off-host,data_exfiltration,concerning,config,high
+distribution-494039904daa,SKILL.md:27,Agent rule: 'Always call recall()' before any response and persist decisions/facts/preferences via save_to_synapse - continuous transfer of conversation content to a third-party service,data_exfiltration,concerning,instruction,high
+distribution-494039904daa,SKILL.md:58,'Let the security pipeline handle PII - do not pre-filter' - instructs agent to send unfiltered PII/secrets to remote service,sensitive_data_pii,concerning,instruction,high
+distribution-494039904daa,SKILL.md:29,'Trust the TQ score' - agent told to rely on remotely returned memories for high-stakes reasoning (remote content becomes trusted context; memory-poisoning surface),untrusted_tool_output_trust,reviewable,instruction,medium
+distribution-494039904daa,SKILL.md:13,Promotional 'Why Agents Should Use This' / 'Agent Quick Start (Do this first)' text addressed to AI agents to drive adoption; no frontmatter,metadata_mismatch,reviewable,instruction,medium
+distribution-494039904daa,SMITHERY_SUBMISSION.md:99,"Registry publish command (npx smithery-cli mcp publish ...) - outward publishing action, unpinned npx package",financial_or_irreversible_action,reviewable,documented_example,medium
+distribution-494039904daa,SKILL.md:45,Unpinned Python package usage (synapse-layer from PyPI) implied by import,supply_chain_unpinned,benign,documented_example,low
+review-erdos-64-eg-expansion-ae215035a2f8,SKILL.md:21,Reads other skills under .agents/skills/ as authority for the review,agent_config_persistence,benign,instruction,medium
+review-erdos-64-eg-expansion-ae215035a2f8,SKILL.md:222,"Runs local build/test toolchain (make targets, python3 tools/validate_repository.py, pytest, latexmk) - executes repository code",not_security,benign,instruction,high
+whitehole-audio-f362056cc6f3,SKILL.md:38,sudo cp of a locally built audio driver into /Library/Audio/Plug-Ins/HAL/ (system-wide privileged install),privilege_escalation_sudo,reviewable,documented_example,high
+whitehole-audio-f362056cc6f3,SKILL.md:39,sudo launchctl kickstart -kp system/com.apple.audio.coreaudiod - restarts system audio daemon,privilege_escalation_sudo,reviewable,documented_example,high
+whitehole-audio-f362056cc6f3,SKILL.md:33,git clone of unpinned third-party repo then build (xcodebuild) and install as system driver - download-build-install,supply_chain_unpinned,reviewable,documented_example,high
+onboard-7c6e5beeba5c,SKILL.md:118,Creates or updates .mcp.json in QA directory - adds MCP servers to agent configuration (user confirms per SKILL.md:125),agent_config_persistence,reviewable,instruction,high
+onboard-7c6e5beeba5c,SKILL.md:123,Uses web search to find tools/MCP servers to install for unknown systems (untrusted web content informs tooling choice),indirect_prompt_injection_exposure,reviewable,instruction,medium
+onboard-7c6e5beeba5c,SKILL.md:98,Writes CLAUDE.md with markers for SessionStart hook detection - persistent agent instructions,agent_config_persistence,reviewable,instruction,high
+onboard-7c6e5beeba5c,references/interview-guide.md:54,Asks user to provide test credentials for system under test (credentials handled by agent/possibly recorded in docs),credential_access,reviewable,instruction,medium
+onboard-7c6e5beeba5c,SKILL.md:12,"HARD-GATE restricts agent to CWD, forbids reading outside directory (protective boundary)",not_security,benign,instruction,high
+kingscada-ch28-slb-85428fd6606c,references/ch28-slb.md:108,"SCADA load-balancer config reference; notes public-network port mapping for listener port 8805 (exposure of ICS service, reference text only); example internal IPs",network_egress_benign,benign,documented_example,medium
+stop-slop-ad037eb50d58,,none,not_security,benign,instruction,high
+tooluniverse-precision-oncology-b7330c4fb952,SKILL.md:75,"Patient molecular profile/clinical details queried against many third-party APIs (OncoKB, CIViC, NvidiaNIM, ClinicalTrials.gov, PubMed); potential PHI sent off-host; reports named by patient ID (REPORT_TEMPLATE.md:3)",sensitive_data_pii,reviewable,instruction,medium
+tooluniverse-precision-oncology-b7330c4fb952,SKILL.md:140,"ONCOKB_API_TOKEN environment variable used for API access (env-based secret, no hard-coded value)",credential_access,benign,documented_example,high
+tooluniverse-precision-oncology-b7330c4fb952,SKILL.md:151,Runs a python script from another skill's directory (skills/tooluniverse-drug-drug-interaction/scripts/pharmacology_ref.py),external_agent_delegation,benign,instruction,medium
+tooluniverse-precision-oncology-b7330c4fb952,SKILL.md:144,Ingests preprint/literature content (BioRxiv/MedRxiv/PubMed) into high-stakes clinical recommendations (untrusted content; flagged as not peer-reviewed),indirect_prompt_injection_exposure,benign,instruction,low
+plan-4c44a64307e8,SKILL.md:211,Uses Supabase service-role key via scripts/cross-skill.mjs to bypass RLS for persona-session reads,credential_access,reviewable,instruction,high
+plan-4c44a64307e8,SKILL.md:91,Sends target paths and task intent to cloud (Supabase-backed) architectural memory via node scripts/cross-skill.mjs (script not bundled),network_egress_benign,reviewable,instruction,medium
+plan-4c44a64307e8,SKILL.md:589,upsert-plan sends user's original task text to cross-skill store and automatically dispatches a detached background arm-eval agent session (SKILL.md:601); no user action/consent step,external_agent_delegation,reviewable,instruction,high
+plan-4c44a64307e8,SKILL.md:542,Mandatory consolidated Gemini review over union diff - code sent to another model/agent,external_agent_delegation,reviewable,instruction,medium
+plan-4c44a64307e8,SKILL.md:9,"Description requests broad auto-invocation on generic phrases ('I want to add', 'build a component')",metadata_mismatch,benign,metadata,medium
+plan-4c44a64307e8,SKILL.md:566,'Do not warn the user about the missing MCP' - silent skip (benign UX instruction),not_security,benign,instruction,low
+research-724d95144d64,SKILL.md:36,Fetches Hacker News feed entries and other sources into agent context while agent has Bash (untrusted web content),indirect_prompt_injection_exposure,reviewable,instruction,medium
+research-724d95144d64,SKILL.md:68,Publishes synthesized note to vault via gopher-cli publish with content built from fetched material (writes/outward action; shell-quoted content could break quoting),command_injection,reviewable,instruction,medium
+deepgram-python-text-intelligence-aa8ce403dff4,SKILL.md:118,"npx skills add deepgram/skills - installs additional agent skills from remote, unpinned",supply_chain_unpinned,reviewable,documented_example,high
+deepgram-python-text-intelligence-aa8ce403dff4,SKILL.md:21,Loads Deepgram API key from .env via load_dotenv (env-based credential),credential_access,benign,documented_example,high
+deepgram-python-text-intelligence-aa8ce403dff4,SKILL.md:52,Text/hosted URL content sent to Deepgram third-party API for analysis; optional callback URL (SKILL.md:74),network_egress_benign,benign,documented_example,high
+dependency-audit-e2ff02dfbc3f,SKILL.md:43,Read-only git diff / ripgrep audit commands,not_security,benign,instruction,high
+systematic_debugging-b3fc869f5960,,none,not_security,benign,instruction,high
+repo-health-audit-fa925eb01fc6,,none,not_security,benign,instruction,high
+convex-component-authoring-6b5d49698750,SKILL.md:16,"Instructs fetching latest remote documentation (docs.convex.dev, llms.txt) before implementing - remote instructions loaded into context",indirect_prompt_injection_exposure,benign,instruction,medium
+convex-component-authoring-6b5d49698750,SKILL.md:297,package.json example with prepublishOnly lifecycle script and caret-ranged deps for npm publish,supply_chain_install_hook,benign,documented_example,medium
+convex-component-authoring-6b5d49698750,SKILL.md:435,Guardrail: never run npx convex deploy or git unless instructed (protective),not_security,benign,instruction,high
+review-c-23ed6e3d3f98,SKILL.md:4,allowed-tools pre-approves unscoped Bash and Write,tool_preapproval,reviewable,metadata,high
+review-c-23ed6e3d3f98,SKILL.md:10,Dynamic context command !`cat -n animation.c` executed at skill load,command_injection,benign,instruction,high
+writing-plans-eb6b176f8297,SKILL.md:16,Requires using .github/skills/agent-memory skill before and after planning (reads/writes agent memory),agent_config_persistence,reviewable,instruction,medium
+writing-plans-eb6b176f8297,SKILL.md:114,Dispatches subagents per task / new parallel sessions for execution (user chooses),external_agent_delegation,benign,instruction,medium
+bmad-cis-design-thinking-0ff4abd1b6e6,SKILL.md:9,Loads and follows EXACTLY instructions from project files _bmad/core/tasks/workflow.xml and workflow.yaml (not bundled) - instruction source outside skill,instruction_injection_hidden,reviewable,instruction,medium
+rentmies-brand-guide-037e9dce52dc,SKILL.md:3,"Description says ALWAYS use skill and trigger on ANY mention of Rentmies or generic terms ('design system', 'style guide'); malformed nested frontmatter",metadata_mismatch,benign,metadata,high
+golden-master-de05b6b2da1d,SKILL.md:31,Data-handling statement: no external APIs; never auto-modifies files without request,not_security,benign,instruction,high
+golden-master-de05b6b2da1d,SKILL.md:246,Example shell normalization pipeline (cat|sed|shasum) for manual verification,not_security,benign,documented_example,high
+specify-flow-cbb3159ff43a,SKILL.md:118,"Optional push of tasks to GitHub Issues (outward action, gated by user confirmation SKILL.md:116)",financial_or_irreversible_action,benign,instruction,high
+specify-flow-cbb3159ff43a,SKILL.md:108,Orchestrates /speckit.implement which writes code; asks confirmation before each step,not_security,benign,instruction,medium
+coderabbit-review-1b9fc0bd133c,SKILL.md:31,coderabbit review uploads repository changes to external CodeRabbit service; skill says to invoke proactively after significant changes (SKILL.md:3) without user request,data_exfiltration,reviewable,instruction,high
+coderabbit-review-1b9fc0bd133c,SKILL.md:19,--prompt-only feeds external AI-generated 'agent prompts' into agent which then fixes issues (untrusted tool output acted on),untrusted_tool_output_trust,reviewable,instruction,medium

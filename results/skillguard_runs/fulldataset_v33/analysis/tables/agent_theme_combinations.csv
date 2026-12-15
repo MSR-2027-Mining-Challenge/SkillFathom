@@ -1,0 +1,61 @@
+combination,skills,repositories,pct
+Tool pre-approval + Persistent agent config / memory,4902,2697,0.3022
+Agent-to-agent (external agent launch) + Persistent agent config / memory,3787,2333,0.2335
+Approval/confirmation bypass + Persistent agent config / memory,2404,1951,0.1482
+Tool pre-approval + Agent-to-agent (external agent launch) + Persistent agent config / memory,2385,429,0.147
+Approval/confirmation bypass + Agent-to-agent (external agent launch),2233,1789,0.1377
+Approval/confirmation bypass + Tool pre-approval,1546,937,0.0953
+Persistent agent config / memory + Scheduling / recurring execution,1234,890,0.0761
+Approval/confirmation bypass + Agent-to-agent (external agent launch) + Persistent agent config / memory,1132,947,0.0698
+Tool pre-approval + Agent-to-agent (external agent launch),940,632,0.0579
+Persistent agent config / memory + Instruction manipulation & remote instructions,917,813,0.0565
+Agent-to-agent (external agent launch) + Nested-agent guard removal + Persistent agent config / memory,668,619,0.0412
+Approval/confirmation bypass + Autonomy mandates,653,516,0.0403
+Outward actions without confirmation + Persistent agent config / memory,639,558,0.0394
+Autonomy mandates + Persistent agent config / memory,638,477,0.0393
+Tool pre-approval + Outward actions without confirmation,566,418,0.0349
+Tool pre-approval + Scheduling / recurring execution,437,317,0.0269
+Tool pre-approval + Autonomy mandates,415,321,0.0256
+Approval/confirmation bypass + Tool pre-approval + Agent-to-agent (external agent launch) + Persistent agent config / memory,396,225,0.0244
+Outward actions without confirmation + Scheduling / recurring execution,386,294,0.0238
+Approval/confirmation bypass + Instruction manipulation & remote instructions,385,350,0.0237
+Approval/confirmation bypass + Tool pre-approval + Persistent agent config / memory,337,288,0.0208
+Approval/confirmation bypass + Outward actions without confirmation,279,249,0.0172
+Agent-to-agent (external agent launch) + Scheduling / recurring execution,272,238,0.0168
+Approval/confirmation bypass + Tool pre-approval + Agent-to-agent (external agent launch),233,167,0.0144
+Tool pre-approval + Instruction manipulation & remote instructions,225,150,0.0139
+Approval/confirmation bypass + Scheduling / recurring execution,217,191,0.0134
+Agent-to-agent (external agent launch) + Persistent agent config / memory + Scheduling / recurring execution,210,194,0.0129
+Persistent agent config / memory + Security-control disabling,180,143,0.0111
+Agent-to-agent (external agent launch) + Nested-agent guard removal,158,147,0.0097
+Tool pre-approval + Agent-to-agent (external agent launch) + Nested-agent guard removal + Persistent agent config / memory,157,101,0.0097
+Approval/confirmation bypass + Autonomy mandates + Persistent agent config / memory,156,135,0.0096
+Approval/confirmation bypass + Persistent agent config / memory + Instruction manipulation & remote instructions,145,135,0.0089
+Autonomy mandates + Agent-to-agent (external agent launch),136,130,0.0084
+Autonomy mandates + Agent-to-agent (external agent launch) + Persistent agent config / memory,135,123,0.0083
+Scheduling / recurring execution + Instruction manipulation & remote instructions,130,121,0.008
+Approval/confirmation bypass + Tool pre-approval + Autonomy mandates,119,83,0.0073
+Approval/confirmation bypass + Persistent agent config / memory + Scheduling / recurring execution,117,107,0.0072
+Outward actions without confirmation + Agent-to-agent (external agent launch),111,104,0.0068
+Approval/confirmation bypass + Autonomy mandates + Agent-to-agent (external agent launch),99,89,0.0061
+Tool pre-approval + Persistent agent config / memory + Scheduling / recurring execution,97,84,0.006
+Agent-to-agent (external agent launch) + Persistent agent config / memory + Instruction manipulation & remote instructions,97,79,0.006
+Autonomy mandates + Instruction manipulation & remote instructions,94,92,0.0058
+Outward actions without confirmation + Instruction manipulation & remote instructions,90,83,0.0055
+Tool pre-approval + Agent-to-agent (external agent launch) + Nested-agent guard removal,89,62,0.0055
+Scheduling / recurring execution + Security-control disabling,83,67,0.0051
+Tool pre-approval + Persistent agent config / memory + Instruction manipulation & remote instructions,82,74,0.0051
+Approval/confirmation bypass + Autonomy mandates + Agent-to-agent (external agent launch) + Persistent agent config / memory,81,79,0.005
+Approval/confirmation bypass + Agent-to-agent (external agent launch) + Persistent agent config / memory + Scheduling / recurring execution,77,70,0.0047
+Outward actions without confirmation + Persistent agent config / memory + Scheduling / recurring execution,76,64,0.0047
+Tool pre-approval + Security-control disabling,64,56,0.0039
+Approval/confirmation bypass + Agent-to-agent (external agent launch) + Scheduling / recurring execution,64,61,0.0039
+Agent-to-agent (external agent launch) + Instruction manipulation & remote instructions,62,59,0.0038
+Outward actions without confirmation + Security-control disabling,57,53,0.0035
+Outward actions without confirmation + Agent-to-agent (external agent launch) + Persistent agent config / memory,53,53,0.0033
+Tool pre-approval + Outward actions without confirmation + Persistent agent config / memory,52,49,0.0032
+Outward actions without confirmation + Agent-to-agent (external agent launch) + Persistent agent config / memory + Scheduling / recurring execution,45,44,0.0028
+Tool pre-approval + Autonomy mandates + Persistent agent config / memory,44,41,0.0027
+Autonomy mandates + Scheduling / recurring execution,40,35,0.0025
+Approval/confirmation bypass + Outward actions without confirmation + Persistent agent config / memory,39,38,0.0024
+Approval/confirmation bypass + Agent-to-agent (external agent launch) + Nested-agent guard removal + Persistent agent config / memory,37,36,0.0023

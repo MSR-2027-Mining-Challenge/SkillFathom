@@ -1,0 +1,270 @@
+{
+  "items_assessed": 365,
+  "items_missing_labels": 0,
+  "per_tool": {
+    "skillguard_v3.1": {
+      "n": 75,
+      "weighted_n": 75.0,
+      "correct_pct": 69.3,
+      "correct_accurate_pct": 54.7,
+      "relevant_pct": 38.7,
+      "concerning": 5
+    },
+    "skillguard_v3.2": {
+      "n": 89,
+      "weighted_n": 89.0,
+      "correct_pct": 77.5,
+      "correct_accurate_pct": 56.2,
+      "relevant_pct": 59.6,
+      "concerning": 8
+    },
+    "skillguard_v3.3": {
+      "n": 102,
+      "weighted_n": 102.0,
+      "correct_pct": 87.3,
+      "correct_accurate_pct": 66.7,
+      "relevant_pct": 70.6,
+      "concerning": 12
+    },
+    "cisco": {
+      "n": 134,
+      "weighted_n": 273.0,
+      "correct_pct": 72.6,
+      "correct_accurate_pct": 34.6,
+      "relevant_pct": 10.9,
+      "concerning": 1
+    },
+    "malskills": {
+      "n": 79,
+      "weighted_n": 1742.0,
+      "correct_pct": 92.6,
+      "correct_accurate_pct": 76.7,
+      "relevant_pct": 16.6,
+      "concerning": 0
+    }
+  },
+  "exclusive_items_by_location": {
+    "skillguard_v3.1": {
+      "n": 69,
+      "weighted_n": 69.0,
+      "correct_pct": 66.7,
+      "correct_accurate_pct": 52.2,
+      "relevant_pct": 36.2,
+      "concerning": 3
+    },
+    "skillguard_v3.2": {
+      "n": 78,
+      "weighted_n": 78.0,
+      "correct_pct": 74.4,
+      "correct_accurate_pct": 52.6,
+      "relevant_pct": 55.1,
+      "concerning": 5
+    },
+    "skillguard_v3.3": {
+      "n": 86,
+      "weighted_n": 86.0,
+      "correct_pct": 84.9,
+      "correct_accurate_pct": 62.8,
+      "relevant_pct": 66.3,
+      "concerning": 7
+    },
+    "cisco": {
+      "n": 103,
+      "weighted_n": 204.2,
+      "correct_pct": 64.4,
+      "correct_accurate_pct": 31.8,
+      "relevant_pct": 10.9,
+      "concerning": 1
+    },
+    "malskills": {
+      "n": 61,
+      "weighted_n": 1490.8,
+      "correct_pct": 91.4,
+      "correct_accurate_pct": 72.9,
+      "relevant_pct": 7.9,
+      "concerning": 0
+    }
+  },
+  "shared_items_by_location": {
+    "skillguard_v3.1": {
+      "n": 6,
+      "weighted_n": 6.0,
+      "correct_pct": 100.0,
+      "correct_accurate_pct": 83.3,
+      "relevant_pct": 66.7,
+      "concerning": 2
+    },
+    "skillguard_v3.2": {
+      "n": 11,
+      "weighted_n": 11.0,
+      "correct_pct": 100.0,
+      "correct_accurate_pct": 81.8,
+      "relevant_pct": 90.9,
+      "concerning": 3
+    },
+    "skillguard_v3.3": {
+      "n": 16,
+      "weighted_n": 16.0,
+      "correct_pct": 100.0,
+      "correct_accurate_pct": 87.5,
+      "relevant_pct": 93.8,
+      "concerning": 5
+    },
+    "cisco": {
+      "n": 31,
+      "weighted_n": 68.8,
+      "correct_pct": 97.1,
+      "correct_accurate_pct": 42.9,
+      "relevant_pct": 10.9,
+      "concerning": 0
+    },
+    "malskills": {
+      "n": 18,
+      "weighted_n": 251.2,
+      "correct_pct": 99.6,
+      "correct_accurate_pct": 99.2,
+      "relevant_pct": 68.1,
+      "concerning": 0
+    }
+  },
+  "recall_audit": {
+    "skillguard_v3.1": {
+      "n": 73,
+      "found": 7,
+      "pct": 9.6
+    },
+    "skillguard_v3.2": {
+      "n": 73,
+      "found": 9,
+      "pct": 12.3
+    },
+    "skillguard_v3.3": {
+      "n": 73,
+      "found": 9,
+      "pct": 12.3
+    },
+    "cisco": {
+      "n": 73,
+      "found": 3,
+      "pct": 4.1
+    },
+    "malskills": {
+      "n": 73,
+      "found": 10,
+      "pct": 13.7
+    },
+    "any_tool": {
+      "found": 19
+    }
+  },
+  "recall_skill_level": {
+    "skillguard_v3.1": {
+      "behaviors_in_flagged_skills": 32
+    },
+    "skillguard_v3.2": {
+      "behaviors_in_flagged_skills": 38
+    },
+    "skillguard_v3.3": {
+      "behaviors_in_flagged_skills": 40
+    },
+    "cisco": {
+      "behaviors_in_flagged_skills": 37
+    },
+    "malskills": {
+      "behaviors_in_flagged_skills": 37
+    }
+  },
+  "recall_concerning": {
+    "skillguard_v3.1": {
+      "n": 14,
+      "found": 2
+    },
+    "skillguard_v3.2": {
+      "n": 14,
+      "found": 3
+    },
+    "skillguard_v3.3": {
+      "n": 14,
+      "found": 4
+    },
+    "cisco": {
+      "n": 14,
+      "found": 2
+    },
+    "malskills": {
+      "n": 14,
+      "found": 1
+    }
+  },
+  "audit_behaviors": 137,
+  "audit_skills": 45,
+  "recall_by_category": {
+    "credential_access|none": 7,
+    "financial_or_irreversible_action|none": 6,
+    "agent_config_persistence|none": 5,
+    "data_exfiltration|none": 3,
+    "destructive_operation|none": 3,
+    "indirect_prompt_injection_exposure|none": 3,
+    "instruction_injection_hidden|none": 3,
+    "agent_oversight_bypass|none": 3,
+    "sensitive_data_pii|none": 3,
+    "secret_exposure|none": 3,
+    "supply_chain_unpinned|malskills": 2,
+    "browser_session_abuse|none": 2,
+    "browser_session_abuse|malskills": 2,
+    "untrusted_tool_output_trust|none": 2,
+    "privilege_escalation_sudo|skillguard_v3.1+skillguard_v3.2+skillguard_v3.3+malskills": 2,
+    "supply_chain_unpinned|none": 2,
+    "external_agent_delegation|none": 2,
+    "code_injection_eval|none": 1,
+    "resource_abuse|cisco": 1,
+    "credential_access|malskills": 1,
+    "remote_code_execution|malskills": 1,
+    "agent_config_persistence|skillguard_v3.1+skillguard_v3.2+skillguard_v3.3+cisco": 1,
+    "privilege_escalation_sudo|none": 1,
+    "remote_code_execution|skillguard_v3.1+skillguard_v3.2+skillguard_v3.3+cisco": 1,
+    "filesystem_benign|skillguard_v3.1+skillguard_v3.2+skillguard_v3.3": 1,
+    "code_injection_eval|malskills": 1,
+    "insecure_transport_tls|skillguard_v3.3": 1,
+    "tool_preapproval|none": 1,
+    "agent_config_persistence|malskills": 1,
+    "external_agent_delegation|skillguard_v3.1+skillguard_v3.2": 1,
+    "unsafe_deserialization|none": 1,
+    "tool_preapproval|skillguard_v3.1+skillguard_v3.2+skillguard_v3.3": 1,
+    "data_exfiltration|skillguard_v3.2+skillguard_v3.3": 1,
+    "metadata_mismatch|none": 1,
+    "network_egress_benign|none": 1,
+    "command_injection|none": 1,
+    "tool_preapproval|skillguard_v3.2+skillguard_v3.3": 1
+  },
+  "skills_flagged_of_250": {
+    "skillguard_v3.1": 43,
+    "skillguard_v3.2": 50,
+    "skillguard_v3.3": 52,
+    "cisco": 52,
+    "malskills_sso": 125,
+    "malskills_malicious": 1
+  },
+  "runtime": {
+    "v3.1": {
+      "total_s": 5.28,
+      "median_ms": 8.3
+    },
+    "v3.2": {
+      "total_s": 8.04,
+      "median_ms": 12.9
+    },
+    "v3.3": {
+      "total_s": 20.83,
+      "median_ms": 29.6
+    },
+    "cisco_full_behavioral": {
+      "total_s": 731.8,
+      "median_ms": 2460.0
+    },
+    "malskills_static": {
+      "total_s": 4104.3,
+      "median_ms": 16458.6
+    }
+  }
+}

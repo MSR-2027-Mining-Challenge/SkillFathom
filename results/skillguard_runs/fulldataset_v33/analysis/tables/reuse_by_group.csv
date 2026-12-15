@@ -1,0 +1,5 @@
+group,skills,copied_pct,copied_across_repos_pct,mean_copies,occurrences,p99_copies
+flagged,234793,21.08,17.75,2.087,490081,18.0
+not_flagged,1387324,18.1,14.35,2.041,2832098,20.0
+high_priority,13435,22.92,18.98,2.057,27635,17.0
+agent_specific,206276,20.89,17.54,2.04,420739,17.0

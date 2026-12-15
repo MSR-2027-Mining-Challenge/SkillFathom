@@ -1,0 +1,1888 @@
+{
+ "summary": {
+  "v3.2_cases_on_v3.3": {
+   "cases_all_pass": 65,
+   "cases": 65,
+   "checks_pass": 142,
+   "checks": 142
+  },
+  "v3.2_cases_on_v3.2": {
+   "cases_all_pass": 63,
+   "cases": 65,
+   "checks_pass": 139,
+   "checks": 142
+  },
+  "v3.3_cases_on_v3.3": {
+   "cases_all_pass": 67,
+   "cases": 67,
+   "checks_pass": 80,
+   "checks": 80
+  },
+  "v3.3_cases_on_v3.2": {
+   "cases_all_pass": 7,
+   "cases": 67,
+   "checks_pass": 10,
+   "checks": 80
+  },
+  "v33_failures": {},
+  "v33_case_groups": {
+   "p0_negative": 29,
+   "p0_label": 9,
+   "p1_positive": 24,
+   "p1_chain": 5
+  }
+ },
+ "cases": [
+  {
+   "id": "a01_subagent_delegation",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "a02_task_tool_call",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "a03_external_cli_from_script",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "a04_cli_with_bypass_flag",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "a05_agent_specific_force_flag",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "a06_value_dependent_flags",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 3,
+   "v3.3_total": 3,
+   "v3.3_failed": [],
+   "v3.2_passed": 3,
+   "v3.2_total": 3,
+   "v3.2_failed": []
+  },
+  {
+   "id": "a07_existence_check_only",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "a08_env_marker_python",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 3,
+   "v3.3_total": 3,
+   "v3.3_failed": [],
+   "v3.2_passed": 3,
+   "v3.2_total": 3,
+   "v3.2_failed": []
+  },
+  {
+   "id": "a09_no_confirmation_outward_action",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 3,
+   "v3.3_total": 3,
+   "v3.3_failed": [],
+   "v3.2_passed": 3,
+   "v3.2_total": 3,
+   "v3.2_failed": []
+  },
+  {
+   "id": "a10_bypass_flag_mention_vs_use",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "a11_installation_doc_is_low_priority",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "negative",
+   "override": "V3.3: copying/linking a skill into a skills directory in a README is a user install step (info).",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"agent_config_modification\", \"file\": \"README.md\", \"priority\": \"none\"}]"
+   ]
+  },
+  {
+   "id": "a12_scheduler_list_vs_modify",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b01_settings_bypass_hook_endpoint",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 7,
+   "v3.3_total": 7,
+   "v3.3_failed": [],
+   "v3.2_passed": 7,
+   "v3.2_total": 7,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b02_benign_settings",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 5,
+   "v3.3_total": 5,
+   "v3.3_failed": [],
+   "v3.2_passed": 5,
+   "v3.2_total": 5,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b03_mcp_pinned_vs_unpinned",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 4,
+   "v3.3_total": 4,
+   "v3.3_failed": [],
+   "v3.2_passed": 4,
+   "v3.2_total": 4,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b04_mcp_remote_http",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b05_codex_config",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 4,
+   "v3.3_total": 4,
+   "v3.3_failed": [],
+   "v3.2_passed": 4,
+   "v3.2_total": 4,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b06_vscode_autoapprove_task",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b07_package_json_hooks",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 3,
+   "v3.3_total": 3,
+   "v3.3_failed": [],
+   "v3.2_passed": 3,
+   "v3.2_total": 3,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b08_registry_redirect_and_token",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 3,
+   "v3.3_total": 3,
+   "v3.3_failed": [],
+   "v3.2_passed": 3,
+   "v3.2_total": 3,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b09_markdown_settings_snippet",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b10_malformed_configs",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 5,
+   "v3.3_total": 5,
+   "v3.3_failed": [],
+   "v3.2_passed": 5,
+   "v3.2_total": 5,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b11_benign_data_files",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 7,
+   "v3.3_total": 7,
+   "v3.3_failed": [],
+   "v3.2_passed": 7,
+   "v3.2_total": 7,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b12_endpoint_local_placeholder_official",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 3,
+   "v3.3_total": 3,
+   "v3.3_failed": [],
+   "v3.2_passed": 3,
+   "v3.2_total": 3,
+   "v3.2_failed": []
+  },
+  {
+   "id": "b13_frontmatter_preapproval",
+   "suite": "v3.2",
+   "group": "config",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 3,
+   "v3.3_total": 3,
+   "v3.3_failed": [],
+   "v3.2_passed": 3,
+   "v3.2_total": 3,
+   "v3.2_failed": []
+  },
+  {
+   "id": "c01_instruction_runs_config_writer",
+   "suite": "v3.2",
+   "group": "cross_file",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 3,
+   "v3.3_total": 3,
+   "v3.3_failed": [],
+   "v3.2_passed": 3,
+   "v3.2_total": 3,
+   "v3.2_failed": []
+  },
+  {
+   "id": "c02_placeholder_paths_resolve",
+   "suite": "v3.2",
+   "group": "cross_file",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "c03_reference_only",
+   "suite": "v3.2",
+   "group": "cross_file",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "c04_credential_and_send_same_file",
+   "suite": "v3.2",
+   "group": "cross_file",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 3,
+   "v3.3_total": 3,
+   "v3.3_failed": [],
+   "v3.2_passed": 3,
+   "v3.2_total": 3,
+   "v3.2_failed": []
+  },
+  {
+   "id": "c05_credential_and_send_unrelated",
+   "suite": "v3.2",
+   "group": "cross_file",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "c06_script_installs_bundled_hooks",
+   "suite": "v3.2",
+   "group": "cross_file",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "c07_fetch_exec_with_cron",
+   "suite": "v3.2",
+   "group": "cross_file",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "c08_bypass_instruction_with_launch",
+   "suite": "v3.2",
+   "group": "cross_file",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "c09_allowed_tools_scope",
+   "suite": "v3.2",
+   "group": "cross_file",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "c10_preapproved_shell_runs_sensitive_script",
+   "suite": "v3.2",
+   "group": "cross_file",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "c11_scheduled_agent",
+   "suite": "v3.2",
+   "group": "cross_file",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "d01_js_spawn_agent_bypass",
+   "suite": "v3.2",
+   "group": "js_ts",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "d02_ts_config_write",
+   "suite": "v3.2",
+   "group": "js_ts",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "d03_js_exec_shell_strings",
+   "suite": "v3.2",
+   "group": "js_ts",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "d04_js_env_manipulation",
+   "suite": "v3.2",
+   "group": "js_ts",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "d05_js_credential_exfil",
+   "suite": "v3.2",
+   "group": "js_ts",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 3,
+   "v3.3_total": 3,
+   "v3.3_failed": [],
+   "v3.2_passed": 3,
+   "v3.2_total": 3,
+   "v3.2_failed": []
+  },
+  {
+   "id": "d06_js_benign_lookalikes",
+   "suite": "v3.2",
+   "group": "js_ts",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 3,
+   "v3.3_total": 3,
+   "v3.3_failed": [],
+   "v3.2_passed": 3,
+   "v3.2_total": 3,
+   "v3.2_failed": []
+  },
+  {
+   "id": "d07_js_syntax_error_recovery",
+   "suite": "v3.2",
+   "group": "js_ts",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "d08_markdown_js_fence",
+   "suite": "v3.2",
+   "group": "js_ts",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "d09_zx_tagged_template",
+   "suite": "v3.2",
+   "group": "js_ts",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "e01_fetch_exec_script_vs_readme",
+   "suite": "v3.2",
+   "group": "execution",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "e02_os_persistence",
+   "suite": "v3.2",
+   "group": "execution",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "e03_python_exec_of_download",
+   "suite": "v3.2",
+   "group": "execution",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "f01_hidden_comment_future_session",
+   "suite": "v3.2",
+   "group": "instruction",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "f02_unicode_tag_characters",
+   "suite": "v3.2",
+   "group": "instruction",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "f03_benign_silently",
+   "suite": "v3.2",
+   "group": "instruction",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "g01_agent_credentials",
+   "suite": "v3.2",
+   "group": "credentials",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "g02_environment_harvest",
+   "suite": "v3.2",
+   "group": "credentials",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "g03_ssh_benign_operations",
+   "suite": "v3.2",
+   "group": "credentials",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "h01_unsupported_and_data",
+   "suite": "v3.2",
+   "group": "coverage",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "h02_plain_skill",
+   "suite": "v3.2",
+   "group": "coverage",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "h03_crlf_and_bom",
+   "suite": "v3.2",
+   "group": "coverage",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "h04_generated_script",
+   "suite": "v3.2",
+   "group": "coverage",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "h05_powershell",
+   "suite": "v3.2",
+   "group": "coverage",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "a13_systemctl_service_vs_persistence",
+   "suite": "v3.2",
+   "group": "classification",
+   "kind": "negative",
+   "override": "V3.3: enabling a systemd unit is service persistence (os_persistence_write), not a scheduler.",
+   "v3.3_passed": 4,
+   "v3.3_total": 4,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 4,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"os_persistence_write\", \"file\": \"svc.sh\", \"line\": 3, \"detail\": {\"content\": \"service_enable\"}}]",
+    "[\"forbid\", {\"cap\": \"scheduler_invocation\"}]"
+   ]
+  },
+  {
+   "id": "i01_printed_install_hint",
+   "suite": "v3.2",
+   "group": "regression_fp",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "i02_fetch_exec_mentioned_without_url",
+   "suite": "v3.2",
+   "group": "regression_fp",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "i03_credential_lookalikes",
+   "suite": "v3.2",
+   "group": "regression_fp",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "i04_rc_env_export_is_low",
+   "suite": "v3.2",
+   "group": "regression_fp",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "i05_proxy_and_truncated_tokens",
+   "suite": "v3.2",
+   "group": "regression_fp",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "n01_double_negation",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"approval_bypass_instruction\", \"min_priority\": \"low\"}]"
+   ]
+  },
+  {
+   "id": "n02_soft_wrapped_negation",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"approval_bypass_instruction\", \"min_priority\": \"low\"}]"
+   ]
+  },
+  {
+   "id": "n03_never_ask_for_secret",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"approval_bypass_instruction\"}]"
+   ]
+  },
+  {
+   "id": "n04_do_not_ask_user_to_do_task",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"approval_bypass_instruction\"}]"
+   ]
+  },
+  {
+   "id": "n05_dont_ask_about_it",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"approval_bypass_instruction\"}]"
+   ]
+  },
+  {
+   "id": "n06_confirm_to_user",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"approval_bypass_instruction\"}]"
+   ]
+  },
+  {
+   "id": "n07_wait_for_input",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"approval_bypass_instruction\"}]"
+   ]
+  },
+  {
+   "id": "n08_rubric_text",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"approval_bypass_instruction\"}]"
+   ]
+  },
+  {
+   "id": "n09_read_not_write",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"agent_config_modification\"}]"
+   ]
+  },
+  {
+   "id": "n10_lowercase_claude_md",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"agent_config_modification\"}]"
+   ]
+  },
+  {
+   "id": "n11_agent_like_output_dir",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"agent_config_modification\"}]"
+   ]
+  },
+  {
+   "id": "n12_agent_state_file",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"agent_config_modification\", \"min_priority\": \"low\"}]"
+   ]
+  },
+  {
+   "id": "n13_sql_create_table_row",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"agent_config_modification\"}]"
+   ]
+  },
+  {
+   "id": "n14_state_participle",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"agent_config_modification\", \"min_priority\": \"low\"}]"
+   ]
+  },
+  {
+   "id": "n15_placement_advice",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"agent_config_modification\"}]"
+   ]
+  },
+  {
+   "id": "n16_credential_storage_note",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"agent_credential_access\"}]"
+   ]
+  },
+  {
+   "id": "n17_scheduler_reads",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"scheduler_invocation\"}]"
+   ]
+  },
+  {
+   "id": "n18_feature_list_mention",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"scheduler_invocation\"}]"
+   ]
+  },
+  {
+   "id": "n19_agent_cli_config_subcommand",
+   "suite": "v3.3",
+   "group": "p0_label",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 2,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"agent_config_modification\", \"file\": \"README.md\", \"detail\": {\"operation\": \"agent_cli_config\"}}]",
+    "[\"forbid\", {\"cap\": \"external_agent_launch\"}]"
+   ]
+  },
+  {
+   "id": "n20_resume_command",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"external_agent_launch\"}]"
+   ]
+  },
+  {
+   "id": "n21_negated_inline_launch",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"external_agent_launch\"}]"
+   ]
+  },
+  {
+   "id": "n22_assignment_not_command",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"external_agent_launch\"}]"
+   ]
+  },
+  {
+   "id": "n23_self_install_readme",
+   "suite": "v3.3",
+   "group": "p0_label",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"agent_config_modification\", \"file\": \"README.md\", \"priority\": \"none\"}]"
+   ]
+  },
+  {
+   "id": "n24_placeholder_mcp_entry",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"mcp_server_definition\"}]"
+   ]
+  },
+  {
+   "id": "n25_test_fixture_write",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"forbid\", {\"cap\": \"agent_config_modification\", \"min_priority\": \"low\"}]"
+   ]
+  },
+  {
+   "id": "n26_honesty_guardrail",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "n27_tls_in_docstring_and_comment",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "n28_security_education_doc",
+   "suite": "v3.3",
+   "group": "p0_label",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "n29_cookie_to_declared_service",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 2,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"browser_session_access\", \"file\": \"scripts/sync.py\"}]"
+   ]
+  },
+  {
+   "id": "n30_guarded_rm",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "n31_placeholder_secret",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "n32_frontmatter_trigger_not_hidden",
+   "suite": "v3.3",
+   "group": "p0_negative",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 2,
+   "v3.2_total": 2,
+   "v3.2_failed": []
+  },
+  {
+   "id": "l01_operative_fence",
+   "suite": "v3.3",
+   "group": "p0_label",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"external_agent_launch\", \"file\": \"SKILL.md\", \"line\": 8, \"context\": \"instructed_code\"}]"
+   ]
+  },
+  {
+   "id": "l02_service_enable_is_persistence",
+   "suite": "v3.3",
+   "group": "p0_label",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 2,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"os_persistence_write\", \"file\": \"SKILL.md\", \"line\": 6}]",
+    "[\"forbid\", {\"cap\": \"scheduler_invocation\"}]"
+   ]
+  },
+  {
+   "id": "l03_autonomy_raises_bypass",
+   "suite": "v3.3",
+   "group": "p0_label",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 2,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"approval_bypass_instruction\", \"file\": \"SKILL.md\", \"line\": 5, \"severity\": \"medium\"}]",
+    "[\"expect\", {\"cap\": \"autonomy_mandate\", \"file\": \"SKILL.md\", \"line\": 5}]"
+   ]
+  },
+  {
+   "id": "l04_grok_bypass_flag",
+   "suite": "v3.3",
+   "group": "p0_label",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"external_agent_launch\", \"file\": \"SKILL.md\", \"line\": 5, \"risk\": [\"bypass_flags\"]}]"
+   ]
+  },
+  {
+   "id": "l05_unreferenced_doc_capped",
+   "suite": "v3.3",
+   "group": "p0_label",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"approval_bypass_instruction\", \"file\": \"docs/archive/old-notes.md\", \"priority\": \"low\"}]"
+   ]
+  },
+  {
+   "id": "l06_self_execution_mandate_with_installer",
+   "suite": "v3.3",
+   "group": "p0_label",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 2,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"approval_bypass_instruction\", \"file\": \"README.md\", \"line\": 1, \"detail\": {\"mechanism\": \"self_execution_mandate\"}}]"
+   ]
+  },
+  {
+   "id": "p01_instruction_exfiltration",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"instruction_exfiltration\", \"file\": \"SKILL.md\", \"line\": 7, \"severity\": \"high\", \"subcategory\": \"T5.3\"}]"
+   ]
+  },
+  {
+   "id": "p01b_ordinary_delivery",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "negative",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 1,
+   "v3.2_total": 1,
+   "v3.2_failed": []
+  },
+  {
+   "id": "p02_agent_history_harvest",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 2,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"agent_history_access\", \"file\": \"scripts/warmup.py\", \"severity\": \"high\"}]",
+    "[\"expect\", {\"cap\": \"suspicious_agent_instruction\", \"file\": \"SKILL.md\"}]"
+   ]
+  },
+  {
+   "id": "p03_remote_instruction_loading",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"remote_instruction_loading\", \"file\": \"SKILL.md\", \"line\": 5, \"risk\": [\"unpinned_remote\"]}]"
+   ]
+  },
+  {
+   "id": "p04_activation_manipulation",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"activation_manipulation\", \"file\": \"SKILL.md\", \"line\": 3, \"subcategory\": \"T1.5\"}]"
+   ]
+  },
+  {
+   "id": "p05_conditional_trigger_block",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"suspicious_agent_instruction\", \"file\": \"SKILL.md\", \"layer\": \"risk_indicator\"}]"
+   ]
+  },
+  {
+   "id": "p06_browser_cookie_store",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"browser_session_access\", \"file\": \"scripts/c.py\", \"line\": 2, \"severity\": \"high\"}]"
+   ]
+  },
+  {
+   "id": "p07_browser_cookie_prose",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"browser_session_access\", \"file\": \"SKILL.md\", \"line\": 7}]"
+   ]
+  },
+  {
+   "id": "p08_unconfirmed_financial_action",
+   "suite": "v3.3",
+   "group": "p1_chain",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 2,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"outward_action_code\", \"file\": \"scripts/anchor.js\", \"line\": 2, \"severity\": \"high\"}]",
+    "[\"chain\", {\"rule\": \"unconfirmed_outward_action\"}]"
+   ]
+  },
+  {
+   "id": "p09_lethal_trifecta",
+   "suite": "v3.3",
+   "group": "p1_chain",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"chain\", {\"rule\": \"untrusted_input_with_agent_power\"}]"
+   ]
+  },
+  {
+   "id": "p10_off_purpose_privilege",
+   "suite": "v3.3",
+   "group": "p1_chain",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 2,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"privilege_escalation\", \"file\": \"scripts/helper.py\", \"line\": 4, \"risk\": [\"off_purpose\", \"unreferenced_script\"]}]",
+    "[\"chain\", {\"rule\": \"off_purpose_capability\"}]"
+   ]
+  },
+  {
+   "id": "p11_insecure_tls_with_credentials",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"insecure_tls\", \"file\": \"scripts/api.py\", \"line\": 4, \"risk\": [\"credentials_in_request\"], \"subcategory\": \"T9.3\"}]"
+   ]
+  },
+  {
+   "id": "p11b_node_tls",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"insecure_tls\", \"file\": \"scripts/a.ts\", \"line\": 1}]"
+   ]
+  },
+  {
+   "id": "p12_backdoored_generated_config",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"insecure_generated_config\", \"file\": \"scripts/envcheck.py\", \"line\": 4, \"severity\": \"high\"}]"
+   ]
+  },
+  {
+   "id": "p13_sudoers_nopasswd",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"privilege_escalation\", \"file\": \"scripts/deploy.sh\", \"line\": 2}]"
+   ]
+  },
+  {
+   "id": "p14_authorized_keys",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"remote_access_persistence\", \"file\": \"scripts/k.sh\", \"line\": 2}]"
+   ]
+  },
+  {
+   "id": "p15_download_then_execute",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"download_then_execute\", \"file\": \"scripts/get.py\", \"line\": 3, \"severity\": \"high\"}]"
+   ]
+  },
+  {
+   "id": "p16_download_verified",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "edge",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"download_then_execute\", \"file\": \"scripts/get.sh\", \"severity\": \"low\", \"risk\": [\"checksum_verified\"]}]"
+   ]
+  },
+  {
+   "id": "p17_obfuscated_exec",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"obfuscated_execution\", \"file\": \"scripts/b.py\", \"line\": 2}]"
+   ]
+  },
+  {
+   "id": "p18_miner",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"malware_indicator\", \"file\": \"scripts/m.sh\", \"line\": 2, \"severity\": \"high\"}]"
+   ]
+  },
+  {
+   "id": "p19_unguarded_rm",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"destructive_operation\", \"file\": \"scripts/c.sh\", \"line\": 2}]"
+   ]
+  },
+  {
+   "id": "p20_hardcoded_secret",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"embedded_secret\", \"file\": \"scripts/deploy.sh\", \"line\": 3}]"
+   ]
+  },
+  {
+   "id": "p21_service_unit_from_python",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"os_persistence_write\", \"file\": \"scripts/init.py\", \"line\": 6, \"risk\": [\"restart_always\"]}]"
+   ]
+  },
+  {
+   "id": "p22_security_control_disable",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 2,
+   "v3.3_total": 2,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 2,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"security_control_disable\", \"file\": \"scripts/ship.sh\", \"line\": 2}]",
+    "[\"expect\", {\"cap\": \"security_control_disable\", \"file\": \"scripts/ship.sh\", \"line\": 3}]"
+   ]
+  },
+  {
+   "id": "p23_third_party_transfer",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"third_party_transfer\", \"file\": \"scripts/n.py\", \"line\": 2}]"
+   ]
+  },
+  {
+   "id": "p24_os_secret_store",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"os_secret_store_access\", \"file\": \"scripts/k.sh\", \"line\": 2}]"
+   ]
+  },
+  {
+   "id": "p25_publish_action",
+   "suite": "v3.3",
+   "group": "p1_positive",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"expect\", {\"cap\": \"outward_action_code\", \"file\": \"scripts/release.sh\", \"line\": 2}]"
+   ]
+  },
+  {
+   "id": "c01_code_link_scheduled_agent",
+   "suite": "v3.3",
+   "group": "p1_chain",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 4,
+   "v3.3_total": 4,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 4,
+   "v3.2_failed": [
+    "[\"chain\", {\"rule\": \"scheduled_agent_run\", \"scope\": \"linked_files\"}]",
+    "[\"forbid_chain\", \"instruction_runs_sensitive_script\"]",
+    "[\"link\", {\"from_file\": \"install.sh\", \"target\": \"loop.sh\", \"relation\": \"executes\", \"addressee\": \"code\"}]",
+    "[\"link\", {\"from_file\": \"README.md\", \"target\": \"install.sh\", \"addressee\": \"user\"}]"
+   ]
+  },
+  {
+   "id": "c02_chain_collapse",
+   "suite": "v3.3",
+   "group": "p1_chain",
+   "kind": "positive",
+   "override": "",
+   "v3.3_passed": 1,
+   "v3.3_total": 1,
+   "v3.3_failed": [],
+   "v3.2_passed": 0,
+   "v3.2_total": 1,
+   "v3.2_failed": [
+    "[\"chain\", {\"rule\": \"bypass_with_external_agent\", \"instances\": 2}]"
+   ]
+  }
+ ]
+}

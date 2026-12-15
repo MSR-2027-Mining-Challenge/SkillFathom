@@ -1,0 +1,5 @@
+experiment,skill_md_only_pct,full_folder_pct,source
+"Cisco, initial 1k, default",1.65,8.21,"main1000 cisco_by_configuration.csv (design-weighted), default analyzers in both scopes"
+"Cisco, initial 1k, +behavioral",2.55,9.63,"main1000 cisco_by_configuration.csv (design-weighted), behavioral analyzer in both scopes"
+"Cisco, extended 1k*",1.92,8.03,"next1000 prevalence.csv, excluding research corpus (design-weighted); SKILL.md default vs full-folder behavioral"
+"SkillFathom, full release",11.962,14.474,"fulldataset_v33 stats.json (unweighted, primary)"

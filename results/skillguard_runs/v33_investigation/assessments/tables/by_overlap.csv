@@ -1,0 +1,11 @@
+tool,overlap_class,n,correct,incorrect,uncertain,correct_and_accurate,concerning,reviewable_or_concerning,share_correct,share_correct_accurate,share_security_relevant,wshare_correct,wshare_correct_accurate,wshare_security_relevant
+Cisco,CIS+MAL,80,53,27,0,16,8,22,0.662,0.2,0.275,0.812,0.377,0.154
+Cisco,CIS+SG+MAL,1,1,0,0,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0
+Cisco,CIS_only,163,77,86,0,17,11,19,0.472,0.104,0.117,0.549,0.295,0.04
+MalSkills,MAL+CIS,3,3,0,0,2,0,2,1.0,0.667,0.667,1.0,0.572,0.572
+MalSkills,MAL+SG,2,2,0,0,2,0,1,1.0,1.0,0.5,1.0,1.0,0.206
+MalSkills,MAL_only,91,65,26,0,53,1,26,0.714,0.582,0.286,0.804,0.638,0.266
+SkillGuard,SG+CIS+MAL,1,1,0,0,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0
+SkillGuard,SG+MAL,28,25,3,0,18,1,14,0.893,0.643,0.5,0.893,0.643,0.5
+SkillGuard,SG_only,159,116,43,0,92,11,86,0.73,0.579,0.541,0.73,0.579,0.541
+SkillGuard V3.2 chain,chain,10,10,0,0,7,4,10,1.0,0.7,1.0,1.0,0.7,1.0

@@ -1,0 +1,9 @@
+{
+  "lockbox": 250,
+  "near_dup_dev_0.6": 2,
+  "near_dup_dev_0.8": 1,
+  "near_dup_earlier_0.6": 4,
+  "research_corpus": 1,
+  "lockbox_skills_whose_repo_also_in_dev": 39,
+  "jaccard_dev_median": 0.001
+}

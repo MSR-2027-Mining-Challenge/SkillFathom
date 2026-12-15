@@ -1,0 +1,16 @@
+subset,skills_excluded,tool,n,correct_pct,correct_accurate_pct,relevant_pct
+all,0,skillguard_v3.1,75,69.3,54.7,38.7
+all,0,skillguard_v3.2,89,77.5,56.2,59.6
+all,0,skillguard_v3.3,102,87.3,66.7,70.6
+all,0,cisco,134,72.6,34.6,10.9
+all,0,malskills,79,92.6,76.7,16.6
+minus_near_dup_and_corpus,6,skillguard_v3.1,70,67.1,52.9,37.1
+minus_near_dup_and_corpus,6,skillguard_v3.2,84,76.2,53.6,57.1
+minus_near_dup_and_corpus,6,skillguard_v3.3,97,86.6,64.9,69.1
+minus_near_dup_and_corpus,6,cisco,130,71.8,33.7,11.2
+minus_near_dup_and_corpus,6,malskills,79,92.6,76.7,16.6
+minus_also_shared_repos,43,skillguard_v3.1,59,67.8,52.5,37.3
+minus_also_shared_repos,43,skillguard_v3.2,71,77.5,54.9,59.2
+minus_also_shared_repos,43,skillguard_v3.3,85,89.4,68.2,72.9
+minus_also_shared_repos,43,cisco,119,72.1,36.4,12.3
+minus_also_shared_repos,43,malskills,73,91.4,72.9,19.1

@@ -1,0 +1,9 @@
+{
+ "check": "full-release run (data/full/scans/full_v330) restricted to the 13,000 sample skills vs the sample reproduction run (data/full/scans/sample13k_repro), joined on skill_id",
+ "matched_skills": 13000,
+ "fields_compared": ["flagged","highest_priority","n_reviewable","n_findings_total","n_supporting","n_chains","n_links","capabilities","categories","subcategories","chain_rules","files_analyzed","files_total","files_written","status"],
+ "skills_differing_in_any_field": 0,
+ "findings_all_incl_supporting": {"repro": 15930, "full": 15930, "multiset_difference_on_fingerprint_capability_file_line": 0},
+ "conclusion": "identical; together with validation/sample_reproduction.json (repro == committed census) the full-release results contain the committed 13,000-skill census exactly",
+ "date": "2026-12-06"
+}

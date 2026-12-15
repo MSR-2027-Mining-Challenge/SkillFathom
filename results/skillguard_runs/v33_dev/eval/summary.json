@@ -1,0 +1,114 @@
+{
+  "skills": 750,
+  "lockbox_touched": false,
+  "tool_sha256": {
+    "v3.2": "c15e43c3d796dd5fc00aff62671fa2977adb7a76a18b7f888e39785e9f9aa82b",
+    "v3.3": "e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925"
+  },
+  "runtime_seconds": {
+    "v3.2_total": 23.19,
+    "v3.3_total": 57.62,
+    "v3.2_median_ms": 12.8,
+    "v3.3_median_ms": 29.1,
+    "v3.3_max_s": 1.83
+  },
+  "skills_with_reviewable": {
+    "v3.2": 135,
+    "v3.3": 123
+  },
+  "reviewable_findings": {
+    "v3.2": 345,
+    "v3.3": 304
+  },
+  "by_capability": {
+    "v3.2": {
+      "agent_config_modification": 147,
+      "external_agent_launch": 65,
+      "tool_preapproval": 39,
+      "approval_bypass_instruction": 36,
+      "scheduler_invocation": 17,
+      "mcp_server_definition": 16,
+      "unpinned_package_execution": 6,
+      "remote_fetch_execute": 6,
+      "agent_endpoint_override": 4,
+      "agent_credential_access": 3,
+      "developer_credential_access": 3,
+      "os_persistence_write": 2,
+      "embedded_secret": 1
+    },
+    "v3.3": {
+      "agent_config_modification": 72,
+      "external_agent_launch": 54,
+      "tool_preapproval": 39,
+      "approval_bypass_instruction": 17,
+      "mcp_server_definition": 15,
+      "insecure_tls": 11,
+      "os_persistence_write": 10,
+      "privilege_escalation": 9,
+      "embedded_secret": 9,
+      "outward_action_code": 8,
+      "browser_session_access": 7,
+      "unpinned_package_execution": 6,
+      "remote_fetch_execute": 6,
+      "activation_manipulation": 5,
+      "scheduler_invocation": 5,
+      "insecure_generated_config": 4,
+      "agent_endpoint_override": 4,
+      "download_then_execute": 3,
+      "autonomy_mandate": 3,
+      "developer_credential_access": 3,
+      "remote_access_persistence": 2,
+      "malware_indicator": 2,
+      "suspicious_agent_instruction": 2,
+      "agent_history_access": 2,
+      "remote_instruction_loading": 2,
+      "third_party_transfer": 1,
+      "obfuscated_execution": 1,
+      "instruction_exfiltration": 1,
+      "destructive_operation": 1
+    }
+  },
+  "chains": {
+    "v3.2_rows": 39,
+    "v3.3_rows": 37,
+    "v3.3_by_rule": {
+      "instruction_runs_sensitive_script": 12,
+      "off_purpose_capability": 7,
+      "unconfirmed_outward_action": 1,
+      "bypass_with_external_agent": 3,
+      "untrusted_input_with_agent_power": 12,
+      "preapproved_shell_runs_sensitive_script": 1,
+      "scheduled_agent_run": 1
+    }
+  },
+  "sg_items": {
+    "n": 188,
+    "outcomes": {
+      "correct_accurate:benign_downgraded": 8,
+      "correct_accurate:preserved": 103,
+      "correct_mislabeled:addressed": 14,
+      "correct_mislabeled:benign_downgraded": 5,
+      "correct_mislabeled:lost": 1,
+      "correct_mislabeled:unaddressed": 11,
+      "incorrect:fixed": 40,
+      "incorrect:unfixed": 6
+    }
+  },
+  "sg_chain_items_present_in_v33": 8,
+  "other_tool_true_findings": {
+    "n": 69,
+    "v32_near": 2,
+    "v33_near": 9
+  },
+  "probe_true_matches": {
+    "n": 74,
+    "v32_near": 1,
+    "v33_near": 20
+  },
+  "known_positives_flagged": {
+    "v3.2": 3,
+    "v3.3": 12
+  },
+  "v33_new_reviewable_findings": 91,
+  "v33_new_not_near_assessed": 76
+}

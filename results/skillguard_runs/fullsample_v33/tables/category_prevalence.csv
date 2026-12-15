@@ -1,0 +1,11 @@
+code,category,agent_specific,skills,pct,ci95,pct_scripts,pct_supporting_no_scripts,pct_skill_md_only
+T1,Instruction & context manipulation,yes,67,0.6,0.45-0.77,0.73,1.22,0.35
+T2,Autonomy & oversight,yes,925,8.24,7.59-8.93,12.11,9.74,6.96
+T3,Agent environment & persistence,yes,508,4.52,4.12-4.92,10.71,5.67,2.94
+T4,Credentials & sensitive data,no,161,1.43,1.22-1.67,4.62,1.87,0.68
+T5,Data egress,no,9,0.08,0.03-0.14,0.22,0.11,0.04
+T6,Code execution,no,111,0.99,0.82-1.16,1.98,1.37,0.66
+T7,Supply chain,no,34,0.3,0.21-0.41,1.17,0.3,0.14
+T8,Composition (chains),no,244,2.17,1.84-2.55,7.12,1.9,1.34
+T9,System integrity & privilege,no,51,0.45,0.32-0.60,1.91,0.42,0.19
+T10,Malware indicators,no,4,0.04,0.01-0.08,0.07,0.08,0.01

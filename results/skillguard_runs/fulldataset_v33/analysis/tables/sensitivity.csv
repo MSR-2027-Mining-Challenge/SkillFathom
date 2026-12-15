@@ -1,0 +1,13 @@
+variant,skills,repositories,any_pct,agent_specific_pct,general_pct,high_pct,chain_pct,beyond_preapproval_pct
+"V0 primary (eligible, non-corpus)",1622117,240911,14.474,12.716,3.108,0.828,2.18,10.123
+V1 all non-corpus (include frame-excluded),1863746,242653,13.702,12.02,2.934,0.737,1.99,9.567
+V2 eligible incl. research corpus,1634592,240989,14.712,12.814,3.306,0.983,2.326,10.385
+V3 13k corpus list only (census definition),1624082,240977,14.485,12.714,3.123,0.837,2.184,10.137
+"V4 primary, complete folders only",1526645,216202,13.493,11.914,2.624,0.554,1.81,9.112
+"V5 primary, excluding security tooling",1599225,240630,14.473,12.78,3.038,0.833,2.183,10.107
+"V6 primary, standard locations only",1202191,187361,14.709,13.153,2.677,0.667,2.122,9.721
+"V7 primary, excluding mega repos (>1000 reps)",1427471,240828,15.131,13.376,3.171,0.874,2.24,10.671
+"V8 primary, excluding repo-root skills",1596861,217716,14.127,12.426,2.941,0.759,2.092,9.737
+"V9 primary, excluding test/example paths",1607501,239467,14.532,12.767,3.123,0.831,2.193,10.176
+"V10 primary, occurrence-weighted",1622117,240911,14.752,12.665,3.608,0.832,2.185,10.804
+"V11 primary, repository-weighted",1622117,240911,17.636,15.35,4.387,1.315,2.611,14.406

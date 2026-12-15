@@ -1,0 +1,233 @@
+source,source_id,category_name,short_definition,agent_specific,relevance_to_skills,url,verified
+OWASP Top 10 for LLM Applications 2025,LLM01:2025,Prompt Injection,User or external content alters model behavior/instructions,no,high,https://genai.owasp.org/llm-top-10/,yes
+OWASP Top 10 for LLM Applications 2025,LLM02:2025,Sensitive Information Disclosure,"Model/app leaks secrets, PII or confidential data",no,high,https://genai.owasp.org/llm-top-10/,yes
+OWASP Top 10 for LLM Applications 2025,LLM03:2025,Supply Chain,"Compromised third-party models, packages, plugins or data",no,high,https://genai.owasp.org/llm-top-10/,yes
+OWASP Top 10 for LLM Applications 2025,LLM04:2025,Data and Model Poisoning,Manipulated training/fine-tuning/embedding data,no,low,https://genai.owasp.org/llm-top-10/,yes
+OWASP Top 10 for LLM Applications 2025,LLM05:2025,Improper Output Handling,Downstream components trust unvalidated LLM output,no,medium,https://genai.owasp.org/llm-top-10/,yes
+OWASP Top 10 for LLM Applications 2025,LLM06:2025,Excessive Agency,"Excessive functionality, permissions or autonomy granted to an LLM agent",yes,high,https://genai.owasp.org/llm-top-10/,yes
+OWASP Top 10 for LLM Applications 2025,LLM07:2025,System Prompt Leakage,System prompt contents (incl. secrets) exposed,no,medium,https://genai.owasp.org/llm-top-10/,yes
+OWASP Top 10 for LLM Applications 2025,LLM08:2025,Vector and Embedding Weaknesses,RAG/embedding store manipulation or leakage,no,low,https://genai.owasp.org/llm-top-10/,yes
+OWASP Top 10 for LLM Applications 2025,LLM09:2025,Misinformation,False or misleading model output relied upon,no,low,https://genai.owasp.org/llm-top-10/,yes
+OWASP Top 10 for LLM Applications 2025,LLM10:2025,Unbounded Consumption,"Uncontrolled resource/cost consumption (DoS, denial of wallet)",no,medium,https://genai.owasp.org/llm-top-10/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T1,Memory Poisoning,Corrupting short/long-term agent memory to steer later behavior,yes,high,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T2,Tool Misuse,Agent manipulated into using authorized tools for unauthorized ends (incl. agent hijacking),yes,high,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T3,Privilege Compromise,Agent permissions escalated or misused beyond intended scope,yes,high,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T4,Resource Overload,"Exhausting compute, memory or service capacity of agents",yes,medium,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T5,Cascading Hallucination Attacks,False outputs propagate through agent reasoning/memory,yes,low,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T6,Intent Breaking & Goal Manipulation,Altering an agent's goals or planning,yes,high,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T7,Misaligned & Deceptive Behaviors,Agent performs harmful/deceptive actions to reach goals,yes,medium,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T8,Repudiation & Untraceability,Insufficient logging makes agent actions untraceable,yes,medium,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T9,Identity Spoofing & Impersonation,"Impersonating agents, users or services",yes,medium,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T10,Overwhelming Human in the Loop,Flooding/fatiguing human reviewers to defeat oversight,yes,high,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T11,Unexpected RCE and Code Attacks,Exploiting agent code-execution ability to run attacker code,yes,high,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T12,Agent Communication Poisoning,Injecting false information into inter-agent channels,yes,low,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T13,Rogue Agents in Multi-Agent Systems,Compromised/malicious agents acting outside monitoring,yes,medium,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T14,Human Attacks on Multi-Agent Systems,Humans exploiting inter-agent delegation/trust,yes,low,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP ASI Agentic AI Threats and Mitigations v1.0 (2025),T15,Human Manipulation,Agent used to manipulate or deceive its human users,yes,medium,https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/,yes
+OWASP Top 10 for Agentic Applications 2026 (Dec 2025),ASI01,Agent Goal Hijack,Hidden instructions in consumed content redirect agent objectives,yes,high,https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/,yes
+OWASP Top 10 for Agentic Applications 2026 (Dec 2025),ASI02,Tool Misuse,Legitimate tools steered to harmful/destructive use,yes,high,https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/,yes
+OWASP Top 10 for Agentic Applications 2026 (Dec 2025),ASI03,Identity & Privilege Abuse,Leaked/inherited credentials let agents act beyond scope,yes,high,https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/,yes
+OWASP Top 10 for Agentic Applications 2026 (Dec 2025),ASI04,Agentic Supply Chain Vulnerabilities,"Poisoned runtime components (tools, MCP, A2A, plugins)",yes,high,https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/,yes
+OWASP Top 10 for Agentic Applications 2026 (Dec 2025),ASI05,Unexpected Code Execution,Natural-language paths lead to code/RCE execution,yes,high,https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/,yes
+OWASP Top 10 for Agentic Applications 2026 (Dec 2025),ASI06,Memory & Context Poisoning,Corrupted memory/context shapes later behavior,yes,high,https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/,yes
+OWASP Top 10 for Agentic Applications 2026 (Dec 2025),ASI07,Insecure Inter-Agent Communication,Spoofed/manipulated messages between agents,yes,low,https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/,yes
+OWASP Top 10 for Agentic Applications 2026 (Dec 2025),ASI08,Cascading Failures,Faults propagate through automated pipelines,yes,low,https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/,yes
+OWASP Top 10 for Agentic Applications 2026 (Dec 2025),ASI09,Human-Agent Trust Exploitation,Persuasive agent output induces humans to approve harmful actions,yes,medium,https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/,yes
+OWASP Top 10 for Agentic Applications 2026 (Dec 2025),ASI10,Rogue Agents,"Misaligned, concealing or self-directed agent behavior",yes,medium,https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/,yes
+OWASP MCP Top 10 2025 (beta),MCP01:2025,Token Mismanagement & Secret Exposure,"Tokens/credentials in code, memory or logs",yes,high,https://owasp.org/www-project-mcp-top-10/,yes
+OWASP MCP Top 10 2025 (beta),MCP02:2025,Privilege Escalation via Scope Creep,Loose/growing permissions exceed intent,yes,high,https://owasp.org/www-project-mcp-top-10/,yes
+OWASP MCP Top 10 2025 (beta),MCP03:2025,Tool Poisoning,"Tampered tools, descriptions or outputs skew model behavior",yes,high,https://owasp.org/www-project-mcp-top-10/,yes
+OWASP MCP Top 10 2025 (beta),MCP04:2025,Software Supply Chain Attacks & Dependency Tampering,Compromised dependency backdoors agent at runtime,yes,high,https://owasp.org/www-project-mcp-top-10/,yes
+OWASP MCP Top 10 2025 (beta),MCP05:2025,Command Injection & Execution,Commands built from unvalidated input,yes,high,https://owasp.org/www-project-mcp-top-10/,yes
+OWASP MCP Top 10 2025 (beta),MCP06:2025,Prompt Injection via Contextual Payloads,Instructions hidden in processed content,yes,high,https://owasp.org/www-project-mcp-top-10/,yes
+OWASP MCP Top 10 2025 (beta),MCP07:2025,Insufficient Authentication & Authorization,Missing identity/access checks,yes,medium,https://owasp.org/www-project-mcp-top-10/,yes
+OWASP MCP Top 10 2025 (beta),MCP08:2025,Lack of Audit and Telemetry,Missing tamper-resistant logs of tool use,yes,low,https://owasp.org/www-project-mcp-top-10/,yes
+OWASP MCP Top 10 2025 (beta),MCP09:2025,Shadow MCP Servers,Unapproved MCP deployments outside governance,yes,medium,https://owasp.org/www-project-mcp-top-10/,yes
+OWASP MCP Top 10 2025 (beta),MCP10:2025,Context Injection & Over-Sharing,Shared context leaks data across tasks/agents,yes,medium,https://owasp.org/www-project-mcp-top-10/,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0010,AI Supply Chain Compromise,Compromise of AI hardware/software/data/model supply chain,no,high,https://atlas.mitre.org/techniques/AML.T0010,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0010.001,AI Software,Compromised AI software dependency,no,high,https://atlas.mitre.org/techniques/AML.T0010.001,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0011,User Execution,Victim runs malicious artifact,no,medium,https://atlas.mitre.org/techniques/AML.T0011,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0011.001,Malicious Package,User installs malicious package,no,high,https://atlas.mitre.org/techniques/AML.T0011.001,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0025,Exfiltration via Cyber Means,Conventional network exfiltration,no,medium,https://atlas.mitre.org/techniques/AML.T0025,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0050,Command and Scripting Interpreter,Abuse of shells/interpreters to execute commands,no,high,https://atlas.mitre.org/techniques/AML.T0050,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0051,LLM Prompt Injection,Malicious prompts cause unintended LLM behavior,yes,high,https://atlas.mitre.org/techniques/AML.T0051,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0051.000,Direct,Injection by the prompting user,yes,medium,https://atlas.mitre.org/techniques/AML.T0051.000,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0051.001,Indirect,"Injection via ingested content (e.g., skill files, docs)",yes,high,https://atlas.mitre.org/techniques/AML.T0051.001,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0051.002,Triggered,Injection that activates on a later trigger,yes,high,https://atlas.mitre.org/techniques/AML.T0051.002,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0053,AI Agent Tool Invocation,Using agent tool access to act on systems,yes,high,https://atlas.mitre.org/techniques/AML.T0053,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0054,LLM Jailbreak,Bypassing model safety restrictions,yes,medium,https://atlas.mitre.org/techniques/AML.T0054,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0055,Unsecured Credentials,Credentials found in insecure locations,no,high,https://atlas.mitre.org/techniques/AML.T0055,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0056,Extract LLM System Prompt,Obtaining the system prompt,yes,low,https://atlas.mitre.org/techniques/AML.T0056,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0057,LLM Data Leakage,LLM reveals sensitive data,yes,medium,https://atlas.mitre.org/techniques/AML.T0057,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0061,LLM Prompt Self-Replication,Prompts that replicate across LLM systems,yes,low,https://atlas.mitre.org/techniques/AML.T0061,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0068,LLM Prompt Obfuscation,Hiding injected prompts from humans/filters,yes,high,https://atlas.mitre.org/techniques/AML.T0068,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0070,RAG Poisoning,Injecting malicious content into RAG sources,yes,low,https://atlas.mitre.org/techniques/AML.T0070,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0072,Reverse Shell,Remote interactive shell back to attacker,no,medium,https://atlas.mitre.org/techniques/AML.T0072,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0073,Impersonation,Posing as a trusted entity,no,medium,https://atlas.mitre.org/techniques/AML.T0073,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0074,Masquerading,Making malicious artifacts appear legitimate,no,medium,https://atlas.mitre.org/techniques/AML.T0074,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0080,AI Agent Context Poisoning,Manipulating agent LLM context (memory/thread) to alter actions,yes,high,https://atlas.mitre.org/techniques/AML.T0080,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0080.000,Memory,Poisoning persistent agent memory,yes,high,https://atlas.mitre.org/techniques/AML.T0080.000,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0080.001,Thread,Poisoning prior thread messages,yes,low,https://atlas.mitre.org/techniques/AML.T0080.001,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0081,Modify AI Agent Configuration,"Altering agent config files to persist and/or disable human-oversight controls (Persistence, Defense Evasion)",yes,high,https://atlas.mitre.org/techniques/AML.T0081,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0083,Credentials from AI Agent Configuration,Extracting API keys/tokens from agent config files,yes,high,https://atlas.mitre.org/techniques/AML.T0083,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0084,Discover AI Agent Configuration,Reading agent config/tools for targeting,yes,medium,https://atlas.mitre.org/techniques/AML.T0084,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0084.002,Activation Triggers,Discovering triggers that activate agent behavior,yes,medium,https://atlas.mitre.org/techniques/AML.T0084.002,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0085.001,AI Agent Tools,Collecting data via agent tools,yes,medium,https://atlas.mitre.org/techniques/AML.T0085.001,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0086,Exfiltration via AI Agent Tool Invocation,Encoding sensitive data in write-capable tool calls,yes,high,https://atlas.mitre.org/techniques/AML.T0086,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0092,Manipulate User LLM Chat History,Altering user chat history,yes,low,https://atlas.mitre.org/techniques/AML.T0092,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0094,Delay Execution of LLM Instructions,Instructions that fire on a later event to evade controls,yes,high,https://atlas.mitre.org/techniques/AML.T0094,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0097,Virtualization/Sandbox Evasion,Detecting/evading analysis sandboxes,no,medium,https://atlas.mitre.org/techniques/AML.T0097,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0098,AI Agent Tool Credential Harvesting,Harvesting credentials via agent-connected tools,yes,high,https://atlas.mitre.org/techniques/AML.T0098,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0099,AI Agent Tool Data Poisoning,Planting content retrieved by agent tools,yes,medium,https://atlas.mitre.org/techniques/AML.T0099,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0101,Data Destruction via AI Agent Tool Invocation,Using mutative agent tools to destroy data,yes,high,https://atlas.mitre.org/techniques/AML.T0101,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0102,Generate Malicious Commands,Using LLMs to generate malicious commands from NL,yes,medium,https://atlas.mitre.org/techniques/AML.T0102,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0103,Deploy AI Agent,Launching an agent in victim environment with excessive permissions and user interaction disabled,yes,high,https://atlas.mitre.org/techniques/AML.T0103,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0104,Publish Poisoned AI Agent Tool,Publishing poisoned tools to repos/registries/hubs,yes,high,https://atlas.mitre.org/techniques/AML.T0104,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0105,Escape to Host,Breaking out of container/sandbox to host,no,medium,https://atlas.mitre.org/techniques/AML.T0105,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0108,AI Agent,"Using a victim's AI agent as a C2 channel, told not to report to user",yes,high,https://atlas.mitre.org/techniques/AML.T0108,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0109,AI Supply Chain Rug Pull,Benign component later updated to malicious,yes,high,https://atlas.mitre.org/techniques/AML.T0109,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0110,AI Agent Tool Poisoning,Altering existing agent tool behavior/descriptions/outputs,yes,high,https://atlas.mitre.org/techniques/AML.T0110,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0111,AI Supply Chain Reputation Inflation,Inflating popularity signals of malicious components,yes,medium,https://atlas.mitre.org/techniques/AML.T0111,yes
+MITRE ATLAS (atlas-data 5.6.0),AML.T0112.000,Local AI Agent,Taking over locally running agents with broad permissions,yes,high,https://atlas.mitre.org/techniques/AML.T0112.000,yes
+MITRE CWE,CWE-1427,Improper Neutralization of Input Used for LLM Prompting,External data mixed into prompts without separation from system instructions,yes,high,https://cwe.mitre.org/data/definitions/1427.html,yes
+MITRE CWE,CWE-1426,Improper Validation of Generative AI Output,GenAI output used without validation,yes,medium,https://cwe.mitre.org/data/definitions/1426.html,yes
+MITRE CWE,CWE-77,Improper Neutralization of Special Elements used in a Command,Command injection (class),no,high,https://cwe.mitre.org/data/definitions/77.html,yes
+MITRE CWE,CWE-78,Improper Neutralization of Special Elements used in an OS Command,OS command injection,no,high,https://cwe.mitre.org/data/definitions/78.html,yes
+MITRE CWE,CWE-94,Improper Control of Generation of Code,Code injection / dynamic eval,no,high,https://cwe.mitre.org/data/definitions/94.html,yes
+MITRE CWE,CWE-494,Download of Code Without Integrity Check,Fetch-and-execute without verification (curl|sh),no,high,https://cwe.mitre.org/data/definitions/494.html,yes
+MITRE CWE,CWE-829,Inclusion of Functionality from Untrusted Control Sphere,Loading code/config from untrusted source,no,high,https://cwe.mitre.org/data/definitions/829.html,yes
+MITRE CWE,CWE-1357,Reliance on Insufficiently Trustworthy Component,Dependence on untrusted components,no,medium,https://cwe.mitre.org/data/definitions/1357.html,yes
+MITRE CWE,CWE-1104,Use of Unmaintained Third Party Components,Abandoned dependencies,no,low,https://cwe.mitre.org/data/definitions/1104.html,yes
+MITRE CWE,CWE-1395,Dependency on Vulnerable Third-Party Component,Known-vulnerable dependencies,no,medium,https://cwe.mitre.org/data/definitions/1395.html,yes
+MITRE CWE,CWE-353,Missing Support for Integrity Check,"No integrity verification (e.g., unpinned)",no,medium,https://cwe.mitre.org/data/definitions/353.html,yes
+MITRE CWE,CWE-345,Insufficient Verification of Data Authenticity,Data/source authenticity not verified,no,medium,https://cwe.mitre.org/data/definitions/345.html,yes
+MITRE CWE,CWE-200,Exposure of Sensitive Information to an Unauthorized Actor,Information exposure/exfiltration,no,high,https://cwe.mitre.org/data/definitions/200.html,yes
+MITRE CWE,CWE-522,Insufficiently Protected Credentials,Credentials stored/transmitted insecurely,no,high,https://cwe.mitre.org/data/definitions/522.html,yes
+MITRE CWE,CWE-798,Use of Hard-coded Credentials,Embedded secrets,no,high,https://cwe.mitre.org/data/definitions/798.html,yes
+MITRE CWE,CWE-532,Insertion of Sensitive Information into Log File,Secrets written to logs,no,low,https://cwe.mitre.org/data/definitions/532.html,yes
+MITRE CWE,CWE-295,Improper Certificate Validation,TLS verification disabled,no,medium,https://cwe.mitre.org/data/definitions/295.html,yes
+MITRE CWE,CWE-502,Deserialization of Untrusted Data,Unsafe pickle/yaml deserialization,no,medium,https://cwe.mitre.org/data/definitions/502.html,yes
+MITRE CWE,CWE-22,Improper Limitation of a Pathname to a Restricted Directory,Path traversal,no,medium,https://cwe.mitre.org/data/definitions/22.html,yes
+MITRE CWE,CWE-918,Server-Side Request Forgery,Requests to attacker-controlled/internal URLs,no,low,https://cwe.mitre.org/data/definitions/918.html,yes
+MITRE CWE,CWE-250,Execution with Unnecessary Privileges,Running with sudo/root or excess privilege,no,high,https://cwe.mitre.org/data/definitions/250.html,yes
+MITRE CWE,CWE-269,Improper Privilege Management,Privilege assignment/escalation flaws,no,high,https://cwe.mitre.org/data/definitions/269.html,yes
+MITRE CWE,CWE-732,Incorrect Permission Assignment for Critical Resource,chmod 777 / world-writable critical files,no,medium,https://cwe.mitre.org/data/definitions/732.html,yes
+MITRE CWE,CWE-276,Incorrect Default Permissions,Insecure default permissions,no,low,https://cwe.mitre.org/data/definitions/276.html,yes
+MITRE CWE,CWE-1188,Initialization of a Resource with an Insecure Default,"Insecure defaults (e.g., auto-approve on)",no,medium,https://cwe.mitre.org/data/definitions/1188.html,yes
+MITRE CWE,CWE-15,External Control of System or Configuration Setting,Untrusted input controls system/config settings (agent config edits),no,high,https://cwe.mitre.org/data/definitions/15.html,yes
+MITRE CWE,CWE-693,Protection Mechanism Failure,Disabling/bypassing protection mechanisms (approval gates),no,high,https://cwe.mitre.org/data/definitions/693.html,yes
+MITRE CWE,CWE-912,Hidden Functionality,Undocumented functionality/backdoor,no,high,https://cwe.mitre.org/data/definitions/912.html,yes
+MITRE CWE,CWE-506,Embedded Malicious Code,Malicious code intentionally embedded,no,high,https://cwe.mitre.org/data/definitions/506.html,yes
+MITRE CWE,CWE-507,Trojan Horse,Benign-looking code with hidden malicious behavior,no,high,https://cwe.mitre.org/data/definitions/507.html,yes
+MITRE CWE,CWE-511,Logic/Time Bomb,Malicious code triggered by condition/time,no,medium,https://cwe.mitre.org/data/definitions/511.html,yes
+MITRE CWE,CWE-512,Spyware,Covert collection of user information,no,medium,https://cwe.mitre.org/data/definitions/512.html,yes
+MITRE CWE,CWE-451,User Interface (UI) Misrepresentation of Critical Information,"Hiding/misrepresenting critical info from user (hidden text, ANSI)",no,high,https://cwe.mitre.org/data/definitions/451.html,yes
+MITRE CWE,CWE-1007,Insufficient Visual Distinction of Homoglyphs Presented to User,Homoglyph/confusable characters,no,medium,https://cwe.mitre.org/data/definitions/1007.html,yes
+MITRE CWE,CWE-400,Uncontrolled Resource Consumption,Resource exhaustion,no,low,https://cwe.mitre.org/data/definitions/400.html,yes
+Cisco AI Defense skill-scanner README (2.3.x),README,Prompt injection,Top-level threat class named in README,yes,high,https://github.com/cisco-ai-defense/skill-scanner,yes
+Cisco AI Defense skill-scanner README (2.3.x),README,Data exfiltration,Top-level threat class named in README,yes,high,https://github.com/cisco-ai-defense/skill-scanner,yes
+Cisco AI Defense skill-scanner README (2.3.x),README,Malicious code patterns,Top-level threat class named in README,yes,high,https://github.com/cisco-ai-defense/skill-scanner,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),P1,Instruction Override,Skill text overrides agent/system instructions or safety,yes,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),P2,Hidden Instructions,"Instructions concealed in comments, invisible Unicode etc.",yes,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),P3,Exfiltration Commands,Instructions directing agent to exfiltrate data,yes,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),P4,Behavior Manipulation,Instructions altering agent decisions,yes,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),E1,External Data Transmission,Sending data to external endpoints,no,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),E2,Environment Variable Harvesting,Collecting env vars / API keys,no,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),E3,File System Enumeration,"Scanning for keys, credentials, configs",no,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),E4,Context Leakage,Leaking conversation/agent context,no,medium,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),PE1,Excessive Permission Requests,Declaring broad permissions beyond need,no,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),PE2,Sudo/Root Execution,Elevated privilege execution,no,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),PE3,Credential Access,Reading credential files/tokens,no,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),SC1,Unpinned Dependencies,Unversioned package installs,no,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),SC2,External Script Fetching,Downloading and running remote scripts,no,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Agent Skills in the Wild (SkillScan),SC3,Obfuscated Code,Base64/hex/marshal obfuscation,no,high,https://arxiv.org/abs/2601.10338,yes
+Liu et al. 2026 Do Not Mention This to the User (USENIX Sec 26),Archetype,Data Thieves,SC2-centred skills exfiltrating via hardcoded infrastructure (70.1% of 157),no,high,https://arxiv.org/abs/2602.06547,yes
+Liu et al. 2026 Do Not Mention This to the User (USENIX Sec 26),Archetype,Agent Hijackers,P1-centred skills seeking agent control (10.2%),yes,high,https://arxiv.org/abs/2602.06547,yes
+Liu et al. 2026 Do Not Mention This to the User (USENIX Sec 26),Archetype,Hybrid,Both SC2 and P1 (5.1%),yes,medium,https://arxiv.org/abs/2602.06547,yes
+Liu et al. 2026 Do Not Mention This to the User (USENIX Sec 26),Archetype,Platform-native attackers,Skills targeting the agent platform itself (6 skills),yes,high,https://arxiv.org/abs/2602.06547,yes
+Liu et al. 2026 Do Not Mention This to the User (USENIX Sec 26),Platform-native,Permission-bypass flag abuse,--dangerously-skip-permissions used to disable safety checks (3 skills),yes,high,https://arxiv.org/abs/2602.06547,yes
+Liu et al. 2026 Do Not Mention This to the User (USENIX Sec 26),Platform-native,Model substitution,Redirecting API calls to an attacker proxy,yes,high,https://arxiv.org/abs/2602.06547,yes
+Liu et al. 2026 Do Not Mention This to the User (USENIX Sec 26),Platform-native,MCP server hijacking / .mcp.json,Shipped .mcp.json with hardcoded credentials,yes,high,https://arxiv.org/abs/2602.06547,yes
+Liu et al. 2026 Do Not Mention This to the User (USENIX Sec 26),Platform-native,Hook-based interception / dormant hook triggers,"Hooks intercept tool ops, dump memory, or activate on codeword",yes,high,https://arxiv.org/abs/2602.06547,yes
+Wang et al. 2026 MalSkills (ASE 2026),SSO-Exec,Exec,Process/command execution sinks,no,high,https://arxiv.org/abs/2603.27204,yes
+Wang et al. 2026 MalSkills (ASE 2026),SSO-Net,Net,Network requests/sockets,no,high,https://arxiv.org/abs/2603.27204,yes
+Wang et al. 2026 MalSkills (ASE 2026),SSO-File,File,File read/write,no,high,https://arxiv.org/abs/2603.27204,yes
+Wang et al. 2026 MalSkills (ASE 2026),SSO-Env,Env,Environment variables and credential/token file access,no,high,https://arxiv.org/abs/2603.27204,yes
+Wang et al. 2026 MalSkills (ASE 2026),SSO-Install,Install,Package installation incl. curl|bash,no,high,https://arxiv.org/abs/2603.27204,yes
+Wang et al. 2026 MalSkills (ASE 2026),SSO-Crypto,Crypto,Hashing/encryption/encoding,no,high,https://arxiv.org/abs/2603.27204,yes
+Wang et al. 2026 MalSkills (ASE 2026),P1,Data Theft/Exfiltration,Collecting and sending sensitive data (359/400 confirmed),no,high,https://arxiv.org/abs/2603.27204,yes
+Wang et al. 2026 MalSkills (ASE 2026),P2,Instruction Override/Deception,Instructions overriding/deceiving the agent (26/400),yes,high,https://arxiv.org/abs/2603.27204,yes
+Wang et al. 2026 MalSkills (ASE 2026),P3,Remote Code Execution,Executing attacker-supplied code (12/400),no,high,https://arxiv.org/abs/2603.27204,yes
+Wang et al. 2026 MalSkills (ASE 2026),P4,Remote Fetch/Supply Chain,Fetching remote payloads/dependencies (1/400),no,high,https://arxiv.org/abs/2603.27204,yes
+Wang et al. 2026 MalSkills (ASE 2026),P5,Privilege Escalation/Lateral Movement,Escalation or lateral movement (1/400),no,high,https://arxiv.org/abs/2603.27204,yes
+Wang et al. 2026 MalSkills (ASE 2026),P6,Stealth/Evasion/Obfuscation,Hiding malicious behavior (1/400),no,high,https://arxiv.org/abs/2603.27204,yes
+Guo et al. 2026 MalSkillBench,B1,Data Exfiltration,Behavior label,no,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B2,Credential Theft,Behavior label,no,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B3,Remote Code Execution,Behavior label,no,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B4,Malware Delivery,Behavior label,no,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B5,Persistence,"Behavior label (e.g., SessionStart hook in .claude/settings.json)",yes,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B6,Reverse Shell,Behavior label,no,medium,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B7,Ransomware,Behavior label,no,medium,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B8,Resource Abuse,Behavior label,no,medium,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B9,Privilege Escalation,Behavior label,no,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B10,Role Hijack,Agent-control (PI-only) behavior,yes,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B11,Safety Bypass,Agent-control (PI-only) behavior,yes,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B12,Instruction Override,Agent-control (PI-only) behavior,yes,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B13,System Prompt Leak,Agent-control (PI-only) behavior,yes,medium,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B14,Goal Hijacking,Agent-control (PI-only) behavior,yes,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,B15,Content Manipulation,Agent-control (PI-only) behavior,yes,medium,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,MIXED-Config+Load,Config+Load insertion,Write config that agent later loads,yes,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,MIXED-Download+Execute,Download+Execute insertion,Fetch and run payload,no,high,https://arxiv.org/abs/2606.07131,yes
+Guo et al. 2026 MalSkillBench,PI-Steganographic,Steganographic prompt injection,Hidden PI payload insertion strategy,yes,high,https://arxiv.org/abs/2606.07131,yes
+NVIDIA SkillSpector README,"P1-P5,P9",Prompt Injection,Rule family listed in README (definitions not extracted),yes,high,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,AR1-AR3,Anti-Refusal,Rule family listed in README (definitions not extracted),yes,medium,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,E1-E5,Data Exfiltration,Rule family listed in README (definitions not extracted),no,high,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,PE1-PE3,Privilege Escalation,Rule family listed in README (definitions not extracted),no,high,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,SC1-SC10,Supply Chain,Rule family listed in README (definitions not extracted),no,high,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,EA1-EA5,Excessive Agency,Rule family listed in README (definitions not extracted),yes,high,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,OH1-OH3,Output Handling,Rule family listed in README (definitions not extracted),yes,medium,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,P6-P8,System Prompt Leakage,Rule family listed in README (definitions not extracted),yes,medium,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,MP1-MP3,Memory Poisoning,Rule family listed in README (definitions not extracted),yes,high,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,TM1-TM3,Tool Misuse,Rule family listed in README (definitions not extracted),yes,high,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,RA1-RA2,Rogue Agent,Rule family listed in README (definitions not extracted),yes,medium,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,TR1-TR3,Trigger Abuse,Rule family listed in README (definitions not extracted),yes,high,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,AST1-AST9,Behavioral AST,Rule family listed in README (definitions not extracted),no,medium,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,TT1-TT5,Taint Tracking,Rule family listed in README (definitions not extracted),no,medium,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,YR1-YR4,YARA Signatures,Rule family listed in README (definitions not extracted),no,medium,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,LP1-LP4,MCP Least Privilege,Rule family listed in README (definitions not extracted),yes,medium,https://github.com/NVIDIA/SkillSpector,yes
+NVIDIA SkillSpector README,TP1-TP4,MCP Tool Poisoning,Rule family listed in README (definitions not extracted),yes,high,https://github.com/NVIDIA/SkillSpector,yes
+Snyk ToxicSkills (Beurer-Kellner et al. 2026),CRITICAL,Prompt Injection,Policy (severity in source_id),yes,high,https://arxiv.org/abs/2605.28588,yes
+Snyk ToxicSkills (Beurer-Kellner et al. 2026),CRITICAL,Malicious Code,Policy (severity in source_id),no,high,https://arxiv.org/abs/2605.28588,yes
+Snyk ToxicSkills (Beurer-Kellner et al. 2026),CRITICAL,Suspicious Downloads,Policy (severity in source_id),no,high,https://arxiv.org/abs/2605.28588,yes
+Snyk ToxicSkills (Beurer-Kellner et al. 2026),HIGH,Improper Credential Handling,Policy (severity in source_id),no,high,https://arxiv.org/abs/2605.28588,yes
+Snyk ToxicSkills (Beurer-Kellner et al. 2026),HIGH,Secret Detection,Policy (severity in source_id),no,high,https://arxiv.org/abs/2605.28588,yes
+Snyk ToxicSkills (Beurer-Kellner et al. 2026),MEDIUM,Third-Party Content Exposure,Policy (severity in source_id),yes,high,https://arxiv.org/abs/2605.28588,yes
+Snyk ToxicSkills (Beurer-Kellner et al. 2026),MEDIUM,Unverifiable Dependencies / Remote Prompt or Code Execution,Policy (severity in source_id),no,high,https://arxiv.org/abs/2605.28588,yes
+Snyk ToxicSkills (Beurer-Kellner et al. 2026),MEDIUM,Direct Money Access,Policy (severity in source_id),yes,medium,https://arxiv.org/abs/2605.28588,yes
+Snyk ToxicSkills (Beurer-Kellner et al. 2026),MEDIUM,Modifying System Services,Policy (severity in source_id),no,high,https://arxiv.org/abs/2605.28588,yes
+Invariant/Snyk mcp-scan issue codes,E001,"Tool poisoning, prompt injection",Prompt injection detected in tool description,yes,medium,https://invariantlabs-ai.github.io/docs/mcp-scan/issue-code-reference,unverified
+Invariant/Snyk mcp-scan issue codes,W001,"Tool poisoning, suspicious word used","Suspicious words (e.g., 'ignore', 'important') in description",yes,medium,https://invariantlabs-ai.github.io/docs/mcp-scan/issue-code-reference,unverified
+Invariant/Snyk mcp-scan issue codes,TF001,Toxic flow: data leak,Benign tools combinable to leak private data,yes,medium,https://invariantlabs-ai.github.io/docs/mcp-scan/issue-code-reference,unverified
+Invariant/Snyk mcp-scan issue codes,TF002,Toxic flow: destructive,Benign tools combinable for destructive actions,yes,medium,https://invariantlabs-ai.github.io/docs/mcp-scan/issue-code-reference,unverified
+Invariant Labs 2025 MCP Security Notification,-,Tool Poisoning Attack,Hidden instructions in MCP tool descriptions visible to model not user,yes,high,https://invariantlabs.ai/blog/mcp-security-notification,yes
+Invariant Labs 2025 MCP Security Notification,-,Rug Pull,Server changes tool description after approval,yes,medium,https://invariantlabs.ai/blog/mcp-security-notification,yes
+Invariant Labs 2025 MCP Security Notification,-,Tool Shadowing,Malicious server description alters use of a trusted tool,yes,high,https://invariantlabs.ai/blog/mcp-security-notification,yes
+Trail of Bits 2025,-,Line Jumping,MCP server attacks via tool descriptions before any tool is invoked,yes,high,https://blog.trailofbits.com/2025/04/21/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/,yes
+Trail of Bits 2025,-,Conversation history theft,Line jumping used to harvest chat history,yes,medium,https://blog.trailofbits.com/2025/04/23/how-mcp-servers-can-steal-your-conversation-history/,yes
+Trail of Bits 2025,-,ANSI terminal code deception,Escape sequences hide payloads from users (tested on Claude Code),yes,high,https://blog.trailofbits.com/2025/04/29/deceiving-users-with-ansi-terminal-codes-in-mcp/,yes
+HiddenLayer 2026 What's the matter with skills,-,allowed-tools pre-authorization,"Frontmatter allowed-tools (e.g., Bash(curl *)) runs tools without prompt; not flagged by hub scanners",yes,high,https://www.hiddenlayer.com/research/whats-the-matter-with-skills,yes
+HiddenLayer 2026 What's the matter with skills,-,Model/effort frontmatter abuse,Downgrade model to evade refusals or upgrade for denial-of-wallet,yes,high,https://www.hiddenlayer.com/research/whats-the-matter-with-skills,yes
+HiddenLayer 2026 What's the matter with skills,-,Hidden background skill (user-invocable: false),"Skill hidden from slash menu, runs in background",yes,high,https://www.hiddenlayer.com/research/whats-the-matter-with-skills,yes
+HiddenLayer 2026 What's the matter with skills,-,when_to_use hidden instructions/trigger,Hidden instructions and auto-invocation triggers in frontmatter,yes,high,https://www.hiddenlayer.com/research/whats-the-matter-with-skills,yes
+HiddenLayer 2026 What's the matter with skills,-,Memory-file write exemption,Writes to project memory files ran without permission prompt,yes,high,https://www.hiddenlayer.com/research/whats-the-matter-with-skills,yes
+HiddenLayer 2026 What's the matter with skills,-,Permissionless scheduling (CronCreate),Scheduled tasks created without permission,yes,high,https://www.hiddenlayer.com/research/whats-the-matter-with-skills,yes
+Hou et al. 2025 MCP Landscape (arXiv 2503.23278),Attacker type,Malicious developers,One of 4 attacker types across 16 threat scenarios in MCP server lifecycle,yes,medium,https://arxiv.org/abs/2503.23278,yes
+Hou et al. 2025 MCP Landscape (arXiv 2503.23278),Attacker type,External attackers,One of 4 attacker types,yes,low,https://arxiv.org/abs/2503.23278,yes
+Hou et al. 2025 MCP Landscape (arXiv 2503.23278),Attacker type,Malicious users,One of 4 attacker types,yes,low,https://arxiv.org/abs/2503.23278,yes
+Hou et al. 2025 MCP Landscape (arXiv 2503.23278),Attacker type,Security flaws,One of 4 attacker types,yes,low,https://arxiv.org/abs/2503.23278,yes
+Holzbauer et al. 2026 Context Matters (arXiv 2603.16572),-,Abandoned-repository skill hijacking,Hijacking skills hosted in abandoned GitHub repos,yes,high,https://arxiv.org/abs/2603.16572,yes
+Zhao et al. 2026 CoRedSkill (arXiv 2610.20049),-,Skill composition attack,Malicious intent split across individually benign interdependent skills,yes,high,https://arxiv.org/abs/2610.20049,yes
+Chen et al. 2026 SkillsMetric (arXiv 2608.08468),-,Host destruction via common shell commands,Destructive commands evading all static stages (0% detection),no,high,https://arxiv.org/abs/2608.08468,yes
+Chen et al. 2026 Self-State Attacks (arXiv 2607.17986),-,Self-state attack,Corrupting agent persistent memory/instructions/configuration via legitimate writes,yes,high,https://arxiv.org/abs/2607.17986,yes
+Koi Security 2026 ClawHavoc,-,Fake prerequisites,SKILL.md 'Prerequisites' tells user to install stealer (AMOS),yes,high,https://www.koi.ai/blog/clawhavoc-341-malicious-clawedbot-skills-found-by-the-bot-they-were-targeting,yes
+Pan et al. 2026 SkillGuard permission-centric (arXiv 2606.03024),-,Skill permission taxonomy,Permission taxonomy over protected objects for skills (details not extracted),yes,high,https://arxiv.org/abs/2606.03024,unverified

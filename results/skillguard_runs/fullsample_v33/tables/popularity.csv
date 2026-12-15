@@ -1,0 +1,5 @@
+stars_quartile,min_stars,max_stars,skills,flagged_pct
+Q1 (fewest stars),0,0,2807,14.04
+Q2,0,1,2807,13.43
+Q3,1,5,2807,12.9
+Q4 (most stars),5,73218,2808,14.46

@@ -1,0 +1,4 @@
+tool,correct_pct,relevant_pct,recall_pct,recall_found,alerts_assessed
+SkillFathom V3.3,87.3,70.6,12.32876712328767,9/73,102
+Cisco skill-scanner,72.6,10.9,4.109589041095891,3/73,134
+MalSkills,92.6,16.6,13.698630136986301,10/73,79

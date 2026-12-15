@@ -1,0 +1,8 @@
+group,skills,repositories,any_pct,high_pct,chain_pct
+primary,1622117,240911,14.474,0.828,2.18
+excluded: listing truncated,235766,722,8.402,0.129,0.709
+excluded: program source only,4319,2573,13.545,0.023,1.111
+excluded: listing not captured,1544,282,11.658,0.194,0.259
+research corpus,14233,230,45.324,18.9,19.075
+security tooling (in primary),22892,281,14.573,0.494,1.918
+primary without security tooling,1599225,240630,14.473,0.833,2.183

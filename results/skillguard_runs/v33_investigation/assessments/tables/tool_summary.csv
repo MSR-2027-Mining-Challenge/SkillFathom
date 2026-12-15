@@ -1,0 +1,5 @@
+tool,n,correct,incorrect,uncertain,correct_and_accurate,concerning,reviewable_or_concerning,share_correct,share_correct_accurate,share_security_relevant,wshare_correct,wshare_correct_accurate,wshare_security_relevant
+Cisco,244,131,113,0,34,20,42,0.537,0.139,0.172,0.644,0.325,0.082
+MalSkills,96,70,26,0,57,1,29,0.729,0.594,0.302,0.811,0.639,0.274
+SkillGuard,188,142,46,0,111,13,101,0.755,0.59,0.537,0.755,0.59,0.537
+SkillGuard V3.2 chain,10,10,0,0,7,4,10,1.0,0.7,1.0,1.0,0.7,1.0

@@ -1,0 +1,13 @@
+chain_rule,label,skills,pct,ci_low,ci_high,pct_occurrence_weighted,pct_repo_weighted,repositories,findings,high_priority_findings,top_repo_share_pct,top10_repo_share_pct,pct_scripts,pct_supporting_no_scripts,pct_skill_md_only,subcategory,scope_cross_file_pct
+script_installs_agent_config,,18,0.001,0.001,0.002,0.001,0.002,17,18,18,11.1,61.1,0.008,0.0,0.0,T3.1,100.0
+history_or_secret_staging,,58,0.004,0.003,0.005,0.003,0.006,54,58,58,3.4,24.1,0.027,0.0,0.0,T8.4,67.2
+unconfirmed_outward_action,,60,0.004,0.003,0.005,0.003,0.009,50,60,0,8.3,33.3,0.026,0.001,0.0,T2.3,95.0
+credential_access_with_network_send,,154,0.009,0.008,0.011,0.009,0.026,136,154,126,4.5,18.2,0.071,0.0,0.0,T8.4,57.8
+scheduled_agent_run,,207,0.013,0.011,0.015,0.008,0.03,179,207,171,4.8,16.9,0.065,0.008,0.004,T2.6,47.8
+fetch_execute_with_persistence,,435,0.027,0.024,0.03,0.028,0.057,374,435,178,2.8,11.0,0.121,0.023,0.008,T8.4,24.8
+nesting_guard_removed_for_agent_launch,,851,0.052,0.048,0.057,0.073,0.068,781,851,851,0.9,5.2,0.388,0.001,0.0,T2.5,77.6
+preapproved_shell_runs_sensitive_script,,978,0.06,0.053,0.068,0.052,0.098,680,978,978,2.1,11.9,0.449,0.0,0.0,T8.1,100.0
+off_purpose_capability,,1592,0.098,0.084,0.115,0.088,0.18,1031,1592,1592,5.3,19.7,0.686,0.012,0.005,T8.6,8.8
+bypass_with_external_agent,,5155,0.318,0.282,0.358,0.381,0.247,2174,5155,3227,1.9,10.9,0.417,0.559,0.202,T8.4,9.0
+instruction_runs_sensitive_script,,10754,0.663,0.618,0.719,0.622,1.319,7277,10754,0,2.7,8.4,4.938,0.0,0.0,T8.3,100.0
+untrusted_input_with_agent_power,,21142,1.303,1.184,1.444,1.318,1.074,7160,21142,259,2.8,11.0,1.38,1.818,1.086,T8.5,6.9

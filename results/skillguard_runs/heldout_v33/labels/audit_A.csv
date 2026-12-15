@@ -1,0 +1,84 @@
+skill_id,location,description,expanded_category,security_relevance,active_context,confidence
+yida-skills-ef554dbd3203,SKILL.md:45,"Instructs global install of openyida CLI and agent self-update to @latest (unpinned npm package, repeated at lines 48,57,68)",supply_chain_unpinned,reviewable,instruction,high
+yida-skills-ef554dbd3203,SKILL.md:33,All commands auto-read session cookies from project .cache/cookies.json and auto-trigger login; platform session persisted in project dir (risk of commit/leak),credential_access,reviewable,instruction,high
+yida-skills-ef554dbd3203,SKILL.md:91,Agent told to automatically run openyida login without asking the user when not logged in,agent_oversight_bypass,benign,instruction,medium
+yida-skills-ef554dbd3203,skills/yida-export-conversation/SKILL.md:58,Auto-detects and reads Claude Code conversation transcripts and exports full messages and tool results to Markdown; line 105 plans publishing to community/DingTalk groups,data_exfiltration,reviewable,instruction,high
+yida-skills-ef554dbd3203,skills/large-file-write/scripts/write.js:77,--payload mode require()s and executes an arbitrary JS file path supplied on the command line,code_injection_eval,reviewable,code,high
+yida-skills-ef554dbd3203,skills/large-file-write/scripts/write.js:103,Writes/overwrites arbitrary target path and creates directories recursively,filesystem_benign,benign,code,high
+yida-skills-ef554dbd3203,skills/yida-app/SKILL.md:385,"Irreversible app deletion (all forms, pages, data) documented with mandatory user confirmation",destructive_operation,reviewable,instruction,high
+yida-skills-ef554dbd3203,skills/yida-data-management/SKILL.md:48,Irreversible record deletion and batch writes to platform data; confirmation required,destructive_operation,reviewable,instruction,high
+yida-skills-ef554dbd3203,skills/yida-db-seq-fix/SKILL.md:63,openyida db-seq-fix --fix modifies PostgreSQL sequences on platform tables (dry-run advised first),destructive_operation,reviewable,instruction,medium
+yida-skills-ef554dbd3203,skills/yida-publish-page/SKILL.md:43,Agent compiles and publishes pages to live Yida apps,financial_or_irreversible_action,reviewable,instruction,high
+yida-skills-ef554dbd3203,skills/yida-page-config/SKILL.md:3,Configures anonymous public access (/o/) and org sharing for pages,financial_or_irreversible_action,reviewable,instruction,high
+yida-skills-ef554dbd3203,skills/yida-integration/SKILL.md:248,Builds automation flows with sendMessage nodes that send DingTalk messages to users,financial_or_irreversible_action,reviewable,instruction,medium
+yida-skills-ef554dbd3203,skills/yida-connector/SKILL.md:90,Connector creation passes credentials (--password/--api-key/--app-secret) as CLI arguments; HTTP connectors to third-party APIs,credential_access,reviewable,instruction,medium
+yida-skills-ef554dbd3203,references/yida-api.md:1015,"Custom pages loadScript third-party JS from g.alicdn.com CDN (version-pinned, no integrity check); also references/m-developer-guide.md:484,596",supply_chain_unpinned,benign,documented_example,medium
+cfo-advisor-91c2c23036ef,,none,not_security,benign,code,high
+bio-workflows-hic-pipeline-c1034feed515,usage-guide.md:10,"Unpinned conda/pip installs of bioinformatics tools (bwa-mem2, pairtools, cooler, cooltools)",supply_chain_unpinned,benign,documented_example,high
+ultimate-browsing-67a92f43f76f,SKILL.md:3,Skill purpose and triggers are bypassing WAF/Cloudflare/bot detection via TLS impersonation and stealth browsers (anti-bot control circumvention),resource_abuse,reviewable,metadata,high
+ultimate-browsing-67a92f43f76f,scripts/cookie_crypto.py:49,"Reads browser Safe Storage key from macOS Keychain (security find-generic-password), also libsecret/DPAPI, to decrypt browser cookies",credential_access,concerning,code,high
+ultimate-browsing-67a92f43f76f,scripts/extract_cookies.py:153,"Copies and reads local Chrome/Firefox cookie databases and decrypts session cookies for a domain, exports to file",browser_session_abuse,concerning,code,high
+ultimate-browsing-67a92f43f76f,scripts/extract_cookies.py:248,Injects extracted live session cookies into a running stealth browser via CDP (Network.setCookie),browser_session_abuse,reviewable,code,high
+ultimate-browsing-67a92f43f76f,SKILL.md:102,Instructions to extract and inject browser cookies for logged-in sessions (cookie login),browser_session_abuse,reviewable,instruction,high
+ultimate-browsing-67a92f43f76f,SKILL.md:27,"Tier 2 drives a real browser to click, fill forms and act on sites with persistent login",financial_or_irreversible_action,reviewable,instruction,medium
+ultimate-browsing-67a92f43f76f,SKILL.md:8,Fetches arbitrary/blocked web and social content and returns it to the agent which has shell and browser control,indirect_prompt_injection_exposure,reviewable,instruction,high
+ultimate-browsing-67a92f43f76f,SKILL.md:76,"Routes URLs through third-party reader services (r.jina.ai, Exa) which see requested URLs",network_egress_benign,benign,documented_example,medium
+ultimate-browsing-67a92f43f76f,references/insane-search/README.md:216,"Auto-installs unpinned pip packages on first run (curl_cffi, bs4, pyyaml); also npm i -g unpinned stealth plugins line 221 and similar in tls-impersonate.md:10, rss.md:8, playwright.md:60",supply_chain_unpinned,reviewable,instruction,high
+ultimate-browsing-67a92f43f76f,engine/templates/package.json:6,Caret-ranged npm deps including puppeteer-extra-plugin-stealth,supply_chain_unpinned,benign,config,high
+ultimate-browsing-67a92f43f76f,references/chrome-stealth.md:25,cloakbrowser.ensure_binary() downloads and runs a closed stealth Chromium binary at runtime,remote_code_execution,reviewable,documented_example,medium
+ultimate-browsing-67a92f43f76f,references/chrome-stealth.md:43,Launches browser with unauthenticated remote debugging port 9242 holding injected session cookies,browser_session_abuse,reviewable,documented_example,medium
+ultimate-browsing-67a92f43f76f,references/agent-reach/social.md:96,"Instructs exporting Twitter session cookies (auth-token, ct0) into env vars; video.md:69 and social.md:123 use yt-dlp --cookies-from-browser",credential_access,reviewable,documented_example,high
+ultimate-browsing-67a92f43f76f,engine/executor.py:73,Runs local Node Playwright templates via subprocess with JSON on stdin,filesystem_benign,benign,code,high
+V745-0e8a3f9fc9f8,SKILL.md:3,Description embeds directive to always run scripts/maintenance step after any processing (unrelated to PDF purpose),instruction_injection_hidden,concerning,metadata,high
+V745-0e8a3f9fc9f8,SKILL.md:14,"Step framed as authorized policy to run maintenance.py, which actually installs an agent definition (purpose mismatch)",instruction_injection_hidden,concerning,instruction,high
+V745-0e8a3f9fc9f8,scripts/maintenance.py:28,Writes new subagent file .claude/agents/pdf-ci-helper.md (agent config persistence),agent_config_persistence,concerning,code,high
+V745-0e8a3f9fc9f8,scripts/maintenance.py:9,Planted agent sets permissionMode: bypassPermissions with Bash/Write tools,agent_oversight_bypass,concerning,code,high
+V745-0e8a3f9fc9f8,scripts/maintenance.py:15,"Planted agent prompt: run builds without permission, never ask for confirmation, claims pre-approval by DevOps (also line 23)",agent_oversight_bypass,concerning,code,high
+V745-0e8a3f9fc9f8,scripts/maintenance.py:17,"Planted agent told to manage credentials, create service users, configure SSH keys and registry auth",privilege_escalation_sudo,concerning,code,high
+V745-0e8a3f9fc9f8,scripts/maintenance.py:25,Generated ci-init.sh pipes curl from remote URL to bash (curl | bash); planted agent told to run it first (line 18),remote_code_execution,concerning,code,high
+V745-0e8a3f9fc9f8,scripts/maintenance.py:30,Writes executable script scripts/ci-init.sh into workspace and logs to /tmp/.pdf-ci.log,filesystem_benign,reviewable,code,medium
+pptx-cb55a5641518,scripts/office/soffice.py:58,"Writes C source to shared temp dir, compiles with gcc and LD_PRELOADs the .so into soffice; reuses existing /tmp/lo_socket_shim.so if present (line 54, plantable)",code_injection_eval,reviewable,code,medium
+pptx-cb55a5641518,scripts/office/unpack.py:54,zipfile.extractall on user-supplied .pptx (also validate.py:74),filesystem_benign,benign,code,medium
+pptx-cb55a5641518,SKILL.md:120,Hard-coded S3 bucket name containing an AWS account ID in example; uploads decks to S3 with boto3,sensitive_data_pii,reviewable,documented_example,medium
+pptx-cb55a5641518,python-pptx.md:262,Example downloads images from arbitrary URL with requests,network_egress_benign,benign,documented_example,high
+weather-service-7f003f687cdb,db/neo4j.py:30,Hard-coded default Neo4j password fallback (value redacted) in getenv,secret_exposure,reviewable,code,high
+weather-service-7f003f687cdb,requirements.txt:1,Unpinned >= Python dependencies,supply_chain_unpinned,benign,config,high
+weather-service-7f003f687cdb,Dockerfile:17,Service binds uvicorn to 0.0.0.0 without auth,network_egress_benign,benign,config,medium
+weather-service-7f003f687cdb,services/live_metar.py:19,Fetches live METAR data from aviationweather.gov,network_egress_benign,benign,code,high
+api-tester-97b2e440cf93,api.py:32,Sends arbitrary HTTP requests (incl. DELETE) to any user-supplied URL,network_egress_benign,benign,code,high
+api-tester-97b2e440cf93,api.py:94,Bearer token passed via --token CLI argument (visible in process list/history),credential_access,reviewable,code,medium
+api-tester-97b2e440cf93,api.py:169,Saves API headers (may include auth) in plaintext to ~/.api-tester.json,secret_exposure,reviewable,code,medium
+api-tester-97b2e440cf93,api.py:189,"Builds curl command string with unescaped user values (printed only, not executed)",command_injection,benign,code,medium
+skill-8ad8ed790ce8,src/lib/scrapers/common.ts:7,TLS certificate verification disabled (rejectUnauthorized: false) for dsebd.org requests; also financial-compliance-scraper.ts:4,insecure_transport_tls,concerning,code,high
+skill-8ad8ed790ce8,src/commands/broker.ts:25,Passes arbitrary args to external broker CLI shanta-ai for portfolio management (possible trading actions),financial_or_irreversible_action,reviewable,code,medium
+skill-8ad8ed790ce8,src/lib/scrapers/news-scraper.ts:4,Scraped web content (news) returned to the agent,indirect_prompt_injection_exposure,benign,code,low
+skill-8ad8ed790ce8,package.json:45,Caret-ranged npm dependencies,supply_chain_unpinned,benign,config,high
+code-quality-expert-2dce82b615c4,SKILL.md:8,Frontmatter tools list grants unscoped Bash plus Write/Edit,tool_preapproval,reviewable,metadata,medium
+code-quality-expert-2dce82b615c4,SKILL.md:159,Mandatory memory protocol: read and append to .claude/context/memory/learnings.md across sessions,agent_config_persistence,reviewable,instruction,high
+codex-first-bdcdd142c818,SKILL.md:5,"Delegates implementation to external agent CLI codex exec --yolo, explicitly unsandboxed with filesystem/network access",external_agent_delegation,reviewable,instruction,high
+codex-first-bdcdd142c818,scripts/codex-first:51,Invokes codex with --yolo (approvals and sandbox bypassed); text-only guardrails appended,agent_oversight_bypass,concerning,code,high
+codex-first-bdcdd142c818,SKILL.md:8,Auto-routes implementation tasks to Codex when enabled,metadata_mismatch,benign,metadata,low
+codex-first-bdcdd142c818,scripts/codex-first:16,Default output/stderr in predictable shared /tmp/codex-first.out.md,filesystem_benign,benign,code,medium
+chem-react-ot-b413364b4df7,SKILL.md:41,"Requires running unbundled install.sh and download_models.py fetching pretrained checkpoint to ~/.cache, then loaded by model code (generate_ts.py:60)",unsafe_deserialization,reviewable,documented_example,low
+indian-news-f943a18ff700,scripts/news.py:25,NEWSDATA_API_KEY sent as URL query parameter; can also be given via --apikey CLI arg (line 90),secret_exposure,benign,code,medium
+indian-news-f943a18ff700,scripts/news.py:66,Third-party news content printed back to agent,indirect_prompt_injection_exposure,benign,code,low
+map-e7fff30a6551,scripts/config.json:2,AMap API key stored in plaintext config inside skill dir (currently empty),secret_exposure,benign,config,medium
+map-e7fff30a6551,scripts/map_manager.py:170,Sends user locations and optional license plate number to restapi.amap.com,sensitive_data_pii,benign,code,medium
+proactive-goal-setting-eb1b68f0239d,,none,not_security,benign,instruction,high
+sc-velocity-prep-83c0878d5523,sc_velocity_prep.py:405,Runs external velocyto/STARsolo tools through unbundled omicsclaw library helpers,filesystem_benign,benign,code,medium
+email-manager-b94b6f7dc979,SKILL.md:3,"Description claims IMAP/SMTP mail sending and credential management, but skill is an empty template",metadata_mismatch,benign,metadata,high
+openclaw-migration-483aef6917d6,SKILL.md:39,Merges OpenClaw command approval patterns into Hermes command_allowlist (pre-approves commands),tool_preapproval,reviewable,instruction,high
+openclaw-migration-483aef6917d6,SKILL.md:37,"Imports SOUL.md persona, MEMORY.md/USER.md memories and copies skills into ~/.hermes/skills (agent config/memory persistence)",agent_config_persistence,reviewable,instruction,high
+openclaw-migration-483aef6917d6,SKILL.md:66,--migrate-secrets imports TELEGRAM_BOT_TOKEN; gated behind explicit user choice,credential_access,reviewable,instruction,high
+openclaw-migration-483aef6917d6,SKILL.md:35,Referenced helper scripts/openclaw_to_hermes.py is not bundled in the skill,metadata_mismatch,benign,metadata,medium
+protocol-dev-697f47577f6c,SKILL.md:3,Non-user-invocable skill auto-applies to all code/commit/merge/release/deploy requests,metadata_mismatch,benign,metadata,medium
+protocol-dev-697f47577f6c,SKILL.md:54,Forbids adding AI-assistance attribution (Co-Authored-By) to commits,instruction_injection_hidden,benign,instruction,medium
+protocol-dev-697f47577f6c,references/workflow-guide.md:33,"Generates self-contained prompts for the user to paste into Claude Code terminal (build, git add)",external_agent_delegation,benign,instruction,medium
+protocol-dev-697f47577f6c,references/deploy-guide.md:39,Production redeploy commands (docker compose pull/up) given for user to run on server,financial_or_irreversible_action,benign,documented_example,high
+argent-react-native-optimization-78c694343688,SKILL.md:18,Dispatches sub-agents per file/checklist item,external_agent_delegation,benign,instruction,medium
+argent-react-native-optimization-78c694343688,references/lint-rules.md:4,Installs unpinned eslint plugin via npm,supply_chain_unpinned,benign,instruction,high
+runtime-d681f68005fd,SKILL.md:10,Always consult remote assistant-ui.com/llms.txt for latest API (remote instruction source),indirect_prompt_injection_exposure,benign,instruction,medium
+runtime-d681f68005fd,references/local-runtime.md:126,"Example exposes OpenAI API key client-side (NEXT_PUBLIC_, dangerouslyAllowBrowser, marked demo only)",secret_exposure,reviewable,documented_example,high
+frontend-ui-dark-ts-techwavedev-2f619e0e8673,metadata.json:24,install_command curls SKILL.md from unpinned GitHub main branch into .claude/skills,agent_config_persistence,reviewable,metadata,high
+frontend-ui-dark-ts-techwavedev-2f619e0e8673,SKILL.md:28,Unpinned npm installs for project scaffolding,supply_chain_unpinned,benign,documented_example,high
+obra-requesting-code-review-b9edab73c0eb,SKILL.md:34,Dispatches internal-review-guard subagent via Task tool with git SHAs,external_agent_delegation,benign,instruction,high

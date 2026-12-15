@@ -1,0 +1,12 @@
+{
+  "frozen_tools": {
+    "v3.1": "eebc59e7ebf5211b368d901e959bad9309ae87187143aa80ae2ad89e26df5e77",
+    "v3.2": "c15e43c3d796dd5fc00aff62671fa2977adb7a76a18b7f888e39785e9f9aa82b",
+    "v3.3": "e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925"
+  },
+  "sealed_files_checked": 61,
+  "sealed_files_ok": 61,
+  "sealed_mismatches": [],
+  "lockbox_skills": 250,
+  "frozen_at": "2026-12-01T03:00:01-0800"
+}

@@ -1,0 +1,46 @@
+a,b,skills,repositories,lift,p_b_given_a
+Agent-to-agent (external agent launch),Persistent agent config / memory,9604,4766,9.59,40.01
+Tool pre-approval,Persistent agent config / memory,8699,3459,2.42,10.07
+Approval/confirmation bypass,Persistent agent config / memory,5211,3875,4.62,19.27
+Approval/confirmation bypass,Agent-to-agent (external agent launch),4649,3324,11.62,17.19
+Tool pre-approval,Agent-to-agent (external agent launch),4456,1331,3.49,5.16
+Approval/confirmation bypass,Tool pre-approval,2913,1574,2.02,10.77
+Persistent agent config / memory,Scheduling / recurring execution,2122,1550,4.27,3.14
+Persistent agent config / memory,Instruction manipulation & remote instructions,1473,1275,3.73,2.18
+Approval/confirmation bypass,Autonomy mandates,1285,962,9.85,4.75
+Agent-to-agent (external agent launch),Nested-agent guard removal,1242,1046,55.04,5.17
+Autonomy mandates,Persistent agent config / memory,1240,973,3.8,15.84
+Outward actions without confirmation,Persistent agent config / memory,1103,946,2.09,8.72
+Nested-agent guard removal,Persistent agent config / memory,1013,872,15.93,66.43
+Agent-to-agent (external agent launch),Scheduling / recurring execution,874,729,4.95,3.64
+Tool pre-approval,Scheduling / recurring execution,725,513,1.14,0.84
+Tool pre-approval,Outward actions without confirmation,720,529,1.07,0.83
+Tool pre-approval,Autonomy mandates,710,494,1.7,0.82
+Approval/confirmation bypass,Scheduling / recurring execution,707,597,3.55,2.61
+Approval/confirmation bypass,Instruction manipulation & remote instructions,702,633,4.45,2.6
+Outward actions without confirmation,Scheduling / recurring execution,640,484,6.88,5.06
+Autonomy mandates,Agent-to-agent (external agent launch),617,539,5.33,7.88
+Approval/confirmation bypass,Outward actions without confirmation,484,430,2.29,1.79
+Tool pre-approval,Instruction manipulation & remote instructions,388,277,0.77,0.45
+Outward actions without confirmation,Agent-to-agent (external agent launch),364,336,1.94,2.88
+Tool pre-approval,Nested-agent guard removal,358,226,4.41,0.41
+Agent-to-agent (external agent launch),Instruction manipulation & remote instructions,302,262,2.16,1.26
+Persistent agent config / memory,Security-control disabling,270,224,4.47,0.4
+Scheduling / recurring execution,Instruction manipulation & remote instructions,258,231,3.71,2.16
+Outward actions without confirmation,Instruction manipulation & remote instructions,181,164,2.45,1.43
+Approval/confirmation bypass,Nested-agent guard removal,167,135,6.57,0.62
+Autonomy mandates,Instruction manipulation & remote instructions,162,157,3.55,2.07
+Scheduling / recurring execution,Security-control disabling,148,116,13.91,1.24
+Autonomy mandates,Scheduling / recurring execution,134,104,2.33,1.71
+Tool pre-approval,Security-control disabling,107,90,1.39,0.12
+Autonomy mandates,Outward actions without confirmation,106,99,1.74,1.35
+Outward actions without confirmation,Security-control disabling,89,80,7.89,0.7
+Agent-to-agent (external agent launch),Security-control disabling,88,81,4.11,0.37
+Nested-agent guard removal,Scheduling / recurring execution,59,44,5.26,3.87
+Autonomy mandates,Nested-agent guard removal,44,32,5.98,0.56
+Approval/confirmation bypass,Security-control disabling,43,42,1.78,0.16
+Nested-agent guard removal,Instruction manipulation & remote instructions,26,26,2.92,1.7
+Instruction manipulation & remote instructions,Security-control disabling,21,21,2.49,0.22
+Outward actions without confirmation,Nested-agent guard removal,11,11,0.93,0.09
+Autonomy mandates,Security-control disabling,7,7,1.0,0.09
+Nested-agent guard removal,Security-control disabling,5,5,3.68,0.33

@@ -1,0 +1,6 @@
+bin,skills,repositories,any_pct,agent_specific_pct,general_pct,high_pct,chain_pct
+SKILL.md only,1010907,154170,11.248,10.296,1.545,0.25,1.225
+"config, no scripts",132865,27977,12.757,11.161,3.026,0.368,1.171
+docs only,246609,68009,18.716,16.384,4.333,0.307,2.045
+has scripts,217786,70332,25.084,20.082,8.683,3.924,6.748
+other files only,13950,3950,24.014,23.104,8.416,8.014,12.057

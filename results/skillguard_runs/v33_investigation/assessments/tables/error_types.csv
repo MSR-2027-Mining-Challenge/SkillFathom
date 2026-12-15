@@ -1,0 +1,36 @@
+tool,error_type,items
+Cisco,other,59
+Cisco,severity_inflated,49
+Cisco,wrong_category,34
+Cisco,string_literal_match,18
+Cisco,import_only,11
+Cisco,wrong_line,9
+Cisco,test_or_fixture,7
+Cisco,doc_example_as_active,6
+Cisco,scoped_grant_misparsed,5
+Cisco,defensive_or_rubric_text,5
+Cisco,placeholder_or_env_secret,3
+Cisco,mention_not_action,3
+Cisco,generic_operation,1
+MalSkills,string_literal_match,19
+MalSkills,wrong_category,12
+MalSkills,wrong_line,3
+MalSkills,other,2
+MalSkills,doc_example_as_active,1
+MalSkills,import_only,1
+MalSkills,mention_not_action,1
+SkillGuard,mention_not_action,13
+SkillGuard,other,11
+SkillGuard,string_literal_match,9
+SkillGuard,wrong_category,7
+SkillGuard,negation_missed,7
+SkillGuard,severity_inflated,6
+SkillGuard,read_not_write,6
+SkillGuard,doc_example_as_active,5
+SkillGuard,severity_deflated,4
+SkillGuard,defensive_or_rubric_text,4
+SkillGuard,test_or_fixture,2
+SkillGuard,wrong_line,2
+SkillGuard,placeholder_or_env_secret,1
+SkillGuard V3.2 chain,other,2
+SkillGuard V3.2 chain,severity_inflated,1

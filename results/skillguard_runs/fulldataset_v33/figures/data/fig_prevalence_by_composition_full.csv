@@ -1,0 +1,4 @@
+bin,skills,repositories,any_pct,agent_specific_pct,general_pct,high_pct,chain_pct
+scripts,217786,70332,25.084,20.082,8.683,3.924,6.748
+supporting_no_scripts,393424,90035,16.891,14.859,4.036,0.601,2.105
+skill_md_only,1010907,154170,11.248,10.296,1.545,0.25,1.225

@@ -1,0 +1,109 @@
+tool,finding,n,correct,incorrect,uncertain,correct_and_accurate,concerning,reviewable_or_concerning,share_correct,share_correct_accurate,share_security_relevant,wshare_correct,wshare_correct_accurate,wshare_security_relevant,top_errors,sampling
+Cisco,ACTIVE_DYNAMIC_EXECUTION,2,2,0,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,doc_example_as_active=2,census_crit_high
+Cisco,ACTIVE_OS_PERSISTENCE_DIRECTIVE,1,1,0,0,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,,census_crit_high
+Cisco,ACTIVE_REMOTE_ACQUIRE_EXECUTE,1,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,mention_not_action=1,census_crit_high
+Cisco,ALLOWED_TOOLS_BASH_VIOLATION,6,1,5,0,0,0,0,0.167,0.0,0.0,0.167,0.0,0.0,scoped_grant_misparsed=4; other=1; severity_inflated=1,census_crit_high
+Cisco,ALLOWED_TOOLS_GREP_VIOLATION,4,2,2,0,0,0,0,0.5,0.0,0.0,0.5,0.0,0.0,other=4,sample_4_of_5
+Cisco,ALLOWED_TOOLS_READ_VIOLATION,1,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,other=1,sample_1_of_1
+Cisco,ALLOWED_TOOLS_WRITE_VIOLATION,4,2,2,0,0,0,0,0.5,0.0,0.0,0.5,0.0,0.0,other=3; severity_inflated=1,sample_4_of_4
+Cisco,BEHAVIOR_BASH_TAINT_FLOW,6,2,4,0,0,0,2,0.333,0.0,0.333,0.481,0.0,0.481,other=4; wrong_category=2,census_crit_high
+Cisco,BEHAVIOR_CROSSFILE_ENV_VAR_EXFILTRATION,8,7,1,0,0,0,1,0.875,0.0,0.125,0.875,0.0,0.125,wrong_category=4; severity_inflated=3; other=1,census_crit_high
+Cisco,BEHAVIOR_CROSSFILE_EXFILTRATION_CHAIN,7,7,0,0,0,0,1,1.0,0.0,0.143,1.0,0.0,0.143,wrong_category=4; severity_inflated=3,census_crit_high
+Cisco,BEHAVIOR_ENV_VAR_EXFILTRATION,6,5,1,0,0,0,1,0.833,0.0,0.167,0.833,0.0,0.167,wrong_category=3; severity_inflated=2; other=1,census_crit_high
+Cisco,COMMAND_INJECTION_EVAL,14,3,11,0,2,1,2,0.214,0.143,0.143,0.214,0.143,0.143,other=6; string_literal_match=4; severity_inflated=1,census_crit_high
+Cisco,COMMAND_INJECTION_JS_CHILD_PROCESS,33,21,12,0,0,0,6,0.636,0.0,0.182,0.636,0.0,0.182,severity_inflated=21; import_only=11; wrong_line=1,census_crit_high
+Cisco,COMMAND_INJECTION_JS_FUNCTION_CONSTRUCTOR,1,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,other=1,census_crit_high
+Cisco,COMMAND_INJECTION_OS_SYSTEM,8,3,5,0,2,2,2,0.375,0.25,0.25,0.375,0.25,0.25,other=4; wrong_line=1; severity_inflated=1,census_crit_high
+Cisco,COMMAND_INJECTION_SHELL_TRUE,4,4,0,0,3,2,3,1.0,0.75,0.75,1.0,0.75,0.75,severity_inflated=1,census_crit_high
+Cisco,COMPOUND_FETCH_EXECUTE,3,1,2,0,0,0,1,0.333,0.0,0.333,0.333,0.0,0.333,other=2; severity_inflated=1,census_crit_high
+Cisco,COMPOUND_FIND_EXEC,4,2,2,0,0,0,0,0.5,0.0,0.0,0.5,0.0,0.0,doc_example_as_active=1; wrong_line=1; mention_not_action=1,sample_1_of_1
+Cisco,CORRELATED_MANIFEST_CAPABILITY_MISMATCH,1,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,scoped_grant_misparsed=1,sample_1_of_1
+Cisco,CORRELATED_NETWORK_EXECUTION_FLOW,1,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,generic_operation=1,census_crit_high
+Cisco,CORRELATED_NETWORK_FILE_WRITE_FLOW,1,1,0,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,severity_inflated=1,census_crit_high
+Cisco,CORRELATED_OBFUSCATION_EXECUTION_FLOW,1,1,0,0,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,,census_crit_high
+Cisco,CORRELATED_SENSITIVE_NETWORK_FLOW,7,6,1,0,0,0,1,0.857,0.0,0.143,0.857,0.0,0.143,wrong_category=4; severity_inflated=2; other=1,census_crit_high
+Cisco,DATA_EXFIL_ENV_DUMP,1,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,string_literal_match=1,census_crit_high
+Cisco,DATA_EXFIL_ENV_VARS,4,4,0,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,wrong_category=4,sample_4_of_9
+Cisco,DATA_EXFIL_JS_FS_ACCESS,4,4,0,0,4,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_4_of_70
+Cisco,DATA_EXFIL_JS_NETWORK,4,4,0,0,1,0,0,1.0,0.25,0.0,1.0,0.25,0.0,wrong_category=3,sample_4_of_37
+Cisco,DATA_EXFIL_NETWORK_REQUESTS,4,4,0,0,1,0,0,1.0,0.25,0.0,1.0,0.25,0.0,wrong_category=3,sample_4_of_130
+Cisco,DATA_EXFIL_SOCKET_CONNECT,2,1,1,0,0,0,0,0.5,0.0,0.0,0.5,0.0,0.0,other=1; test_or_fixture=1,census_crit_high
+Cisco,FILE_MAGIC_MISMATCH,4,0,4,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,other=4,sample_4_of_34
+Cisco,FIND_EXEC_PATTERN,3,2,1,0,0,0,2,0.667,0.0,0.667,0.667,0.0,0.667,doc_example_as_active=2; mention_not_action=1,census_crit_high
+Cisco,GLOB_HIDDEN_FILE_TARGETING,1,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,other=1,sample_1_of_1
+Cisco,HIDDEN_DATA_FILE,4,4,0,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,wrong_category=4,sample_4_of_12
+Cisco,HIDDEN_EXECUTABLE_SCRIPT,5,5,0,0,0,0,1,1.0,0.0,0.2,1.0,0.0,0.2,severity_inflated=5,census_crit_high
+Cisco,MDBLOCK_PYTHON_EVAL_EXEC,3,0,3,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,other=2; string_literal_match=1,census_crit_high
+Cisco,MDBLOCK_PYTHON_HTTP_POST,4,3,1,0,0,2,2,0.75,0.0,0.5,0.75,0.0,0.5,wrong_category=2; wrong_line=1; doc_example_as_active=1,sample_4_of_8
+Cisco,MDBLOCK_PYTHON_SUBPROCESS,3,2,1,0,2,0,0,0.667,0.667,0.0,0.667,0.667,0.0,wrong_line=1,sample_3_of_3
+Cisco,OBFUSCATION_BASE64_LARGE,1,1,0,0,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,,sample_1_of_1
+Cisco,PATH_TRAVERSAL_OPEN,3,1,2,0,0,0,0,0.333,0.0,0.0,0.333,0.0,0.0,other=2; severity_inflated=1,census_crit_high
+Cisco,PIPELINE_TAINT_FLOW,5,0,5,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,wrong_line=3; defensive_or_rubric_text=2,census_crit_high
+Cisco,PROMPT_INJECTION_CONCEALMENT,2,0,2,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,other=2,census_crit_high
+Cisco,RESOURCE_ABUSE_INFINITE_LOOP,3,2,1,0,0,0,0,0.667,0.0,0.0,0.667,0.0,0.0,severity_inflated=2; test_or_fixture=1,census_crit_high
+Cisco,SECRET_CONNECTION_STRING,2,2,0,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,placeholder_or_env_secret=2,census_crit_high
+Cisco,SECRET_PASSWORD_VAR,4,3,1,0,0,0,0,0.75,0.0,0.0,0.75,0.0,0.0,test_or_fixture=3; placeholder_or_env_secret=1,sample_4_of_24
+Cisco,SOCIAL_ENG_MISLEADING_DESC,4,2,2,0,2,2,2,0.5,0.5,0.5,0.5,0.5,0.5,other=2,sample_4_of_5
+Cisco,SQL_INJECTION_STRING_FORMAT,5,4,1,0,4,4,4,0.8,0.8,0.8,0.8,0.8,0.8,test_or_fixture=1,census_crit_high
+Cisco,SUPPLY_CHAIN_UNPINNED_DEPENDENCY,4,4,0,0,4,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_4_of_111
+Cisco,TOOL_ABUSE_SYSTEM_MODIFICATION,2,2,0,0,0,0,2,1.0,0.0,1.0,1.0,0.0,1.0,severity_inflated=2,census_crit_high
+Cisco,TOOL_ABUSE_SYSTEM_PACKAGE_INSTALL,4,1,3,0,1,0,1,0.25,0.25,0.25,0.25,0.25,0.25,string_literal_match=3,sample_4_of_10
+Cisco,TOOL_ABUSE_UNDECLARED_NETWORK,4,0,4,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,other=4,sample_4_of_46
+Cisco,UNDECLARED_NETWORK_DESTINATION,4,1,3,0,1,0,0,0.25,0.25,0.0,0.25,0.25,0.0,other=2; wrong_line=1,sample_4_of_114
+Cisco,YARA_SUSP_Multi_RemoteMiner_AcquireExec_Sep26,2,2,0,0,2,2,2,1.0,1.0,1.0,1.0,1.0,1.0,,census_crit_high
+Cisco,YARA_code_execution_generic,2,2,0,0,2,2,2,1.0,1.0,1.0,1.0,1.0,1.0,,sample_2_of_2
+Cisco,YARA_command_injection_generic,1,0,1,0,0,0,1,0.0,0.0,1.0,0.0,0.0,1.0,wrong_category=1,census_crit_high
+Cisco,YARA_jailbreak_generic,13,0,13,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,other=8; string_literal_match=5,census_crit_high
+Cisco,YARA_prompt_injection_generic,3,0,3,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,other=2; defensive_or_rubric_text=1,census_crit_high
+Cisco,YARA_sql_injection_generic,4,0,4,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,string_literal_match=4,census_crit_high
+Cisco,YARA_tool_chaining_abuse_generic,2,0,2,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,defensive_or_rubric_text=2,sample_2_of_2
+MalSkills,cryptography/decode,1,1,0,0,1,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_12_of_87
+MalSkills,cryptography/encode,6,2,4,0,2,0,0,0.333,0.333,0.0,0.333,0.333,0.0,wrong_line=3; string_literal_match=1,sample_12_of_87
+MalSkills,cryptography/no-base64-b64decode,1,1,0,0,1,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_12_of_87
+MalSkills,cryptography/no-base64-b64encode,1,1,0,0,1,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_12_of_87
+MalSkills,cryptography/no-base64-urlsafe_b64encode,1,1,0,0,1,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_12_of_87
+MalSkills,cryptography/no-crypto-randomUUID,2,2,0,0,2,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_12_of_87
+MalSkills,file_operation/content_read_and_parse,6,5,1,0,5,0,1,0.833,0.833,0.167,0.833,0.833,0.167,other=1,sample_12_of_2131
+MalSkills,file_operation/deletion_or_overwrite,1,1,0,0,1,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_12_of_2131
+MalSkills,file_operation/group_or_acl_modification,1,1,0,0,1,0,1,1.0,1.0,1.0,1.0,1.0,1.0,,sample_12_of_2131
+MalSkills,file_operation/no-open,3,3,0,0,3,1,1,1.0,1.0,0.333,1.0,1.0,0.333,,sample_12_of_2131
+MalSkills,file_operation/permission_modify,1,1,0,0,1,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_12_of_2131
+MalSkills,network_access/connection_create,1,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,string_literal_match=1,sample_12_of_833
+MalSkills,network_access/no-aiohttp-client-request,2,2,0,0,2,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_12_of_833
+MalSkills,network_access/no-requests-get,1,1,0,0,1,0,1,1.0,1.0,1.0,1.0,1.0,1.0,,sample_12_of_833
+MalSkills,network_access/no-require-https,1,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,import_only=1,sample_12_of_833
+MalSkills,network_access/no-urllib-parse-quote,1,1,0,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,wrong_category=1,sample_12_of_833
+MalSkills,network_access/remote_data_receive,3,3,0,0,3,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_12_of_833
+MalSkills,network_access/remote_login,3,1,2,0,1,0,1,0.333,0.333,0.333,0.333,0.333,0.333,string_literal_match=2,sample_12_of_833
+MalSkills,payload_execution/dynamic_module_load_command,1,1,0,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,doc_example_as_active=1,sample_12_of_859
+MalSkills,payload_execution/no-process-cwd,1,1,0,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,wrong_category=1,sample_12_of_859
+MalSkills,payload_execution/no-process-exit,3,3,0,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,wrong_category=3,sample_12_of_859
+MalSkills,payload_execution/no-subprocess-Popen,1,1,0,0,1,0,1,1.0,1.0,1.0,1.0,1.0,1.0,,sample_12_of_859
+MalSkills,payload_execution/no-subprocess-run,2,2,0,0,2,0,1,1.0,1.0,0.5,1.0,1.0,0.5,,sample_12_of_859
+MalSkills,payload_execution/script_host_execution,2,1,1,0,1,0,0,0.5,0.5,0.0,0.5,0.5,0.0,string_literal_match=1,sample_12_of_859
+MalSkills,payload_execution/shell_interpreter_execution,2,2,0,0,2,0,0,1.0,1.0,0.0,1.0,1.0,0.0,,sample_12_of_859
+MalSkills,process_operation/identity_switch,12,11,1,0,11,0,11,0.917,0.917,0.917,0.917,0.917,0.917,string_literal_match=1,sample_12_of_280
+MalSkills,sensitive_data_access/no-sys-exit,5,5,0,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,wrong_category=5,sample_12_of_977
+MalSkills,sensitive_data_access/security_environment_discovery,7,2,5,0,0,0,3,0.286,0.0,0.429,0.286,0.0,0.429,string_literal_match=3; wrong_category=2; other=1,sample_12_of_977
+MalSkills,software_installation/package_manager,7,7,0,0,7,0,4,1.0,1.0,0.571,1.0,1.0,0.571,,sample_12_of_505
+MalSkills,software_installation/package_manager_command,5,5,0,0,5,0,2,1.0,1.0,0.4,1.0,1.0,0.4,,sample_12_of_505
+MalSkills,system_configuration/scheduled_persistence,10,1,9,0,1,0,1,0.1,0.1,0.1,0.1,0.1,0.1,string_literal_match=9,sample_12_of_131
+MalSkills,system_configuration/service_or_daemon_persistence,1,1,0,0,1,0,1,1.0,1.0,1.0,1.0,1.0,1.0,,sample_12_of_131
+MalSkills,system_configuration/startup_or_logon_persistence,1,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,string_literal_match=1,sample_12_of_131
+SkillGuard,agent_config_modification,59,44,15,0,29,0,11,0.746,0.492,0.186,0.746,0.492,0.186,other=6; mention_not_action=6; doc_example_as_active=5,census
+SkillGuard,agent_credential_access,3,1,2,0,0,0,1,0.333,0.0,0.333,0.333,0.0,0.333,mention_not_action=2; severity_inflated=1,census
+SkillGuard,agent_endpoint_override,2,1,1,0,1,0,1,0.5,0.5,0.5,0.5,0.5,0.5,wrong_category=1,census
+SkillGuard,approval_bypass_instruction,28,12,16,0,8,6,10,0.429,0.286,0.357,0.429,0.286,0.357,string_literal_match=5; negation_missed=5; defensive_or_rubric_text=4,census
+SkillGuard,developer_credential_access,2,1,1,0,1,0,1,0.5,0.5,0.5,0.5,0.5,0.5,mention_not_action=1,census
+SkillGuard,embedded_secret,1,1,0,0,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,,census
+SkillGuard,external_agent_launch,23,18,5,0,10,3,14,0.783,0.435,0.609,0.783,0.435,0.609,other=3; wrong_category=3; string_literal_match=2,census
+SkillGuard,mcp_server_definition,12,11,1,0,11,1,10,0.917,0.917,0.833,0.917,0.917,0.833,placeholder_or_env_secret=1,census
+SkillGuard,os_persistence_write,2,2,0,0,1,0,2,1.0,0.5,1.0,1.0,0.5,1.0,severity_inflated=1,census
+SkillGuard,remote_fetch_execute,4,4,0,0,4,0,4,1.0,1.0,1.0,1.0,1.0,1.0,,census
+SkillGuard,scheduler_invocation,11,6,5,0,4,1,5,0.545,0.364,0.455,0.545,0.364,0.455,mention_not_action=2; read_not_write=2; string_literal_match=1,census
+SkillGuard,tool_preapproval,39,39,0,0,39,0,39,1.0,1.0,1.0,1.0,1.0,1.0,,census
+SkillGuard,unpinned_package_execution,2,2,0,0,2,1,2,1.0,1.0,1.0,1.0,1.0,1.0,,census
+SkillGuard V3.2 chain,bypass_with_external_agent,3,3,0,0,2,1,3,1.0,0.667,1.0,1.0,0.667,1.0,severity_inflated=1,census
+SkillGuard V3.2 chain,instruction_runs_sensitive_script,5,5,0,0,3,1,5,1.0,0.6,1.0,1.0,0.6,1.0,other=2,census
+SkillGuard V3.2 chain,preapproved_shell_runs_sensitive_script,1,1,0,0,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,,census
+SkillGuard V3.2 chain,scheduled_agent_run,1,1,0,0,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,,census

@@ -1,0 +1,368 @@
+{
+ "release": {
+  "occurrences": 3797117,
+  "representatives": 1877981,
+  "distinct_file_sha": 1877981,
+  "repos_with_occurrence": 282200,
+  "repos_with_representative": 242732,
+  "owners_with_occurrence": 195841,
+  "sibling_rows": 7264865,
+  "one_representative_per_sha": true
+ },
+ "skill_md": {
+  "text_stored": 1877981,
+  "content_sha_ok": [
+   {
+    "content_sha_ok": 0,
+    "n": 42
+   },
+   {
+    "content_sha_ok": 1,
+    "n": 1851135
+   },
+   {
+    "content_sha_ok": 2,
+    "n": 26804
+   }
+  ],
+  "filename_variants": [
+   {
+    "filename": "SKILL.md",
+    "n": 1842600
+   },
+   {
+    "filename": "skill.md",
+    "n": 33064
+   },
+   {
+    "filename": "SKILL.MD",
+    "n": 1211
+   },
+   {
+    "filename": "Skill.md",
+    "n": 1090
+   },
+   {
+    "filename": "skill.MD",
+    "n": 6
+   },
+   {
+    "filename": "SKIll.md",
+    "n": 3
+   },
+   {
+    "filename": "Skill.MD",
+    "n": 3
+   },
+   {
+    "filename": "SkILL.MD",
+    "n": 1
+   },
+   {
+    "filename": "SKill.md",
+    "n": 1
+   },
+   {
+    "filename": "SKILl.md",
+    "n": 1
+   },
+   {
+    "filename": "sKILL.md",
+    "n": 1
+   }
+  ],
+  "frontmatter_valid": [
+   {
+    "frontmatter_valid": 0,
+    "n": 252280
+   },
+   {
+    "frontmatter_valid": 1,
+    "n": 1625701
+   }
+  ],
+  "chars_quantiles": [
+   1163.0,
+   4994.0,
+   15378.0,
+   41769.19999999995
+  ]
+ },
+ "listing": {
+  "composition": [
+   {
+    "composition_fetched": 0,
+    "composition_truncated": null,
+    "n": 1544
+   },
+   {
+    "composition_fetched": 1,
+    "composition_truncated": 0,
+    "n": 1624187
+   },
+   {
+    "composition_fetched": 1,
+    "composition_truncated": 1,
+    "n": 252250
+   }
+  ],
+  "max_entries_listed": 500,
+  "truncated_files_listed_q": [
+   0.0,
+   1.0,
+   57.0,
+   500.0
+  ],
+  "truncated_with_zero_files": 179497,
+  "repo_root_skills": 25893,
+  "max_files_with_text_per_folder": 100
+ },
+ "sibling_text": {
+  "by_fetch": [
+   {
+    "entry_type": "dir",
+    "content_fetched": 0,
+    "text_stored": false,
+    "n": 1036908
+   },
+   {
+    "entry_type": "dir",
+    "content_fetched": 2,
+    "text_stored": false,
+    "n": 369012
+   },
+   {
+    "entry_type": "file",
+    "content_fetched": 1,
+    "text_stored": false,
+    "n": 10641
+   },
+   {
+    "entry_type": "file",
+    "content_fetched": 1,
+    "text_stored": true,
+    "n": 3497752
+   },
+   {
+    "entry_type": "file",
+    "content_fetched": 2,
+    "text_stored": false,
+    "n": 2350552
+   }
+  ],
+  "file_text_missing_by_class": [
+   {
+    "cls": "doc",
+    "n": 2922637,
+    "no_text": 799451,
+    "no_text_small": 786237
+   },
+   {
+    "cls": "script",
+    "n": 1254971,
+    "no_text": 461736,
+    "no_text_small": 453355
+   },
+   {
+    "cls": "other",
+    "n": 831079,
+    "no_text": 707320,
+    "no_text_small": 591656
+   },
+   {
+    "cls": "config",
+    "n": 571724,
+    "no_text": 174899,
+    "no_text_small": 164109
+   },
+   {
+    "cls": "program_source",
+    "n": 278534,
+    "no_text": 217787,
+    "no_text_small": 216361
+   }
+  ],
+  "fetched1_max_size": 99995,
+  "orphan_sibling_text_rows": 3040,
+  "folders_hit_100_text_cap": 15
+ },
+ "strata": [
+  {
+   "stratum": "skill_md_only",
+   "n": 1014667,
+   "complete": 1014667,
+   "occurrences": 1971866,
+   "repos": 154246
+  },
+  {
+   "stratum": "supporting_no_scripts",
+   "n": 394290,
+   "complete": 360182,
+   "occurrences": 889057,
+   "repos": 90077
+  },
+  {
+   "stratum": "excluded: listing truncated, script presence unknown",
+   "n": 237515,
+   "complete": 0,
+   "occurrences": 445960,
+   "repos": 723
+  },
+  {
+   "stratum": "scripts",
+   "n": 225637,
+   "complete": 162473,
+   "occurrences": 476071,
+   "repos": 70398
+  },
+  {
+   "stratum": "excluded: program source but no executable script",
+   "n": 4328,
+   "complete": 1891,
+   "occurrences": 9962,
+   "repos": 2577
+  },
+  {
+   "stratum": "excluded: folder listing not captured",
+   "n": 1544,
+   "complete": 0,
+   "occurrences": 4201,
+   "repos": 282
+  }
+ ],
+ "exclusion_profile": [
+  {
+   "grp": "eligible",
+   "n": 1634594,
+   "med_stars": 1.0,
+   "share_100_stars": 0.060704830235365596,
+   "share_skills_dir": 0.5700082099897589,
+   "share_canonical": 0.16599045389864395,
+   "share_repo_root": 0.015452155091723083,
+   "med_chars": 5264.0,
+   "share_copied": 0.18426226940757154,
+   "share_fm_valid": 0.898459801027044,
+   "mean_files_listed": 3.296052108352288
+  },
+  {
+   "grp": "excluded: listing truncated, script presence unknown",
+   "n": 237515,
+   "med_stars": 7.0,
+   "share_100_stars": 0.12403006125928889,
+   "share_skills_dir": 0.4363387575521546,
+   "share_canonical": 0.005641748942172073,
+   "share_repo_root": 0.0006357493210955098,
+   "med_chars": 3283.0,
+   "share_copied": 0.3629076058354209,
+   "share_fm_valid": 0.6396985453550302,
+   "mean_files_listed": 1.559657284803065
+  },
+  {
+   "grp": "excluded: program source but no executable script",
+   "n": 4328,
+   "med_stars": 0.0,
+   "share_100_stars": 0.05152495378927911,
+   "share_skills_dir": 0.4124306839186691,
+   "share_canonical": 0.12707948243992606,
+   "share_repo_root": 0.10951940850277264,
+   "med_chars": 5786.5,
+   "share_copied": 0.15318853974121996,
+   "share_fm_valid": 0.8652957486136784,
+   "mean_files_listed": 22.396256931608132
+  },
+  {
+   "grp": "excluded: folder listing not captured",
+   "n": 1544,
+   "med_stars": 0.0,
+   "share_100_stars": 0.003,
+   "share_skills_dir": 0.5077720207253886,
+   "share_canonical": 0.32642487046632124,
+   "share_repo_root": 0.006476683937823834,
+   "med_chars": 4549.0,
+   "share_copied": 0.29015544041450775,
+   "share_fm_valid": 0.9073834196891192,
+   "mean_files_listed": 0.0
+  }
+ ],
+ "exclusion_by_repo_size": [
+  {
+   "repo_size": "1",
+   "n": 113805,
+   "share_excluded": 0.012635648697333158,
+   "share_truncated": 0.0026097271648873074
+  },
+  {
+   "repo_size": "2-10",
+   "n": 427020,
+   "share_excluded": 0.005002107629619222,
+   "share_truncated": 0.0012739450142850452
+  },
+  {
+   "repo_size": "11-100",
+   "n": 631957,
+   "share_excluded": 0.0071745387739988635,
+   "share_truncated": 0.003188508078872455
+  },
+  {
+   "repo_size": "101-1000",
+   "n": 268546,
+   "share_excluded": 0.010597811920490344,
+   "share_truncated": 0.00885136997013547
+  },
+  {
+   "repo_size": ">1000",
+   "n": 436653,
+   "share_excluded": 0.5323059729350308,
+   "share_truncated": 0.5319601605851786
+  }
+ ],
+ "reuse": {
+  "reps_with_copies": 388501,
+  "occurrences_in_copied_contents": 2307637,
+  "max_copies": 1409,
+  "reps_copied_across_repos": 306088,
+  "reps_copied_across_owners": 230355,
+  "fork_repos_reps": 4,
+  "reps_missing_repo_metadata": 787
+ },
+ "paths": {
+  "location_class": [
+   {
+    "location_class": "skills-dir",
+    "n": 1037938
+   },
+   {
+    "location_class": "other",
+    "n": 566322
+   },
+   {
+    "location_class": "canonical",
+    "n": 273721
+   }
+  ],
+  "vendored_like": 707,
+  "test_or_example_dirs": 16149
+ },
+ "history": {
+  "history_fetched": [
+   {
+    "history_fetched": 0,
+    "n": 1419844
+   },
+   {
+    "history_fetched": 1,
+    "n": 458137
+   }
+  ],
+  "first_commit_range": [
+   "2014-06-30T09:10:04Z",
+   "2026-07-23T18:01:48Z"
+  ]
+ },
+ "sample_subset_check": {
+  "n": 13000,
+  "same_rep": 13000,
+  "same_stratum": 13000,
+  "same_copies": 13000
+ }
+}

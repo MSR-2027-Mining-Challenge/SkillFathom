@@ -1,0 +1,8 @@
+bucket,skills,pct_of_flagged
+prose/metadata,141547,60.29
+examples/config,50206,21.38
+prose/metadata + examples/config,24110,10.27
+code,8728,3.72
+code + prose/metadata,3803,1.62
+code + examples/config,3740,1.59
+code + prose/metadata + examples/config,2659,1.13

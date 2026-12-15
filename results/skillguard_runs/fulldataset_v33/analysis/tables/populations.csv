@@ -1,0 +1,9 @@
+population,skills,repositories,occurrences,flagged
+all_representatives,1877981,242732,3797117,261817
+scanned_ok,1877979,242731,3797115,261817
+eligible,1634592,240989,3336992,240481
+primary,1622117,240911,3322179,234793
+excluded_noncorpus,241629,3565,458304,20573
+research_corpus,14233,230,16632,6451
+security_tooling_in_primary,22892,281,40890,3336
+sample13k_primary,11220,7883,26664,1537

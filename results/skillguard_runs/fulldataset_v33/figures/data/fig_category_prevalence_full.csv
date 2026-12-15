@@ -1,0 +1,11 @@
+category,label,skills,pct,ci_low,ci_high,pct_occurrence_weighted,pct_repo_weighted,repositories,findings,high_priority_findings,top_repo_share_pct,top10_repo_share_pct,pct_scripts,pct_supporting_no_scripts,pct_skill_md_only,agent_specific
+T10,Malware indicators,949,0.059,0.049,0.069,0.093,0.041,417,2514,392,4.3,21.1,0.166,0.066,0.032,False
+T5,Data egress,1388,0.086,0.076,0.096,0.106,0.081,784,3807,0,2.2,11.7,0.233,0.112,0.044,False
+T7,Supply chain,5511,0.34,0.312,0.374,0.417,0.566,3655,12112,6,3.2,10.1,0.727,0.589,0.159,False
+T9,System integrity & privilege,8417,0.519,0.479,0.56,0.687,0.624,4276,24374,693,1.3,9.4,1.864,0.564,0.212,False
+T1,Instruction & context manipulation,9467,0.584,0.551,0.62,0.524,1.193,6187,11098,1245,1.1,6.0,0.857,0.989,0.367,True
+T6,Code execution,19510,1.203,1.149,1.26,1.362,1.837,10446,34720,2352,0.9,4.4,2.773,1.71,0.667,False
+T4,Credentials & sensitive data,21132,1.303,1.235,1.368,1.487,1.785,11461,50054,5185,1.2,5.5,4.087,1.658,0.565,False
+T8,Composition (chains),35085,2.163,2.026,2.321,2.171,2.584,14736,0,0,1.7,7.7,6.644,2.1,1.222,False
+T3,Agent environment & persistence,77459,4.775,4.608,4.938,5.017,7.011,36806,224314,4055,0.6,3.2,10.24,5.985,3.127,True
+T2,Autonomy & oversight,143225,8.83,8.404,9.337,8.621,9.33,43568,261363,4997,1.6,5.7,12.69,9.99,7.546,True

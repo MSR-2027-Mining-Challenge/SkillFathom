@@ -234,3 +234,42 @@ data/sample/*.zip
 
 # Cisco scanner runs: exported (untrusted) skill files and reports, never commit
 results/cisco_dataset_runs/
+
+# Local archives (e.g. zipped copies of result folders); never commit
+*.zip
+
+# SkillGuard runs: only derived tables, reports, manifests and scripts are tracked.
+# Kept local: raw untrusted skill exports and raw Cisco reports of the held-out sets,
+# per-skill raw JSON (contains absolute local paths; every value is in the run's CSV tables),
+# executed-notebook copies (local paths; settings are recorded in run_main1000.py and the run log),
+# and the blind-review answer key.
+results/skillguard_runs/heldout/*/H1_random/
+results/skillguard_runs/heldout/*/H2_enriched/
+results/skillguard_runs/heldout/*/R100/
+results/skillguard_runs/heldout/*/cisco/
+results/skillguard_runs/heldout/*/cisco_scan.log
+results/skillguard_runs/**/raw/
+results/skillguard_runs/**/raw_v2/
+results/skillguard_runs/**/raw_v3/
+results/skillguard_runs/main1000/provenance/
+results/skillguard_runs/main1000/main_run_stdout.txt
+results/skillguard_runs/**/review_key_DO_NOT_OPEN_BEFORE_LABELING.csv
+
+# Unredacted originals of files whose absolute local paths were made repo-relative
+results/skillguard_runs/**/local_unredacted/
+
+# next 1,000-skill experiment (seed 2031): local-only artifacts (skill content / absolute paths)
+results/malskills_corpus/
+results/skillguard_runs/next1000/cisco_atr/*/raw/
+results/skillguard_runs/next1000/provenance/
+# notebook-01 report folders of the seed-2031 batches contain item-level results for lockbox skills
+results/reports/agent_skills_sample/*next1000-seed2031-batch*/
+# Lockbox (LOCKBOX_POLICY.md): item-level outputs of the 250 lockbox skills stay local.
+# Only the checksum files are tracked, so later tampering or early edits remain detectable.
+results/skillguard_runs/next1000/**/sealed/*
+!results/skillguard_runs/next1000/**/sealed/SHA256SUMS
+
+# Full GitSkills release (Parquet mirror), work DBs and full-dataset scan outputs (local only)
+data/full/
+*.duckdb
+*.duckdb.wal

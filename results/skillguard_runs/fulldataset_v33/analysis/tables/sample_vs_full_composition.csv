@@ -1,0 +1,11 @@
+variable,value,full_pct,sample_pct
+stratum,scripts,13.426,12.103
+stratum,skill_md_only,62.32,64.483
+stratum,supporting_no_scripts,24.254,23.414
+location_class,canonical,16.724,15.597
+location_class,other,25.888,24.528
+location_class,skills-dir,57.388,59.875
+mega_repo (>1000 reps),True,12.0,18.119
+folder_complete,True,94.114,94.394
+copied (copies>1),True,18.529,24.991
+security_tooling,True,1.411,1.497

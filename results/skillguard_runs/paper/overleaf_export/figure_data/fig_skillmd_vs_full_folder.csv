@@ -1,0 +1,9 @@
+element,macro,raw,label,source
+"Cisco, initial 1k default analyzers SKILL.md only (restricted-scope scan)",\InitialCiscoSkillMdDefaultPct,1.65,1.7,
+"Cisco, initial 1k default analyzers full folder",\InitialCiscoFullFolderDefaultPct,8.21,8.2,
+"Cisco, initial 1k + behavioral analyzer SKILL.md only (restricted-scope scan)",\InitialCiscoSkillMdBehavioralPct,2.55,2.6,
+"Cisco, initial 1k + behavioral analyzer full folder",\InitialCiscoFullFolderBehavioralPct,9.63,9.6,
+"Cisco, extended 1k* SKILL.md only (restricted-scope scan)",\ExtendedCiscoSkillMdDefaultPct,1.92,1.9,
+"Cisco, extended 1k* full folder",\ExtendedCiscoFullFolderBehavioralPct,8.03,8.0,
+"SkillFathom, full release SKILL.md only (estimated from evidence locations)",\FullPrimarySkillMdOnlyFlagPct,11.9619608203354,12.0,
+"SkillFathom, full release full folder",\FullPrimaryReviewablePct,14.474479954281966,14.5,

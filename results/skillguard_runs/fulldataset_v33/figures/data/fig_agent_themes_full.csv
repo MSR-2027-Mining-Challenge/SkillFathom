@@ -1,0 +1,11 @@
+theme,capabilities,skills,pct,ci_low,ci_high,repositories,high_priority_skills_pct,with_any_other_theme_pct
+Security-control disabling,security_control_disable,1447,0.089,0.083,0.096,1123,7.6,40.1
+Nested-agent guard removal,agent_env_marker_removal,1525,0.094,0.088,0.1,1249,73.8,91.1
+Autonomy mandates,autonomy_mandate,7826,0.482,0.452,0.518,5510,3.3,38.0
+Instruction manipulation & remote instructions,activation_manipulation;remote_instruction_loading;suspicious_agent_instruction,9467,0.584,0.551,0.62,6187,13.9,27.6
+Scheduling / recurring execution,os_persistence_write;scheduler_invocation,11928,0.735,0.686,0.797,6500,15.6,33.4
+Outward actions without confirmation,outward_action_code,12649,0.78,0.739,0.825,7903,7.6,22.1
+Agent-to-agent (external agent launch),external_agent_launch,24003,1.48,1.409,1.552,12415,26.1,59.4
+Approval/confirmation bypass,approval_bypass_instruction;auto_approval_setting,27046,1.667,1.6,1.74,16370,7.3,42.1
+Persistent agent config / memory,agent_config_modification;agent_endpoint_override;agent_hook_command;mcp_server_definition,67653,4.171,4.026,4.321,33257,8.8,32.5
+Tool pre-approval,tool_preapproval,86363,5.324,4.938,5.808,16351,5.5,15.8

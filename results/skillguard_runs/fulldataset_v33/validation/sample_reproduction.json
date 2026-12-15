@@ -1,0 +1,24 @@
+{
+ "census": "results/skillguard_runs/fullsample_v33/data",
+ "scan": "data/full/scans/sample13k_repro",
+ "skills_scanned": 13000,
+ "skills_in_census": 13000,
+ "status_counts": {
+  "ok": 13000
+ },
+ "skills_identical": 13000,
+ "skills_differing": 0,
+ "differences_by_field": {},
+ "reviewable_findings": {
+  "new": 4247,
+  "census": 4247
+ },
+ "chains": {
+  "new": 325,
+  "census": 325
+ },
+ "flagged": {
+  "new": 1740,
+  "census": 1740
+ }
+}

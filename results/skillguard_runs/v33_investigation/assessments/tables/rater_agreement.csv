@@ -1,0 +1,13 @@
+field,tool,n,percent_agreement,cohen_kappa
+detection,all,60,0.95,0.891
+detection,SkillGuard,22,1.0,1.0
+detection,Cisco,22,0.909,0.812
+detection,MalSkills,16,0.938,0.846
+context_label,all,60,0.9,0.841
+context_label,SkillGuard,22,0.909,0.829
+context_label,Cisco,22,0.864,0.759
+context_label,MalSkills,16,0.938,0.897
+security_relevance,all,60,0.817,0.737
+security_relevance,SkillGuard,22,0.773,0.601
+security_relevance,Cisco,22,0.864,0.772
+security_relevance,MalSkills,16,0.812,0.714

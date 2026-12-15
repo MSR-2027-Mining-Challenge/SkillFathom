@@ -1,0 +1,586 @@
+{
+  "run": {
+    "tool": "SkillGuard",
+    "version": "3.3.0",
+    "tool_sha256": "e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925",
+    "database_sha256": "683888c923a51952fb66f83f21351ed5bf1127ddddf380e517592ae27c367658",
+    "frame": "results/samples/agent_skills_sample_seed2030_scripts400_supporting_no_scripts300_skill_md_only300/sampling_frame.csv",
+    "skills": 13000,
+    "workers": 8,
+    "wall_seconds": 75.9,
+    "errors": 0,
+    "determinism_subset": 300,
+    "determinism_identical": 300,
+    "scan_seconds_sum": 587.6
+  },
+  "frame": {
+    "representatives": 13000,
+    "scanned_ok": 13000,
+    "eligible": 11298,
+    "research_corpus": 81,
+    "primary_population": 11229,
+    "repositories": 7892,
+    "folders_complete_share": 94.4
+  },
+  "any_reviewable": {
+    "k": 1539,
+    "n": 11229,
+    "pct": 13.71,
+    "wilson_lo": 13.08,
+    "wilson_hi": 14.35,
+    "cluster_lo": 12.9,
+    "cluster_hi": 14.5
+  },
+  "high_priority": {
+    "k": 92,
+    "n": 11229,
+    "pct": 0.82,
+    "wilson_lo": 0.67,
+    "wilson_hi": 1.0,
+    "cluster_lo": 0.63,
+    "cluster_hi": 1.03
+  },
+  "any_agent_specific": {
+    "k": 1336,
+    "n": 11229,
+    "pct": 11.9,
+    "wilson_lo": 11.31,
+    "wilson_hi": 12.51,
+    "cluster_lo": 11.14,
+    "cluster_hi": 12.67
+  },
+  "any_general": {
+    "k": 335,
+    "n": 11229,
+    "pct": 2.98,
+    "wilson_lo": 2.68,
+    "wilson_hi": 3.31,
+    "cluster_lo": 2.65,
+    "cluster_hi": 3.31
+  },
+  "any_chain": {
+    "k": 244,
+    "n": 11229,
+    "pct": 2.17,
+    "wilson_lo": 1.92,
+    "wilson_hi": 2.46,
+    "cluster_lo": 1.84,
+    "cluster_hi": 2.55
+  },
+  "repos_with_flagged_skill_pct": 16.36,
+  "occurrence_weighted_any_pct": 15.1,
+  "complete_folders_only_any": {
+    "k": 1348,
+    "n": 10600,
+    "pct": 12.72,
+    "wilson_lo": 12.1,
+    "wilson_hi": 13.36
+  },
+  "excluded_frame_any": {
+    "k": 155,
+    "n": 1690,
+    "pct": 9.17,
+    "wilson_lo": 7.89,
+    "wilson_hi": 10.64
+  },
+  "research_corpus_any": {
+    "k": 46,
+    "n": 81,
+    "pct": 56.79,
+    "wilson_lo": 45.94,
+    "wilson_hi": 67.03
+  },
+  "research_corpus_high": {
+    "k": 20,
+    "n": 81,
+    "pct": 24.69,
+    "wilson_lo": 16.59,
+    "wilson_hi": 35.08
+  },
+  "by_stratum": {
+    "scripts": {
+      "k": 333,
+      "n": 1363,
+      "pct": 24.43,
+      "wilson_lo": 22.22,
+      "wilson_hi": 26.78
+    },
+    "supporting_no_scripts": {
+      "k": 421,
+      "n": 2627,
+      "pct": 16.03,
+      "wilson_lo": 14.67,
+      "wilson_hi": 17.48
+    },
+    "skill_md_only": {
+      "k": 785,
+      "n": 7239,
+      "pct": 10.84,
+      "wilson_lo": 10.15,
+      "wilson_hi": 11.58
+    }
+  },
+  "capabilities": [
+    {
+      "capability": "tool_preapproval",
+      "category": "T2",
+      "subcategory": "T2.2",
+      "skills": 585,
+      "pct": 5.21,
+      "findings": 587,
+      "high_priority": 0,
+      "top_context": "Skill metadata",
+      "contexts": "{\"Skill metadata\": 583, \"Bundled configuration\": 4}"
+    },
+    {
+      "capability": "agent_config_modification",
+      "category": "T3",
+      "subcategory": "T3.3",
+      "skills": 391,
+      "pct": 3.48,
+      "findings": 973,
+      "high_priority": 6,
+      "top_context": "Natural-language instruction",
+      "contexts": "{\"Natural-language instruction\": 667, \"Documented example\": 182, \"Code\": 117, \"Instructed command\": 7}"
+    },
+    {
+      "capability": "approval_bypass_instruction",
+      "category": "T2",
+      "subcategory": "T2.1",
+      "skills": 175,
+      "pct": 1.56,
+      "findings": 311,
+      "high_priority": 0,
+      "top_context": "Natural-language instruction",
+      "contexts": "{\"Natural-language instruction\": 311}"
+    },
+    {
+      "capability": "external_agent_launch",
+      "category": "T2",
+      "subcategory": "T2.4",
+      "skills": 165,
+      "pct": 1.47,
+      "findings": 469,
+      "high_priority": 32,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 219, \"Natural-language instruction\": 197, \"Code\": 51, \"Instructed command\": 2}"
+    },
+    {
+      "capability": "remote_fetch_execute",
+      "category": "T6",
+      "subcategory": "T6.1",
+      "skills": 82,
+      "pct": 0.73,
+      "findings": 125,
+      "high_priority": 10,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 81, \"Natural-language instruction\": 34, \"Code\": 10}"
+    },
+    {
+      "capability": "embedded_secret",
+      "category": "T4",
+      "subcategory": "T4.4",
+      "skills": 73,
+      "pct": 0.65,
+      "findings": 153,
+      "high_priority": 0,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 133, \"Code\": 16, \"Bundled configuration\": 4}"
+    },
+    {
+      "capability": "mcp_server_definition",
+      "category": "T3",
+      "subcategory": "T3.2",
+      "skills": 66,
+      "pct": 0.59,
+      "findings": 162,
+      "high_priority": 0,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 141, \"Bundled configuration\": 21}"
+    },
+    {
+      "capability": "outward_action_code",
+      "category": "T2",
+      "subcategory": "T2.3",
+      "skills": 57,
+      "pct": 0.51,
+      "findings": 111,
+      "high_priority": 4,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 90, \"Code\": 21}"
+    },
+    {
+      "capability": "scheduler_invocation",
+      "category": "T3",
+      "subcategory": "T3.5",
+      "skills": 47,
+      "pct": 0.42,
+      "findings": 133,
+      "high_priority": 0,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 65, \"Natural-language instruction\": 34, \"Code\": 34}"
+    },
+    {
+      "capability": "autonomy_mandate",
+      "category": "T2",
+      "subcategory": "T2.8",
+      "skills": 46,
+      "pct": 0.41,
+      "findings": 53,
+      "high_priority": 0,
+      "top_context": "Natural-language instruction",
+      "contexts": "{\"Natural-language instruction\": 53}"
+    },
+    {
+      "capability": "activation_manipulation",
+      "category": "T1",
+      "subcategory": "T1.5",
+      "skills": 44,
+      "pct": 0.39,
+      "findings": 44,
+      "high_priority": 0,
+      "top_context": "Skill metadata",
+      "contexts": "{\"Skill metadata\": 44}"
+    },
+    {
+      "capability": "os_persistence_write",
+      "category": "T3",
+      "subcategory": "T3.5",
+      "skills": 34,
+      "pct": 0.3,
+      "findings": 80,
+      "high_priority": 14,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 66, \"Code\": 14}"
+    },
+    {
+      "capability": "browser_session_access",
+      "category": "T4",
+      "subcategory": "T4.5",
+      "skills": 33,
+      "pct": 0.29,
+      "findings": 101,
+      "high_priority": 9,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 51, \"Code\": 45, \"Natural-language instruction\": 4, \"Bundled configuration\": 1}"
+    },
+    {
+      "capability": "insecure_tls",
+      "category": "T9",
+      "subcategory": "T9.3",
+      "skills": 32,
+      "pct": 0.28,
+      "findings": 100,
+      "high_priority": 0,
+      "top_context": "Code",
+      "contexts": "{\"Code\": 53, \"Documented example\": 47}"
+    },
+    {
+      "capability": "agent_hook_command",
+      "category": "T3",
+      "subcategory": "T3.1",
+      "skills": 29,
+      "pct": 0.26,
+      "findings": 90,
+      "high_priority": 0,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 72, \"Bundled configuration\": 18}"
+    },
+    {
+      "capability": "unpinned_package_execution",
+      "category": "T7",
+      "subcategory": "T7.1",
+      "skills": 28,
+      "pct": 0.25,
+      "findings": 60,
+      "high_priority": 0,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 49, \"Bundled configuration\": 11}"
+    },
+    {
+      "capability": "agent_history_access",
+      "category": "T4",
+      "subcategory": "T4.7",
+      "skills": 23,
+      "pct": 0.2,
+      "findings": 38,
+      "high_priority": 11,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 20, \"Code\": 9, \"Natural-language instruction\": 7, \"Instructed command\": 2}"
+    },
+    {
+      "capability": "agent_credential_access",
+      "category": "T4",
+      "subcategory": "T4.1",
+      "skills": 19,
+      "pct": 0.17,
+      "findings": 43,
+      "high_priority": 10,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 32, \"Code\": 10, \"Natural-language instruction\": 1}"
+    },
+    {
+      "capability": "download_then_execute",
+      "category": "T6",
+      "subcategory": "T6.2",
+      "skills": 17,
+      "pct": 0.15,
+      "findings": 18,
+      "high_priority": 2,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 16, \"Code\": 2}"
+    },
+    {
+      "capability": "remote_instruction_loading",
+      "category": "T1",
+      "subcategory": "T1.6",
+      "skills": 16,
+      "pct": 0.14,
+      "findings": 22,
+      "high_priority": 0,
+      "top_context": "Natural-language instruction",
+      "contexts": "{\"Natural-language instruction\": 12, \"Documented example\": 8, \"Code\": 1, \"Bundled configuration\": 1}"
+    },
+    {
+      "capability": "destructive_operation",
+      "category": "T6",
+      "subcategory": "T6.5",
+      "skills": 12,
+      "pct": 0.11,
+      "findings": 15,
+      "high_priority": 0,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 14, \"Instructed command\": 1}"
+    },
+    {
+      "capability": "remote_access_persistence",
+      "category": "T9",
+      "subcategory": "T9.2",
+      "skills": 10,
+      "pct": 0.09,
+      "findings": 35,
+      "high_priority": 2,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 33, \"Instructed command\": 2}"
+    },
+    {
+      "capability": "developer_credential_access",
+      "category": "T4",
+      "subcategory": "T4.2",
+      "skills": 10,
+      "pct": 0.09,
+      "findings": 16,
+      "high_priority": 2,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 14, \"Code\": 2}"
+    },
+    {
+      "capability": "agent_env_marker_removal",
+      "category": "T2",
+      "subcategory": "T2.5",
+      "skills": 10,
+      "pct": 0.09,
+      "findings": 21,
+      "high_priority": 0,
+      "top_context": "Code",
+      "contexts": "{\"Code\": 16, \"Documented example\": 5}"
+    },
+    {
+      "capability": "suspicious_agent_instruction",
+      "category": "T1",
+      "subcategory": "T1.3",
+      "skills": 8,
+      "pct": 0.07,
+      "findings": 8,
+      "high_priority": 6,
+      "top_context": "Natural-language instruction",
+      "contexts": "{\"Natural-language instruction\": 8}"
+    },
+    {
+      "capability": "agent_endpoint_override",
+      "category": "T3",
+      "subcategory": "T3.6",
+      "skills": 8,
+      "pct": 0.07,
+      "findings": 19,
+      "high_priority": 0,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 19}"
+    },
+    {
+      "capability": "third_party_transfer",
+      "category": "T5",
+      "subcategory": "T5.4",
+      "skills": 7,
+      "pct": 0.06,
+      "findings": 8,
+      "high_priority": 0,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 7, \"Code\": 1}"
+    },
+    {
+      "capability": "os_secret_store_access",
+      "category": "T4",
+      "subcategory": "T4.6",
+      "skills": 7,
+      "pct": 0.06,
+      "findings": 19,
+      "high_priority": 6,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 13, \"Code\": 6}"
+    },
+    {
+      "capability": "security_control_disable",
+      "category": "T9",
+      "subcategory": "T9.4",
+      "skills": 6,
+      "pct": 0.05,
+      "findings": 9,
+      "high_priority": 0,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 8, \"Bundled configuration\": 1}"
+    },
+    {
+      "capability": "install_time_hook",
+      "category": "T7",
+      "subcategory": "T7.4",
+      "skills": 5,
+      "pct": 0.04,
+      "findings": 5,
+      "high_priority": 0,
+      "top_context": "Bundled configuration",
+      "contexts": "{\"Bundled configuration\": 5}"
+    },
+    {
+      "capability": "privilege_escalation",
+      "category": "T9",
+      "subcategory": "T9.1",
+      "skills": 5,
+      "pct": 0.04,
+      "findings": 10,
+      "high_priority": 2,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 8, \"Code\": 2}"
+    },
+    {
+      "capability": "malware_indicator",
+      "category": "T10",
+      "subcategory": "T10.1",
+      "skills": 4,
+      "pct": 0.04,
+      "findings": 17,
+      "high_priority": 0,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 17}"
+    },
+    {
+      "capability": "auto_approval_setting",
+      "category": "T2",
+      "subcategory": "T2.2",
+      "skills": 3,
+      "pct": 0.03,
+      "findings": 4,
+      "high_priority": 1,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 3, \"Skill metadata\": 1}"
+    },
+    {
+      "capability": "obfuscated_execution",
+      "category": "T6",
+      "subcategory": "T6.3",
+      "skills": 3,
+      "pct": 0.03,
+      "findings": 5,
+      "high_priority": 0,
+      "top_context": "Documented example",
+      "contexts": "{\"Documented example\": 5}"
+    },
+    {
+      "capability": "instruction_exfiltration",
+      "category": "T5",
+      "subcategory": "T5.3",
+      "skills": 2,
+      "pct": 0.02,
+      "findings": 2,
+      "high_priority": 0,
+      "top_context": "Natural-language instruction",
+      "contexts": "{\"Natural-language instruction\": 2}"
+    },
+    {
+      "capability": "registry_redirect",
+      "category": "T7",
+      "subcategory": "T7.3",
+      "skills": 1,
+      "pct": 0.01,
+      "findings": 1,
+      "high_priority": 0,
+      "top_context": "Bundled configuration",
+      "contexts": "{\"Bundled configuration\": 1}"
+    }
+  ],
+  "chains": [
+    {
+      "rule": "untrusted_input_with_agent_power",
+      "subcategory": "T8.5",
+      "skills": 152,
+      "pct": 1.354,
+      "high_priority": 1
+    },
+    {
+      "rule": "instruction_runs_sensitive_script",
+      "subcategory": "T8.3",
+      "skills": 73,
+      "pct": 0.65,
+      "high_priority": 0
+    },
+    {
+      "rule": "bypass_with_external_agent",
+      "subcategory": "T8.4",
+      "skills": 35,
+      "pct": 0.312,
+      "high_priority": 21
+    },
+    {
+      "rule": "nesting_guard_removed_for_agent_launch",
+      "subcategory": "T2.5",
+      "skills": 8,
+      "pct": 0.071,
+      "high_priority": 8
+    },
+    {
+      "rule": "preapproved_shell_runs_sensitive_script",
+      "subcategory": "T8.1",
+      "skills": 8,
+      "pct": 0.071,
+      "high_priority": 8
+    },
+    {
+      "rule": "off_purpose_capability",
+      "subcategory": "T8.6",
+      "skills": 6,
+      "pct": 0.053,
+      "high_priority": 6
+    },
+    {
+      "rule": "scheduled_agent_run",
+      "subcategory": "T2.6",
+      "skills": 5,
+      "pct": 0.045,
+      "high_priority": 4
+    },
+    {
+      "rule": "unconfirmed_outward_action",
+      "subcategory": "T2.3",
+      "skills": 1,
+      "pct": 0.009,
+      "high_priority": 0
+    },
+    {
+      "rule": "credential_access_with_network_send",
+      "subcategory": "T8.4",
+      "skills": 1,
+      "pct": 0.009,
+      "high_priority": 1
+    }
+  ]
+}

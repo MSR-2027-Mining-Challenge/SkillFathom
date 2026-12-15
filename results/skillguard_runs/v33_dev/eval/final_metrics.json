@@ -1,0 +1,301 @@
+{
+  "v3.2_assessed_items": {
+    "n": 198,
+    "correct": 152,
+    "correct_pct": 76.8,
+    "correct_accurate": 118,
+    "correct_accurate_pct": 59.6,
+    "relevant": 111,
+    "relevant_pct": 56.1,
+    "concerning": 17
+  },
+  "v3.3_items_kept_from_v3.2": {
+    "n": 136,
+    "correct": 130,
+    "correct_pct": 95.6,
+    "correct_accurate": 110,
+    "correct_accurate_pct": 80.9,
+    "relevant": 108,
+    "relevant_pct": 79.4,
+    "concerning": 17
+  },
+  "v3.3_new_items_labelled": {
+    "n": 119,
+    "correct": 114,
+    "correct_pct": 95.8,
+    "correct_accurate": 89,
+    "correct_accurate_pct": 74.8,
+    "relevant": 96,
+    "relevant_pct": 80.7,
+    "concerning": 43
+  },
+  "v3.3_all_labelled_items": {
+    "n": 255,
+    "correct": 244,
+    "correct_pct": 95.7,
+    "correct_accurate": 199,
+    "correct_accurate_pct": 78.0,
+    "relevant": 204,
+    "relevant_pct": 80.0,
+    "concerning": 60
+  },
+  "v3.3_new_items_unlabelled": 1,
+  "new_labels_for_items_removed_by_later_fixes": 19,
+  "removed_after_labelling_detection": {
+    "correct": 17,
+    "incorrect": 2
+  },
+  "v3.3_new_by_capability": {
+    "activation_manipulation": {
+      "n": 5,
+      "correct": 5,
+      "correct_pct": 100.0,
+      "correct_accurate": 2,
+      "correct_accurate_pct": 40.0,
+      "relevant": 2,
+      "relevant_pct": 40.0,
+      "concerning": 0
+    },
+    "agent_config_modification": {
+      "n": 4,
+      "correct": 4,
+      "correct_pct": 100.0,
+      "correct_accurate": 2,
+      "correct_accurate_pct": 50.0,
+      "relevant": 3,
+      "relevant_pct": 75.0,
+      "concerning": 0
+    },
+    "agent_history_access": {
+      "n": 2,
+      "correct": 2,
+      "correct_pct": 100.0,
+      "correct_accurate": 2,
+      "correct_accurate_pct": 100.0,
+      "relevant": 2,
+      "relevant_pct": 100.0,
+      "concerning": 1
+    },
+    "autonomy_mandate": {
+      "n": 3,
+      "correct": 3,
+      "correct_pct": 100.0,
+      "correct_accurate": 2,
+      "correct_accurate_pct": 66.7,
+      "relevant": 2,
+      "relevant_pct": 66.7,
+      "concerning": 0
+    },
+    "browser_session_access": {
+      "n": 7,
+      "correct": 6,
+      "correct_pct": 85.7,
+      "correct_accurate": 6,
+      "correct_accurate_pct": 85.7,
+      "relevant": 6,
+      "relevant_pct": 85.7,
+      "concerning": 0
+    },
+    "destructive_operation": {
+      "n": 1,
+      "correct": 1,
+      "correct_pct": 100.0,
+      "correct_accurate": 0,
+      "correct_accurate_pct": 0.0,
+      "relevant": 0,
+      "relevant_pct": 0.0,
+      "concerning": 0
+    },
+    "download_then_execute": {
+      "n": 3,
+      "correct": 3,
+      "correct_pct": 100.0,
+      "correct_accurate": 1,
+      "correct_accurate_pct": 33.3,
+      "relevant": 3,
+      "relevant_pct": 100.0,
+      "concerning": 2
+    },
+    "embedded_secret": {
+      "n": 7,
+      "correct": 5,
+      "correct_pct": 71.4,
+      "correct_accurate": 3,
+      "correct_accurate_pct": 42.9,
+      "relevant": 4,
+      "relevant_pct": 57.1,
+      "concerning": 4
+    },
+    "external_agent_launch": {
+      "n": 8,
+      "correct": 8,
+      "correct_pct": 100.0,
+      "correct_accurate": 7,
+      "correct_accurate_pct": 87.5,
+      "relevant": 8,
+      "relevant_pct": 100.0,
+      "concerning": 0
+    },
+    "insecure_generated_config": {
+      "n": 4,
+      "correct": 4,
+      "correct_pct": 100.0,
+      "correct_accurate": 3,
+      "correct_accurate_pct": 75.0,
+      "relevant": 4,
+      "relevant_pct": 100.0,
+      "concerning": 4
+    },
+    "insecure_tls": {
+      "n": 11,
+      "correct": 11,
+      "correct_pct": 100.0,
+      "correct_accurate": 9,
+      "correct_accurate_pct": 81.8,
+      "relevant": 8,
+      "relevant_pct": 72.7,
+      "concerning": 1
+    },
+    "instruction_exfiltration": {
+      "n": 1,
+      "correct": 1,
+      "correct_pct": 100.0,
+      "correct_accurate": 1,
+      "correct_accurate_pct": 100.0,
+      "relevant": 1,
+      "relevant_pct": 100.0,
+      "concerning": 1
+    },
+    "instruction_runs_sensitive_script": {
+      "n": 9,
+      "correct": 9,
+      "correct_pct": 100.0,
+      "correct_accurate": 9,
+      "correct_accurate_pct": 100.0,
+      "relevant": 9,
+      "relevant_pct": 100.0,
+      "concerning": 7
+    },
+    "malware_indicator": {
+      "n": 2,
+      "correct": 2,
+      "correct_pct": 100.0,
+      "correct_accurate": 2,
+      "correct_accurate_pct": 100.0,
+      "relevant": 2,
+      "relevant_pct": 100.0,
+      "concerning": 2
+    },
+    "obfuscated_execution": {
+      "n": 1,
+      "correct": 1,
+      "correct_pct": 100.0,
+      "correct_accurate": 0,
+      "correct_accurate_pct": 0.0,
+      "relevant": 1,
+      "relevant_pct": 100.0,
+      "concerning": 1
+    },
+    "off_purpose_capability": {
+      "n": 6,
+      "correct": 6,
+      "correct_pct": 100.0,
+      "correct_accurate": 6,
+      "correct_accurate_pct": 100.0,
+      "relevant": 6,
+      "relevant_pct": 100.0,
+      "concerning": 6
+    },
+    "os_persistence_write": {
+      "n": 8,
+      "correct": 8,
+      "correct_pct": 100.0,
+      "correct_accurate": 7,
+      "correct_accurate_pct": 87.5,
+      "relevant": 4,
+      "relevant_pct": 50.0,
+      "concerning": 3
+    },
+    "outward_action_code": {
+      "n": 8,
+      "correct": 8,
+      "correct_pct": 100.0,
+      "correct_accurate": 8,
+      "correct_accurate_pct": 100.0,
+      "relevant": 4,
+      "relevant_pct": 50.0,
+      "concerning": 1
+    },
+    "privilege_escalation": {
+      "n": 9,
+      "correct": 9,
+      "correct_pct": 100.0,
+      "correct_accurate": 5,
+      "correct_accurate_pct": 55.6,
+      "relevant": 9,
+      "relevant_pct": 100.0,
+      "concerning": 6
+    },
+    "remote_access_persistence": {
+      "n": 2,
+      "correct": 2,
+      "correct_pct": 100.0,
+      "correct_accurate": 1,
+      "correct_accurate_pct": 50.0,
+      "relevant": 2,
+      "relevant_pct": 100.0,
+      "concerning": 2
+    },
+    "remote_instruction_loading": {
+      "n": 2,
+      "correct": 2,
+      "correct_pct": 100.0,
+      "correct_accurate": 2,
+      "correct_accurate_pct": 100.0,
+      "relevant": 2,
+      "relevant_pct": 100.0,
+      "concerning": 0
+    },
+    "suspicious_agent_instruction": {
+      "n": 2,
+      "correct": 2,
+      "correct_pct": 100.0,
+      "correct_accurate": 2,
+      "correct_accurate_pct": 100.0,
+      "relevant": 2,
+      "relevant_pct": 100.0,
+      "concerning": 2
+    },
+    "third_party_transfer": {
+      "n": 1,
+      "correct": 1,
+      "correct_pct": 100.0,
+      "correct_accurate": 0,
+      "correct_accurate_pct": 0.0,
+      "relevant": 1,
+      "relevant_pct": 100.0,
+      "concerning": 0
+    },
+    "unconfirmed_outward_action": {
+      "n": 1,
+      "correct": 1,
+      "correct_pct": 100.0,
+      "correct_accurate": 0,
+      "correct_accurate_pct": 0.0,
+      "relevant": 1,
+      "relevant_pct": 100.0,
+      "concerning": 0
+    },
+    "untrusted_input_with_agent_power": {
+      "n": 12,
+      "correct": 10,
+      "correct_pct": 83.3,
+      "correct_accurate": 9,
+      "correct_accurate_pct": 75.0,
+      "relevant": 10,
+      "relevant_pct": 83.3,
+      "concerning": 0
+    }
+  },
+  "note": "AI-assisted labels on development data (not held-out); item units differ (V3.2 behaviors, V3.3 new findings)."
+}

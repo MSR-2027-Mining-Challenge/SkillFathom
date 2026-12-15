@@ -1,0 +1,4 @@
+field,n,percent_agreement,cohen_kappa
+detection,40,0.95,0.89
+context_label,40,0.875,0.806
+security_relevance,40,0.825,0.75

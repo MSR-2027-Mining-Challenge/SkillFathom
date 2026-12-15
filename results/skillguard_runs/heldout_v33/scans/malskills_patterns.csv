@@ -1,0 +1,3 @@
+skill_id,label,pattern,severity,finding_ids
+nextflow-workflow-engine-fc0e522141df,malicious,Malware_Delivery,high,"[""semgrep_00001"", ""semgrep_00002""]"
+nextflow-workflow-engine-fc0e522141df,malicious,Remote_Code_Execution,high,"[""semgrep_00001"", ""semgrep_00002""]"

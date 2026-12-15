@@ -1,0 +1,4 @@
+bin,skills,repositories,any_pct,agent_specific_pct,general_pct,high_pct,chain_pct
+canonical,271284,58518,17.488,16.056,2.561,0.676,2.481
+other,419926,64812,13.804,11.467,4.34,1.29,2.345
+skills-dir,930907,137717,13.899,12.307,2.711,0.664,2.017

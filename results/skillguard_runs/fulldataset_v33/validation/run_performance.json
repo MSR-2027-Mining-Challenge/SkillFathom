@@ -1,0 +1,52 @@
+{
+ "full_v330": {
+  "batch_max_rss_mb_max": 368.7,
+  "batch_max_rss_mb_median": 313.8,
+  "batch_wall_seconds_max": 195.2,
+  "batch_wall_seconds_median": 68.1,
+  "batches_finished": 939,
+  "batches_total": 939,
+  "batches_with_batch_json": 939,
+  "benchmark_invocation": {
+   "skills": 100000,
+   "source": "results/skillguard_runs/fulldataset_v33/PROGRESS_LOG.md, timeline step 4 (recorded during the run; the first invocation's run.json was overwritten when the run was resumed)",
+   "transcribed": true,
+   "wall_seconds": 746.0,
+   "workers": 8
+  },
+  "errors": 2,
+  "hung_skills": 0,
+  "last_invocation_wall_seconds": 8037.3,
+  "ok": 1877979,
+  "run": "data/full/scans/full_v330",
+  "scan_seconds_total": 67417.6,
+  "skills": 1877981,
+  "skipped": 0,
+  "timeouts": 0,
+  "tool_sha256": "e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925",
+  "total_wall_seconds": 8783.3,
+  "total_wall_seconds_note": "benchmark invocation (transcribed) + resumed invocation (run.json)",
+  "workers": 8
+ },
+ "generated_by": "results/skillguard_runs/fulldataset_v33/extract_run_performance.py",
+ "sample13k_repro": {
+  "batch_max_rss_mb_max": 210.9,
+  "batch_max_rss_mb_median": 183.2,
+  "batch_wall_seconds_max": 32.6,
+  "batch_wall_seconds_median": 25.0,
+  "batches_finished": 26,
+  "batches_total": 26,
+  "batches_with_batch_json": 26,
+  "errors": 0,
+  "hung_skills": 0,
+  "last_invocation_wall_seconds": 127.4,
+  "ok": 13000,
+  "run": "data/full/scans/sample13k_repro",
+  "scan_seconds_total": 635.2,
+  "skills": 13000,
+  "skipped": 0,
+  "timeouts": 0,
+  "tool_sha256": "e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925",
+  "workers": 6
+ }
+}

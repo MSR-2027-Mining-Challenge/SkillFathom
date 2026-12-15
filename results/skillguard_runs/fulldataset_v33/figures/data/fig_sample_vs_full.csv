@@ -1,0 +1,16 @@
+measure,full_skills,full_pct,sample_skills,sample_n,sample_pct,sample_wilson_lo,sample_wilson_hi,full_within_sample_ci,absent_in_sample,name
+cat:T10,949,0.0585,4,11220,0.0357,0.0139,0.0916,True,False,T10 Malware indicators
+cat:T9,8417,0.5189,51,11220,0.4545,0.3459,0.5971,True,False,T9 System integrity & privilege
+cat:T8,35085,2.1629,241,11220,2.148,1.8956,2.433,True,False,T8 Composition (chains)
+cat:T7,5511,0.3397,34,11220,0.303,0.2169,0.4231,True,False,T7 Supply chain
+cat:T6,19510,1.2027,110,11220,0.9804,0.8141,1.1802,False,False,T6 Code execution
+cat:T5,1388,0.0856,9,11220,0.0802,0.0422,0.1524,True,False,T5 Data egress
+cat:T4,21132,1.3027,161,11220,1.4349,1.2309,1.6722,True,False,T4 Credentials & sensitive data
+cat:T3,77459,4.7752,507,11220,4.5187,4.1497,4.9189,True,False,T3 Agent environment & persistence
+cat:T2,143225,8.8295,924,11220,8.2353,7.7408,8.7584,False,False,T2 Autonomy & oversight
+cat:T1,9467,0.5836,67,11220,0.5971,0.4705,0.7576,True,False,T1 Instruction & context manipulation
+high_priority,13435,0.8282,92,11220,0.82,0.6691,1.0045,True,False,high priority
+chain,35357,2.1797,244,11220,2.1747,1.9207,2.4614,True,False,chain
+general,50409,3.1076,334,11220,2.9768,2.6781,3.3077,True,False,general
+agent_specific,206276,12.7165,1334,11220,11.8895,11.3036,12.5015,False,False,agent specific
+any_reviewable,234793,14.4745,1537,11220,13.6988,13.0749,14.3474,False,False,any reviewable

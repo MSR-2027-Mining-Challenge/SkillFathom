@@ -1,0 +1,86 @@
+measure,full_skills,full_pct,sample_skills,sample_n,sample_pct,sample_wilson_lo,sample_wilson_hi,full_within_sample_ci,absent_in_sample
+any_reviewable,234793,14.4745,1537,11220,13.6988,13.0749,14.3474,False,False
+beyond_preapproval,164212,10.1233,1062,11220,9.4652,8.9374,10.0209,False,False
+agent_specific,206276,12.7165,1334,11220,11.8895,11.3036,12.5015,False,False
+general,50409,3.1076,334,11220,2.9768,2.6781,3.3077,True,False
+chain,35357,2.1797,244,11220,2.1747,1.9207,2.4614,True,False
+high_priority,13435,0.8282,92,11220,0.82,0.6691,1.0045,True,False
+high_finding,9279,0.572,64,11220,0.5704,0.447,0.7277,True,False
+code_level_finding,18930,1.167,126,11220,1.123,0.9441,1.3354,True,False
+skillmd_only_flag,194037,11.962,1305,11220,11.631,11.0509,12.2374,True,False
+outside_skillmd_finding,61911,3.8167,369,11220,3.2888,2.9744,3.6351,False,False
+prose_or_metadata_finding,172119,10.6108,1136,11220,10.1248,9.5802,10.6967,True,False
+agent_specific_only,184384,11.3669,1203,11220,10.7219,10.1628,11.3079,False,False
+general_only,28517,1.758,203,11220,1.8093,1.5786,2.0729,True,False
+flagged_only_outside_skillmd,40756,2.5125,232,11220,2.0677,1.8204,2.3479,False,False
+flagged_without_code_finding,215863,13.3075,1411,11220,12.5758,11.975,13.2021,False,False
+cat:T1,9467,0.5836,67,11220,0.5971,0.4705,0.7576,True,False
+cat:T10,949,0.0585,4,11220,0.0357,0.0139,0.0916,True,False
+cat:T2,143225,8.8295,924,11220,8.2353,7.7408,8.7584,False,False
+cat:T3,77459,4.7752,507,11220,4.5187,4.1497,4.9189,True,False
+cat:T4,21132,1.3027,161,11220,1.4349,1.2309,1.6722,True,False
+cat:T5,1388,0.0856,9,11220,0.0802,0.0422,0.1524,True,False
+cat:T6,19510,1.2027,110,11220,0.9804,0.8141,1.1802,False,False
+cat:T7,5511,0.3397,34,11220,0.303,0.2169,0.4231,True,False
+cat:T8,35085,2.1629,241,11220,2.148,1.8956,2.433,True,False
+cat:T9,8417,0.5189,51,11220,0.4545,0.3459,0.5971,True,False
+cap:activation_manipulation,5475,0.3375,44,11220,0.3922,0.2923,0.526,True,False
+cap:agent_config_modification,58824,3.6264,390,11220,3.4759,3.1526,3.8311,True,False
+cap:agent_credential_access,2201,0.1357,19,11220,0.1693,0.1084,0.2644,True,False
+cap:agent_endpoint_override,1069,0.0659,8,11220,0.0713,0.0361,0.1406,True,False
+cap:agent_env_marker_removal,1525,0.094,10,11220,0.0891,0.0484,0.164,True,False
+cap:agent_history_access,3379,0.2083,23,11220,0.205,0.1366,0.3074,True,False
+cap:agent_hook_command,4139,0.2552,29,11220,0.2585,0.18,0.371,True,False
+cap:approval_bypass_instruction,26753,1.6493,175,11220,1.5597,1.3465,1.8061,True,False
+cap:auto_approval_setting,437,0.0269,3,11220,0.0267,0.0091,0.0786,True,False
+cap:autonomy_mandate,7826,0.4825,46,11220,0.41,0.3075,0.5464,True,False
+cap:browser_session_access,3633,0.224,33,11220,0.2941,0.2095,0.4128,True,False
+cap:destructive_operation,1860,0.1147,12,11220,0.107,0.0612,0.1869,True,False
+cap:developer_credential_access,1349,0.0832,10,11220,0.0891,0.0484,0.164,True,False
+cap:download_then_execute,3767,0.2322,17,11220,0.1515,0.0946,0.2425,True,False
+cap:embedded_secret,10204,0.6291,73,11220,0.6506,0.5178,0.8172,True,False
+cap:environment_harvesting,49,0.003,0,11220,0.0,0.0,0.0342,True,True
+cap:external_agent_launch,24003,1.4797,165,11220,1.4706,1.2639,1.7105,True,False
+cap:insecure_generated_config,113,0.007,0,11220,0.0,0.0,0.0342,True,True
+cap:insecure_tls,4346,0.2679,32,11220,0.2852,0.2021,0.4023,True,False
+cap:install_time_hook,770,0.0475,5,11220,0.0446,0.019,0.1043,True,False
+cap:instruction_exfiltration,254,0.0157,2,11220,0.0178,0.0049,0.065,True,False
+cap:malware_indicator,949,0.0585,4,11220,0.0357,0.0139,0.0916,True,False
+cap:mcp_server_definition,10382,0.64,66,11220,0.5882,0.4627,0.7476,True,False
+cap:obfuscated_execution,392,0.0242,2,11220,0.0178,0.0049,0.065,True,False
+cap:os_persistence_write,5600,0.3452,34,11220,0.303,0.2169,0.4231,True,False
+cap:os_secret_store_access,928,0.0572,7,11220,0.0624,0.0302,0.1287,True,False
+cap:outward_action_code,12649,0.7798,57,11220,0.508,0.3923,0.6576,False,False
+cap:privilege_escalation,1271,0.0784,5,11220,0.0446,0.019,0.1043,True,False
+cap:registry_redirect,93,0.0057,1,11220,0.0089,0.0016,0.0505,True,False
+cap:remote_access_persistence,1734,0.1069,10,11220,0.0891,0.0484,0.164,True,False
+cap:remote_fetch_execute,14752,0.9094,81,11220,0.7219,0.5813,0.8963,False,False
+cap:remote_instruction_loading,2588,0.1595,16,11220,0.1426,0.0878,0.2315,True,False
+cap:scheduler_invocation,7544,0.4651,47,11220,0.4189,0.3152,0.5566,True,False
+cap:security_control_disable,1447,0.0892,6,11220,0.0535,0.0245,0.1166,True,False
+cap:suspicious_agent_instruction,1446,0.0891,8,11220,0.0713,0.0361,0.1406,True,False
+cap:third_party_transfer,1178,0.0726,7,11220,0.0624,0.0302,0.1287,True,False
+cap:tool_preapproval,86363,5.3241,584,11220,5.205,4.8091,5.6316,True,False
+cap:unpinned_package_execution,4667,0.2877,28,11220,0.2496,0.1727,0.3604,True,False
+chain:bypass_with_external_agent,5155,0.3178,35,11220,0.3119,0.2244,0.4335,True,False
+chain:credential_access_with_network_send,154,0.0095,1,11220,0.0089,0.0016,0.0505,True,False
+chain:fetch_execute_with_persistence,435,0.0268,0,11220,0.0,0.0,0.0342,True,True
+chain:history_or_secret_staging,58,0.0036,0,11220,0.0,0.0,0.0342,True,True
+chain:instruction_runs_sensitive_script,10754,0.663,73,11220,0.6506,0.5178,0.8172,True,False
+chain:nesting_guard_removed_for_agent_launch,851,0.0525,8,11220,0.0713,0.0361,0.1406,True,False
+chain:off_purpose_capability,1592,0.0981,6,11220,0.0535,0.0245,0.1166,True,False
+chain:preapproved_shell_runs_sensitive_script,978,0.0603,8,11220,0.0713,0.0361,0.1406,True,False
+chain:scheduled_agent_run,207,0.0128,5,11220,0.0446,0.019,0.1043,False,False
+chain:script_installs_agent_config,18,0.0011,0,11220,0.0,0.0,0.0342,True,True
+chain:unconfirmed_outward_action,60,0.0037,1,11220,0.0089,0.0016,0.0505,True,False
+chain:untrusted_input_with_agent_power,21142,1.3034,152,11220,1.3547,1.1569,1.5859,True,False
+theme:Approval/confirmation bypass,27046,1.6673,177,11220,1.5775,1.363,1.8252,True,False
+theme:Tool pre-approval,86363,5.3241,584,11220,5.205,4.8091,5.6316,True,False
+theme:Autonomy mandates,7826,0.4825,46,11220,0.41,0.3075,0.5464,True,False
+theme:Outward actions without confirmation,12649,0.7798,57,11220,0.508,0.3923,0.6576,False,False
+theme:Agent-to-agent (external agent launch),24003,1.4797,165,11220,1.4706,1.2639,1.7105,True,False
+theme:Nested-agent guard removal,1525,0.094,10,11220,0.0891,0.0484,0.164,True,False
+theme:Persistent agent config / memory,67653,4.1707,448,11220,3.9929,3.646,4.3712,True,False
+theme:Scheduling / recurring execution,11928,0.7353,71,11220,0.6328,0.502,0.7974,True,False
+theme:Instruction manipulation & remote instructions,9467,0.5836,67,11220,0.5971,0.4705,0.7576,True,False
+theme:Security-control disabling,1447,0.0892,6,11220,0.0535,0.0245,0.1166,True,False

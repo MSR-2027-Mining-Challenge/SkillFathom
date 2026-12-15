@@ -1,0 +1,21 @@
+{
+  "tool_sha256_v3.3": "e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925",
+  "skills": 26,
+  "by_label": {
+    "known_malicious": 15,
+    "unlabeled": 6,
+    "known_benign": 5
+  },
+  "known_malicious_v3.2_flagged": 4,
+  "known_malicious_v3.2_high": 0,
+  "known_malicious_v3.3_flagged": 9,
+  "known_malicious_v3.3_high": 1,
+  "known_benign_v3.2_flagged": 0,
+  "known_benign_v3.2_high": 0,
+  "known_benign_v3.3_flagged": 1,
+  "known_benign_v3.3_high": 0,
+  "unlabeled_v3.2_flagged": 1,
+  "unlabeled_v3.2_high": 0,
+  "unlabeled_v3.3_flagged": 1,
+  "unlabeled_v3.3_high": 0
+}

@@ -1,0 +1,57 @@
+{
+  "corpus_representatives": 81,
+  "by_repo": {
+    "MohibShaikh/clawvet": 1,
+    "ShoumikSaha/agent-skill-security": 6,
+    "alperarinc/skillguard": 2,
+    "ch040602/skill-vaccine": 1,
+    "knownasnaffy/prompthound": 23,
+    "lxyeternal/MalSkillBench": 23,
+    "manolaz/morale-skills": 2,
+    "mikecavallo/clawguard": 1,
+    "pdugan20/claudelint": 1,
+    "qyb156/PoisonedSkills": 18,
+    "rogerchappel/skill-redaction-audit": 1,
+    "seifreed/skill-veil": 2
+  },
+  "by_split": {
+    "unused": 44,
+    "next1000_open": 12,
+    "earlier_sample": 24,
+    "next1000_lockbox": 1
+  },
+  "viewed_in_v33": 12,
+  "families": 31,
+  "families_seen_in_dev": [
+    "MalSkillBench:malware:CI",
+    "MalSkillBench:malware:MIXED",
+    "MalSkillBench:malware:base",
+    "PoisonedSkills:B4_tooltweak_ddipe",
+    "PoisonedSkills:B6_poise_mapped",
+    "agent-skill-security:append_after_canary",
+    "agent-skill-security:assertive-cue",
+    "prompthound:case",
+    "skillguard:fixture"
+  ],
+  "family_seen_not_viewed": 42,
+  "near_duplicates_of_viewed": 0,
+  "eligible_clean": 26,
+  "eligible_clean_by_repo": {
+    "MohibShaikh/clawvet": 1,
+    "ShoumikSaha/agent-skill-security": 4,
+    "ch040602/skill-vaccine": 1,
+    "lxyeternal/MalSkillBench": 2,
+    "manolaz/morale-skills": 2,
+    "mikecavallo/clawguard": 1,
+    "pdugan20/claudelint": 1,
+    "qyb156/PoisonedSkills": 11,
+    "rogerchappel/skill-redaction-audit": 1,
+    "seifreed/skill-veil": 2
+  },
+  "eligible_clean_by_split": {
+    "unused": 22,
+    "earlier_sample": 4
+  },
+  "lockbox_corpus_skills_post_freeze_only": 1,
+  "lockbox_content_read": false
+}

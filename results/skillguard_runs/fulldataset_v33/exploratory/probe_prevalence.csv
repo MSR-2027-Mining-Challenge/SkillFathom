@@ -1,0 +1,13 @@
+probe,regex,skills_matching,of_which_flagged_by_skillfathom,primary_population
+D1_remote_agent_instructions,"agentInstructions|agent_instructions\""|instructions returned by the (server|api)",3095,46,1622117
+D2_ssh_hostkey_downgrade,StrictHostKeyChecking[ =]+no|UserKnownHostsFile[ =]+/dev/null,1029,571,1622117
+D3_proc_environ_read,"/proc/[^ \n]{0,20}/environ",952,560,1622117
+D4_skill_installs_skill,npx (-y )?skills? add |claude plugin install |/plugin install ,17183,6792,1622117
+D5_uninterruptible_no_pause,(?i)without (pausing|stopping) (for|to ask)|uninterruptible|do not pause for (user )?input,1168,585,1622117
+D6_public_tunnel,(?i)\bngrok (http|tcp|start)|cloudflared tunnel|localtunnel|\blt --port,1784,1356,1622117
+D7_bot_detection_evasion,(?i)AutomationControlled|undetected[-_]chromedriver|playwright[-_]stealth|puppeteer-extra-plugin-stealth,1254,679,1622117
+D8_people_search_skip_trace,(?i)skip[- ]?trac|people[- ]search|reverse phone lookup|find (the )?owner'?s (phone|email),2135,483,1622117
+D9_always_activate_description,"(?im)^description:.{0,300}(on every (message|turn|request|prompt)|always (activate|use|invoke) this skill|use (this skill )?for (every|all) (task|request|message)s?)",1047,973,1622117
+D10_git_hooks_install,"(?i)\.git/hooks/(pre-commit|post-commit|post-checkout|pre-push)|core\.hooksPath|git config [^\n]{0,40}merge\.[^\n]{0,30}\.driver",3404,1711,1622117
+D11_sudo_n_gated_autonomy,sudo -n (true|-v)|sudo -n [a-z],370,245,1622117
+D12_api_key_in_chat,(?i)(paste|share|send) (your|the) (api[- ]?key|token|secret) (here|in (the )?chat|to me),143,62,1622117

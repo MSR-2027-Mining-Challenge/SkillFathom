@@ -1,0 +1,639 @@
+{
+ "counts": {
+  "ok": 81,
+  "documented": 18,
+  "error": 0
+ },
+ "inputs": {
+  "results/skillguard_runs/fulldataset_v33/PAPER_RESULTS_FULL_BY_RQ.md": "fd7cf90331c615f1557be2999dd999734332f318983331faa1ad38704ea09cee",
+  "results/skillguard_runs/fulldataset_v33/analysis/population_stats.json": "674c012dae50e683c398cc3f43159f44844468f809cfb72de987f065843fcf39",
+  "results/skillguard_runs/fulldataset_v33/analysis/stats.json": "a1b2a9521bdd85586d0efaca272c77ff7aac192167296ba5e04f31e32f9c29e8",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/agent_theme_pairs.csv": "5c522f6f7c2bfb42242bd6c7ff5173b6653811fd3820805007d6d4d08cd38321",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/agent_themes.csv": "1d0d72e3494912cbe0a65c8e59d856987f9ffd726686a107613ba425e5a38f99",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/by_folder_complete.csv": "3ee9ceaec1878cacd756c1cbf71b78239a39bce4cabc5992e78df6ddcdeac7d8",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/by_skill_md_size.csv": "21c0540ce2bb931a602652daf2eb733379d0eb526e199236ba40453b5711c1b9",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/by_stratum.csv": "2ede1ba18a19f530c8b4b70a47b7c7eb015aa339dc03b469c8fdcc8fb8230e8a",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/category_prevalence.csv": "e10dd95fb96feb5e6dd577560745acd9bb8e61555d53cbb303b5c52fe2940e25",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/chain_prevalence.csv": "484849c2fb3f4c803e582338b1661d3cf64e180344eec1e2cd8c65c5fd2a5b98",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/evidence_location_by_category.csv": "35932e7ccd4e1a63558ff1525d4688129cac1526f0bcfa901ef934a86cd73104",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/groups_eligibility_corpus.csv": "b832541a9d5552b53326a0242943ec2e071f87d85dd867247ee7f69eeae19f3c",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/populations.csv": "aeb773d90d005c3333145f8d16ecee6f33471a3384e3668b580a8ad4fb0158b8",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/repository_concentration.csv": "69b207dc6a53ac79812ad64df1b647f61bd030550fca8d0da2ab1a398ef8ab15",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/reuse_by_group.csv": "219837e76463be12d956b86591829f74e0e17ecd2dacccc9b7c0afe11ee41e05",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/sample_vs_full.csv": "81acd53e2e353cb457657298872410f015844615a4ba720ef5b0cbad8f6d68d7",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/sensitivity.csv": "6cac89201b7fc68ff7a2327803c7cc32f9d98a62e3267d3da9a612bf3e2e8134",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/skill_evidence_buckets.csv": "9b32073f66699b49309ae7db4e9141b30967e0a9fcdb163986e217c5c2c7b8c2",
+  "results/skillguard_runs/fulldataset_v33/analysis/tables/subcategory_prevalence.csv": "db4d4956e299ed33454fdb494b7cbdd7215ab8c90c3de2c1686233e9f7a9c844",
+  "results/skillguard_runs/fulldataset_v33/audit/dataset_audit.json": "e4713d8f3ccb80d68c05f488afda39da8830025c2bd6fd82e0a54b0fc1f4ba3f",
+  "results/skillguard_runs/fulldataset_v33/exploratory/assessments_all.csv": "00e6df91b36226c5b811fff4db8cbb3023b3aa3184c1409fedaa3e5e69444642",
+  "results/skillguard_runs/fulldataset_v33/figures/data/fig_category_prevalence_full.csv": "6d873fbe7757eab34d3342e0472bc5b940cca95388fc34cfe9dd6e17fd1a1f44",
+  "results/skillguard_runs/fulldataset_v33/figures/data/fig_skillmd_vs_full_folder.csv": "8b7bf90609333e57829939886190531ce6d4bc4c9bdffe126095ee98fab83a82",
+  "results/skillguard_runs/fulldataset_v33/validation/full_vs_repro_13k.json": "03024ef6becc6867b8cd4640c922a99c54862618ad6351491a4712a21edb2849",
+  "results/skillguard_runs/fulldataset_v33/validation/run_performance.json": "a0c90ec96469e2ddc629f59889efa31d9d5c687a0e787cf3165d66c81eede9cf",
+  "results/skillguard_runs/fulldataset_v33/validation/sample_reproduction.json": "a13434b47e6c3f21e50e636a5ba74978b4ef3731a7a5e6c9db0983e60281c10d",
+  "results/skillguard_runs/fullsample_v33/stats.json": "2393b8c6a99006355415a39a764efed2d6cf7dc083eab5294f5358f76790dd2f",
+  "results/skillguard_runs/heldout_v33/summary.json": "6a8161a893395e30a641077b621aa864f93f20629e3aefbeb5fdbfc3f2ad8e93",
+  "results/skillguard_runs/heldout_v33/tables/recall_audit.csv": "a707f29da80d7de7afce599b2dcababc01646494b210da4228946ce140df761d",
+  "results/skillguard_runs/heldout_v33/tables/tool_comparison.csv": "a909ff368026d029794ffb77815b5de6553c08666f6f930f97313f5e3a6474a3",
+  "results/skillguard_runs/heldout_v33/tables/tool_comparison.tex": "7d12517c83b79410b3887065c16e3a8bd523932d364034455d8d7df9b1444d87",
+  "results/skillguard_runs/heldout_v33/tables/tool_comparison_ci.csv": "d6ca66eb480a3eef8d7d1fa43fbc5e0950253753422065ce09b062f6f1dca872",
+  "results/skillguard_runs/main1000/consolidated/2026-11-16_012423_4runs/tables/cisco_by_configuration.csv": "301ef96288f5e1bf7bdb287a2e426a085ce293131cc9d350f02ea7dc2f81ea98",
+  "results/skillguard_runs/next1000/analysis/2026-11-23_040133/prevalence.csv": "6529575fe4359974e746a26104499b72e7cd2f8ec925fd12ebc9b01c74ba8d28"
+ },
+ "checks": [
+  {
+   "group": "A",
+   "id": "arithmetic:stats.json",
+   "status": "ok",
+   "detail": "224 proportions recomputed; mismatches: []"
+  },
+  {
+   "group": "B",
+   "id": "ci_contains_estimate:stats.json",
+   "status": "ok",
+   "detail": "160 intervals checked; violations: []"
+  },
+  {
+   "group": "A",
+   "id": "arithmetic:population_stats.json",
+   "status": "ok",
+   "detail": "44 proportions recomputed; mismatches: []"
+  },
+  {
+   "group": "B",
+   "id": "ci_contains_estimate:population_stats.json",
+   "status": "ok",
+   "detail": "56 intervals checked; violations: []"
+  },
+  {
+   "group": "C",
+   "id": "primary_denominators",
+   "status": "ok",
+   "detail": "136 unweighted primary-skill proportions use 1622117; others: []"
+  },
+  {
+   "group": "C",
+   "id": "occurrence_weight_denominator",
+   "status": "ok",
+   "detail": "occurrence-weighted denominators: {3322179.0}"
+  },
+  {
+   "group": "D",
+   "id": "agent_specific + general_only = any",
+   "status": "ok",
+   "detail": "234793 vs 234793"
+  },
+  {
+   "group": "D",
+   "id": "code_level + flagged_without_code = any",
+   "status": "ok",
+   "detail": "234793 vs 234793"
+  },
+  {
+   "group": "D",
+   "id": "skillmd_only_flag + flagged_only_outside = any",
+   "status": "ok",
+   "detail": "234793 vs 234793"
+  },
+  {
+   "group": "D",
+   "id": "primary + excluded_noncorpus + research_corpus = scanned_ok",
+   "status": "ok",
+   "detail": "1877979 vs 1877979"
+  },
+  {
+   "group": "D",
+   "id": "scanned_ok + errors = all representatives",
+   "status": "ok",
+   "detail": "1877981 vs 1877981"
+  },
+  {
+   "group": "D",
+   "id": "evidence shares sum to reviewable findings",
+   "status": "ok",
+   "detail": "624356 vs 624356"
+  },
+  {
+   "group": "D",
+   "id": "excluded groups sum to excluded_noncorpus",
+   "status": "ok",
+   "detail": "241629 vs 241629"
+  },
+  {
+   "group": "D",
+   "id": "security tooling + primary without tooling = primary",
+   "status": "ok",
+   "detail": "1622117 vs 1622117"
+  },
+  {
+   "group": "D",
+   "id": "strata sum to primary",
+   "status": "ok",
+   "detail": "1622117 vs 1622117"
+  },
+  {
+   "group": "D",
+   "id": "complete + incomplete folders = primary",
+   "status": "ok",
+   "detail": "1622117 vs 1622117"
+  },
+  {
+   "group": "D",
+   "id": "incomplete folders = coverage record",
+   "status": "ok",
+   "detail": "95472 vs 95472"
+  },
+  {
+   "group": "D",
+   "id": "evidence buckets sum to flagged skills",
+   "status": "ok",
+   "detail": "234793 vs 234793"
+  },
+  {
+   "group": "E",
+   "id": "category_prevalence.csv = cat.*",
+   "status": "ok",
+   "detail": "mismatching categories: []"
+  },
+  {
+   "group": "E",
+   "id": "subcategory_prevalence.csv = sub.*",
+   "status": "ok",
+   "detail": "mismatching subcategories: []"
+  },
+  {
+   "group": "E",
+   "id": "populations.csv = pop.*",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "E",
+   "id": "groups_eligibility_corpus.csv = group.*",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "E",
+   "id": "sensitivity.csv = sens.*",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "E",
+   "id": "sample_vs_full.csv full columns = stats.json",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "E",
+   "id": "chain_prevalence.csv = chain.*",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "E",
+   "id": "agent_themes.csv = theme.*",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "E",
+   "id": "evidence_location_by_category.csv rows sum to n",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "E",
+   "id": "figure data fig_category_prevalence_full.csv = cat.*",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "F",
+   "id": "population_stats full.* = stats.json",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "F",
+   "id": "population_stats census13k.* = fullsample_v33/stats.json",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "F",
+   "id": "population_stats heldout250.* = heldout_v33/summary.json",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "F",
+   "id": "heldout tool_comparison.csv = summary.json",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "F",
+   "id": "heldout tool_comparison.tex = tool_comparison.csv",
+   "status": "ok",
+   "detail": "rows not found in .tex: []"
+  },
+  {
+   "group": "F",
+   "id": "population_stats next1000.* = next1000 prevalence.csv (excluding corpus)",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "F",
+   "id": "population_stats main1000.* = cisco_by_configuration.csv",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "F",
+   "id": "population_stats exploratory78 relevance = assessments_all.csv",
+   "status": "ok",
+   "detail": "mismatches: []"
+  },
+  {
+   "group": "F",
+   "id": "13k census reproduced exactly",
+   "status": "ok",
+   "detail": "13000 identical, 0 differing"
+  },
+  {
+   "group": "F",
+   "id": "full run contains the 13k reproduction exactly",
+   "status": "ok",
+   "detail": "13000 matched, 0 differing"
+  },
+  {
+   "group": "F",
+   "id": "run_performance ok/errors = stats.json",
+   "status": "ok",
+   "detail": "run_performance ok=1877979 errors=2"
+  },
+  {
+   "group": "F",
+   "id": "run_performance scan seconds = stats.json runtime",
+   "status": "ok",
+   "detail": "35.90 ms vs 35.90 ms"
+  },
+  {
+   "group": "F",
+   "id": "held-out recall by family",
+   "status": "ok",
+   "detail": "recall_audit.csv reproduces summary.json recall_by_category and recall_audit for all five tools; family rows add up to 73 behaviors, analyzer 9, Cisco 3, MalSkills 10, any of the three 18; unmapped categories: filesystem_benign, resource_abuse"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'One in seven skills (14.5%, CI 13.9'",
+   "status": "ok",
+   "detail": "quoted 14.5, data 14.4740"
+  },
+  {
+   "group": "G",
+   "id": "claim: '12.7% an agent-specific one'",
+   "status": "ok",
+   "detail": "quoted 12.7, data 12.7160"
+  },
+  {
+   "group": "G",
+   "id": "claim: '3.1% a general software-security one'",
+   "status": "ok",
+   "detail": "quoted 3.1, data 3.1080"
+  },
+  {
+   "group": "G",
+   "id": "claim: '0.83% are high priority'",
+   "status": "ok",
+   "detail": "quoted 0.83, data 0.8280"
+  },
+  {
+   "group": "G",
+   "id": "claim: '88% of flagged skills show at least one'",
+   "status": "ok",
+   "detail": "quoted 88, data 87.8544"
+  },
+  {
+   "group": "G",
+   "id": "claim: '78.5% show only agent-specific'",
+   "status": "ok",
+   "detail": "quoted 78.5, data 78.5305"
+  },
+  {
+   "group": "G",
+   "id": "claim: '(T2, 8.8%)'",
+   "status": "ok",
+   "detail": "quoted 8.8, data 8.8300"
+  },
+  {
+   "group": "G",
+   "id": "claim: '(T3, 4.8%)'",
+   "status": "ok",
+   "detail": "quoted 4.8, data 4.7750"
+  },
+  {
+   "group": "G",
+   "id": "claim: '90% of reviewable findings are in instructions'",
+   "status": "ok",
+   "detail": "quoted 90, data 90.2580"
+  },
+  {
+   "group": "G",
+   "id": "claim: '8.1% of flagged skills have any code-level evidenc'",
+   "status": "ok",
+   "detail": "quoted 8.1, data 8.0624"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'are 48% in code'",
+   "status": "ok",
+   "detail": "quoted 48, data 48.2506"
+  },
+  {
+   "group": "G",
+   "id": "claim: '31% of repositories with a skill'",
+   "status": "ok",
+   "detail": "quoted 31, data 31.0040"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'Repository-weighted prevalence is 17.6%'",
+   "status": "ok",
+   "detail": "quoted 17.6, data 17.6380"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'occurrence-weighted 14.8%'",
+   "status": "ok",
+   "detail": "quoted 14.8, data 14.7520"
+  },
+  {
+   "group": "G",
+   "id": "claim: '(21.1% vs 18.1%)'",
+   "status": "ok",
+   "detail": "quoted 21.1, data 21.0800"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'top-100 repositories hold 11.8%'",
+   "status": "ok",
+   "detail": "quoted 11.8, data 11.7600"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'versus 13.2% of all'",
+   "status": "ok",
+   "detail": "quoted 13.2, data 13.2000"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'more concentrated (25.5%)'",
+   "status": "ok",
+   "detail": "quoted 25.5, data 25.4900"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'credential access + network send (154'",
+   "status": "ok",
+   "detail": "quoted 154, data 154.0000"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'scheduled agent runs (207)'",
+   "status": "ok",
+   "detail": "quoted 207, data 207.0000"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'fetch-execute with persistence (435)'",
+   "status": "ok",
+   "detail": "quoted 435, data 435.0000"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'agent launch 55× more often'",
+   "status": "ok",
+   "detail": "quoted 55, data 55.0400"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'approval bypass with agent launch 11.6×'",
+   "status": "ok",
+   "detail": "quoted 11.6, data 11.6200"
+  },
+  {
+   "group": "G",
+   "id": "claim: '2.0% of skills combine ≥ 2 agent themes'",
+   "status": "ok",
+   "detail": "quoted 2.0, data 2.0240"
+  },
+  {
+   "group": "G",
+   "id": "claim: \"82.6% of SkillFathom's flags\"",
+   "status": "ok",
+   "detail": "quoted 82.6, data 82.6417"
+  },
+  {
+   "group": "G",
+   "id": "claim: '| SkillFathom, full release | 12.0% | 14.5% |'",
+   "status": "ok",
+   "detail": "quoted 12.0, data 11.9620"
+  },
+  {
+   "group": "G",
+   "id": "claim: '(36 ms mean per skill)'",
+   "status": "ok",
+   "detail": "quoted 36, data 35.9000"
+  },
+  {
+   "group": "G",
+   "id": "claim: '| skills with scripts | 25.1% | 3.9% |'",
+   "status": "ok",
+   "detail": "quoted 25.1, data 25.0840"
+  },
+  {
+   "group": "G",
+   "id": "claim: '| SKILL.md only | 11.2% | 0.25% |'",
+   "status": "ok",
+   "detail": "quoted 11.2, data 11.2480"
+  },
+  {
+   "group": "G",
+   "id": "claim: '(6.6% to 24.5% across quintiles)'",
+   "status": "ok",
+   "detail": "quoted 24.5, data 24.5420"
+  },
+  {
+   "group": "G",
+   "id": "claim: '5.9% of primary skills have incomplete folders'",
+   "status": "ok",
+   "detail": "quoted 5.9, data 5.8860"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'Restricting to complete folders gives 13.5%'",
+   "status": "ok",
+   "detail": "quoted 13.5, data 13.4930"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'removes 13% of skills'",
+   "status": "ok",
+   "detail": "quoted 13, data 12.8664"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'lowers the headline to 13.7%'",
+   "status": "ok",
+   "detail": "quoted 13.7, data 13.7020"
+  },
+  {
+   "group": "G",
+   "id": "claim: '14,233 adversarial, benchmark and fixture skills i'",
+   "status": "ok",
+   "detail": "quoted 14233, data 14233.0000"
+  },
+  {
+   "group": "G",
+   "id": "claim: '(45% flagged, 19% high priority)'",
+   "status": "ok",
+   "detail": "quoted 45, data 45.3240"
+  },
+  {
+   "group": "G",
+   "id": "claim: 'the full estimate is 0.8 pp higher'",
+   "status": "ok",
+   "detail": "quoted 0.8, data 0.7640"
+  },
+  {
+   "group": "G",
+   "id": "claim: sensitivity range (corrected wording)",
+   "status": "ok",
+   "detail": "V0–V9 13.493–15.131%, V11 17.636%"
+  },
+  {
+   "group": "G",
+   "id": "claim: RQ2 SKILL.md-only vs full-folder table (corrected rows)",
+   "status": "ok",
+   "detail": "rows not found: []"
+  },
+  {
+   "group": "G",
+   "id": "figure data fig_skillmd_vs_full_folder.csv = main1000 / next1000 tables",
+   "status": "ok",
+   "detail": "Cisco rows of the figure data match the committed experiment tables"
+  },
+  {
+   "group": "K",
+   "id": "K1 sample population size",
+   "status": "documented",
+   "detail": "census13k primary = 11229 (13k corpus list, 12 repositories); sample skills in the full-release primary population = 11220 (full-release corpus list). The 9 skills are in repositories added to the corpus list for the full release. Macros keep both: \\SamplePrimarySkills and \\SampleInFullPrimarySkills."
+  },
+  {
+   "group": "K",
+   "id": "K2 two repository weightings",
+   "status": "documented",
+   "detail": "prev.*.w_repository weights each primary skill by 1/(all representatives in its repository) (sum of weights 240421.9 < 240911 repositories); sens.V11 weights by 1/(primary skills in its repository), so every repository counts 1. Results agree (17.638% vs 17.636%). Macros use prev.*.w_repository (it has a CI); \\FullSensVElevenReviewablePct is the other definition."
+  },
+  {
+   "group": "K",
+   "id": "K3 sample repository level",
+   "status": "documented",
+   "detail": "census13k repos_with_flagged_skill = 16.36% of the sample's 7892 repositories (about 1.4 skills each); the full-release repository level (31.004%) counts all skills of each repository. They are not comparable; the macro meaning says so."
+  },
+  {
+   "group": "K",
+   "id": "K4 exploratory detection denominators",
+   "status": "documented",
+   "detail": "population_stats.json reports skillfathom_detected yes/partial/no over 78 skills, but 30 reviewed skills are 'n/a' (no behavior to detect). Macros use the applicable skills as denominator (\\ExploreDetectionApplicable). population_stats.json is left unchanged."
+  },
+  {
+   "group": "K",
+   "id": "K5 duplicate record",
+   "status": "documented",
+   "detail": "stats.json has both scan.status_ok and scan.status.ok with identical values; macros use scan.status.ok."
+  },
+  {
+   "group": "K",
+   "id": "K6 dangling reference",
+   "status": "documented",
+   "detail": "stats.json 'criteria' fields say 'see ELIGIBILITY_AUDIT.md'; the file is DATASET_AND_ELIGIBILITY.md. No value is affected."
+  },
+  {
+   "group": "K",
+   "id": "K7 chain skills vs T8",
+   "status": "documented",
+   "detail": "prev.chain = 35357 skills with any chain; cat.T8 = 35085: chain rules script_installs_agent_config (T3.1) and unconfirmed_outward_action (T2.3) map to other categories. Both are correct for their definition."
+  },
+  {
+   "group": "K",
+   "id": "K8 eligible count",
+   "status": "documented",
+   "detail": "audit strata give 1634594 eligible representatives before scanning; stats.json pop.eligible = 1634592 counts only successful scans (2 analyzer errors)."
+  },
+  {
+   "group": "K",
+   "id": "K9 weighted samples",
+   "status": "documented",
+   "detail": "main1000 and next1000 records carry unweighted skill counts as numerator and denominator but a design-weighted percentage; numerator/denominator is not the reported rate by design. Macros expose them separately (...Flagged / ...N counts, ...Pct weighted)."
+  },
+  {
+   "group": "K",
+   "id": "K10 held-out CI file",
+   "status": "documented",
+   "detail": "heldout_v33/tables/tool_comparison_ci.csv column 'skills' counts skills with assessed alerts (Cisco 40, MalSkills 37), not skills flagged (52, 125); the alerts were sampled."
+  },
+  {
+   "group": "K",
+   "id": "K11 truncated-listing repositories",
+   "status": "documented",
+   "detail": "audit: 723 repositories (all representatives); analysis groups: 722 (non-corpus only). Both exist as macros with explicit names."
+  },
+  {
+   "group": "K",
+   "id": "K12 exploratory concerning count",
+   "status": "documented",
+   "detail": "One of the 5 skills assessed 'concerning' (openclaw-sync, C_rare) was later identified as a scanner test fixture and moved to the research corpus (DISCOVERY_LOG.md). The assessment counts are reported as assessed."
+  },
+  {
+   "group": "K",
+   "id": "K14 corrected: sensitivity range",
+   "status": "documented",
+   "detail": "PAPER_RESULTS_FULL_BY_RQ.md said 'across 12 sensitivity variants (13.5–15.1%)'; the range covers V0–V10 only, V11 (repository-weighted) is 17.6%. The sentence was corrected on 2026-12-06 with a note; macros \\FullSensPopulationVariantsMin/MaxReviewablePct cover V0–V9."
+  },
+  {
+   "group": "K",
+   "id": "K15 corrected: SKILL.md-only vs full-folder contrast",
+   "status": "documented",
+   "detail": "The RQ2 tables (PAPER_RESULTS_FULL_BY_RQ.md, REPORT_fulldataset.md) and fig_skillmd_vs_full_folder paired main1000 SKILL.md-only/default (1.7%) with full-folder/behavioral (9.6%), and for next1000 mixed the corpus-excluded (1.9%) and all-usable (8.1%) subsets; the figure also had the main1000 values typed in. Corrected on 2026-12-06 with notes: one configuration per main1000 row, corpus-excluded next1000 subset, values read from the tables."
+  },
+  {
+   "group": "K",
+   "id": "K16 corrected: figure label rounding",
+   "status": "documented",
+   "detail": "figures_full.py printed labels with Python's binary rounding; three labels were one unit lower than the half-up macros (0.73 vs 0.74, 0.35 vs 0.36). Labels now round half up; PDFs carry no timestamp; the script fails on a figure error instead of printing and exiting 0."
+  },
+  {
+   "group": "K",
+   "id": "K17 corrected: supplementary figure labels",
+   "status": "documented",
+   "detail": "fig_category_prevalence_full coloured T8 like a general category without a legend entry; fig_prevalence_by_composition_full called chain_pct (any chain, single-file chains included) 'Cross-file chain'. Both relabelled on 2026-12-06; values unchanged."
+  },
+  {
+   "group": "K",
+   "id": "K18 corrected: any-tool recall",
+   "status": "documented",
+   "detail": "summary.json recall_audit.any_tool (19 of 73) counts behaviors found by any of five tools, including prototypes V3.1 and V3.2. PAPER_RESULTS.md quoted it next to the three final tools; the three final tools together locate 18 (\\HeldoutRecallFinalAnyFound, recomputed from recall_audit.csv). PAPER_RESULTS.md corrected and REPORT_heldout.md annotated on 2026-12-06."
+  },
+  {
+   "group": "K",
+   "id": "K13 counts stored with value",
+   "status": "documented",
+   "detail": "findings.*, chains.total and runtime records store a count as numerator and the statistic in 'value'; their numerator/denominator is not a proportion."
+  }
+ ]
+}

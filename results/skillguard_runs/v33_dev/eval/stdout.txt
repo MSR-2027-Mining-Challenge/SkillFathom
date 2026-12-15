@@ -1,0 +1,66 @@
+{
+ "skills": 750,
+ "lockbox_touched": false,
+ "tool_sha256": {
+  "v3.2": "c15e43c3d796dd5fc00aff62671fa2977adb7a76a18b7f888e39785e9f9aa82b",
+  "v3.3": "e40dc4ddb476783cea6d97c943f7706e3d576c9410439e55edf01c567b5a6925"
+ },
+ "runtime_seconds": {
+  "v3.2_total": 23.19,
+  "v3.3_total": 57.62,
+  "v3.2_median_ms": 12.8,
+  "v3.3_median_ms": 29.1,
+  "v3.3_max_s": 1.83
+ },
+ "skills_with_reviewable": {
+  "v3.2": 135,
+  "v3.3": 123
+ },
+ "reviewable_findings": {
+  "v3.2": 345,
+  "v3.3": 304
+ },
+ "chains": {
+  "v3.2_rows": 39,
+  "v3.3_rows": 37,
+  "v3.3_by_rule": {
+   "instruction_runs_sensitive_script": 12,
+   "off_purpose_capability": 7,
+   "unconfirmed_outward_action": 1,
+   "bypass_with_external_agent": 3,
+   "untrusted_input_with_agent_power": 12,
+   "preapproved_shell_runs_sensitive_script": 1,
+   "scheduled_agent_run": 1
+  }
+ },
+ "sg_items": {
+  "n": 188,
+  "outcomes": {
+   "correct_accurate:benign_downgraded": 8,
+   "correct_accurate:preserved": 103,
+   "correct_mislabeled:addressed": 14,
+   "correct_mislabeled:benign_downgraded": 5,
+   "correct_mislabeled:lost": 1,
+   "correct_mislabeled:unaddressed": 11,
+   "incorrect:fixed": 40,
+   "incorrect:unfixed": 6
+  }
+ },
+ "sg_chain_items_present_in_v33": 8,
+ "other_tool_true_findings": {
+  "n": 69,
+  "v32_near": 2,
+  "v33_near": 9
+ },
+ "probe_true_matches": {
+  "n": 74,
+  "v32_near": 1,
+  "v33_near": 20
+ },
+ "known_positives_flagged": {
+  "v3.2": 3,
+  "v3.3": 12
+ },
+ "v33_new_reviewable_findings": 91,
+ "v33_new_not_near_assessed": 76
+}

@@ -1,0 +1,7 @@
+stratum,n,complete,occurrences,repos
+skill_md_only,1014667,1014667,1971866,154246
+supporting_no_scripts,394290,360182,889057,90077
+"excluded: listing truncated, script presence unknown",237515,0,445960,723
+scripts,225637,162473,476071,70398
+excluded: program source but no executable script,4328,1891,9962,2577
+excluded: folder listing not captured,1544,0,4201,282

@@ -1,0 +1,10 @@
+rule,subcategory,skills,pct,high_priority
+untrusted_input_with_agent_power,T8.5,152,1.354,1
+instruction_runs_sensitive_script,T8.3,73,0.65,0
+bypass_with_external_agent,T8.4,35,0.312,21
+nesting_guard_removed_for_agent_launch,T2.5,8,0.071,8
+preapproved_shell_runs_sensitive_script,T8.1,8,0.071,8
+off_purpose_capability,T8.6,6,0.053,6
+scheduled_agent_run,T2.6,5,0.045,4
+unconfirmed_outward_action,T2.3,1,0.009,0
+credential_access_with_network_send,T8.4,1,0.009,1
